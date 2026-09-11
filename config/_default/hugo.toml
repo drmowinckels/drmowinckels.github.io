@@ -30,6 +30,17 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
     subtitle       = "&#8212; all things R and neuroimaging &#8212;"
     clicky = "101481527"
 
+    # hugo-deco brand lockup. Paths resolve through the asset pipeline from
+    # assets/, and the dark variants are swapped by the theme's dark mode.
+    logo         = "/img/mark_light.svg"
+    logoDark     = "/img/mark_dark.svg"
+    wordmark     = "/img/wordmark_light.svg"
+    wordmarkDark = "/img/wordmark_dark.svg"
+    lockup       = "/img/lockup_light.svg"
+    lockupDark   = "/img/lockup_dark.svg"
+    favicon      = "/img/mark_small_light.svg"
+    ogImage      = "/img/og_light.png"
+
     [params.footerSection]
         content = ""
         height  = "500px"
@@ -99,7 +110,12 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
 
 
 
-# htmlwidget outputs live in content as page resources embedded via iframe;
-# Hugo 0.165 blocks text/html content by default.
-[security]
-  allowContent = ['^text/markdown$', '^text/html$', '^text/x-org$', '^text/asciidoc$', '^text/pandoc$', '^text/rst$']
+# The htmlwidget outputs in blog bundles are plotly widgets embedded via
+# iframe, not pages. Dropping text/html from contentTypes makes Hugo treat
+# them as page resources and publish them verbatim.
+[contentTypes]
+  [contentTypes."text/markdown"]
+  [contentTypes."text/asciidoc"]
+  [contentTypes."text/org"]
+  [contentTypes."text/pandoc"]
+  [contentTypes."text/rst"]
