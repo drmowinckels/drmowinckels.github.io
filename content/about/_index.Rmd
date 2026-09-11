@@ -1,41 +1,15 @@
 ---
-title: "About"
-date: '`r Sys.Date()`'
-weight: 1
-allow_html: yes
-type: about
-image: profile.png
-home: true
-social_media: # see icons in https://getuikit.com/docs/icon
-    - link  : "https://fosstodon.org/web/@Drmowinckels"
-      icon  : "mastodon" # icon name without the 'fa-'
-      icon_pack : "fab"
-    - link  : "https://twitter.com/DrMowinckels"
-      icon  : "twitter" # icon name without the 'fa-'
-      icon_pack : "fab"
-    - link  : "https://github.com/drmowinckels"
-      icon  : "github-square" # icon name without the 'fa-'
-      icon_pack : "fab"
-    - link  : "https://www.linkedin.com/in/drmowinckels/"
-      icon  : "linkedin" # icon name without the 'fa-'
-      icon_pack : "fab"
-    - link  : "https://stackoverflow.com/users/8003165/athanasia-mowinckel"
-      icon  : "stack-overflow" # icon name without the 'fa-'
-      icon_pack : "fab"
-    - link  : "https://orcid.org/0000-0002-5756-0223"
-      icon  : "orcid" # icon name without the 'fa-'
-      icon_pack : "fa-brands"
-    - url: "https://www.researchgate.net/profile/Athanasia_Mowinckel"
-      icon  : "researchgate" # icon name without the 'fa-'
-      icon_pack : "fab"
-summary: |
-  I am a cognitive neuroscientist based in Oslo, Norway, and works at
-  the [Center for Lifespan Changes in Brain and Cognition](www.oslobrains.no). 
-  I'm passionate about cognitive neuroscience, using R and teaching the world 
-  the wonders of R. Doing all I can to improve gender diversity and equity in 
-  the R-community though [R-Ladies Oslo](https://twitter.com/RLadies_Oslo) and 
-  on the [R-Ladies Global Team](https://rladies.org/about-us/team/). 
+title: About
+layout: about
+name: Athanasia Mo Mowinckel
+role: she/her · cognitive neuroscientist
+bio: >-
+  Cognitive neuroscientist at the *Center for Lifespan Changes in Brain and
+  Cognition* in Oslo. Building R tools for brain-atlas visualisation, teaching
+  the Tidyverse, and organising for R-Ladies.
+lead: Cognitive neuroscientist, R developer, and an advocate for gender diversity and equity in the R community.
 ---
+
  
 ```{r "setup", include=FALSE}
 library(dplyr)
@@ -53,28 +27,16 @@ read_table <- function(x){
 }
 ```
 
+I am a cognitive neuroscientist based in Oslo, Norway, working at the
+[Center for Lifespan Changes in Brain and Cognition](https://www.oslobrains.no).
+I'm passionate about cognitive neuroscience, using R, and teaching the world the
+wonders of R. Doing all I can to improve gender diversity and equity in the R
+community through [R-Ladies Oslo](https://www.meetup.com/rladies-oslo/) and on the
+[R-Ladies Global Team](https://rladies.org/about-us/team/).
 
 <!-- Download my [CV in pdf](/about/resume/am_mowinckel_cv.pdf) -->
 
-<!--more-->
-
-### Education  
-```{r "Education"}
-read_table("data/edu.tsv") |>  
-  kable("markdown", booktabs = T)
-```
-
-### Work  
-```{r "Work"}
-read_table("data/work.tsv") |>  
-  kable("markdown", booktabs = T)
-```
-
-### Commissions  
-```{r "Commissions"}
-read_table("data/commission.tsv") |>  
-  kable("markdown", booktabs = T)
-```
+<!-- Download my [CV in pdf](/about/resume/am_mowinckel_cv.pdf) -->
 
 ### Publications & Citations
 ```{r "pubPlot", dev.args = list(bg = 'transparent')}
