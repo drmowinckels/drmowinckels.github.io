@@ -1,5 +1,5 @@
 baseURL  = "./"
-theme    = "hugo-igloo"
+theme    = "hugo-deco"
 title    = "Dr. Mowinckel's"
 
 buildDrafts     = true    
@@ -98,3 +98,8 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
   category = "categories"
 
 
+
+# htmlwidget outputs live in content as page resources embedded via iframe;
+# Hugo 0.165 blocks text/html content by default.
+[security]
+  allowContent = ['^text/markdown$', '^text/html$', '^text/x-org$', '^text/asciidoc$', '^text/pandoc$', '^text/rst$']
