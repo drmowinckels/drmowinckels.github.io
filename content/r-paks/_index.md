@@ -1,11 +1,12 @@
 ---
-title: "R-packages"
-subtitle: "Projects featured here are R-package development. Project summaries, links to source code and demos can be found by clicking each."
-weight: 2
-type: grid
-home: true
-n_posts: 4
-overlay: false
+title: R packages
+layout: hexwall
+lead: Project summaries, source code and demos — click any package to read more.
+cascade:
+  - target:
+      kind: page
+    build:
+      render: never
 ---
 
 While I am a scientist and have lost of research projects ongoing, here I'd rather showcase the wonderful world of development I have started exploring.
