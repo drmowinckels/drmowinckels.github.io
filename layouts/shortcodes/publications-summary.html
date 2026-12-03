@@ -1,0 +1,13 @@
+{{- $pubs := hugo.Data.publications -}}
+{{- $cites := 0 -}}
+{{- range $pubs }}{{ $cites = add $cites .cited_by }}{{ end -}}
+<p>
+  {{ len $pubs }} papers and theses, cited {{ lang.FormatNumberCustom 0 $cites }} times.
+  The most cited:
+</p>
+<ul>
+  {{- range first 3 (sort $pubs "cited_by" "desc") }}
+    <li><a href="{{ .url }}">{{ $.Page.RenderString .title }}</a> <em>{{ .venue }}</em>, {{ .year }}</li>
+  {{- end }}
+</ul>
+<p><a href="{{ relref $.Page "/about/publications" }}">All publications</a></p>
