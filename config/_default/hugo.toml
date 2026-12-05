@@ -1,5 +1,5 @@
 baseURL  = "./"
-theme    = "hugo-igloo"
+theme    = "hugo-deco"
 title    = "Dr. Mowinckel's"
 
 buildDrafts     = true    
@@ -29,6 +29,33 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
     #customCSS     = ["/css/syntax.css", "/css/custom-style.css"]   # Include custom css files placed under assets/
     subtitle       = "&#8212; all things R and neuroimaging &#8212;"
     clicky = "101481527"
+
+    # The nav carries the mark alone. The name and the strapline are already
+    # the front band's job, and the site title stays in the markup either way
+    # so the link home keeps its accessible name.
+    navBrand = "mark"
+
+    # hugo-deco brand lockup. Paths resolve through the asset pipeline from
+    # assets/, and the dark variants are swapped by the theme's dark mode.
+    logo         = "/img/mark_light.svg"
+    logoDark     = "/img/mark_dark.svg"
+    wordmark     = "/img/wordmark_light.svg"
+    wordmarkDark = "/img/wordmark_dark.svg"
+    lockup       = "/img/lockup_light.svg"
+    lockupDark   = "/img/lockup_dark.svg"
+    favicon      = "/img/mark_small_light.svg"
+    ogImage      = "/img/og_light.png"
+
+    # The portrait plate renders these; the icon set is
+    # themes/hugo-deco/assets/icons/social-media.
+    [params.social]
+      github        = "https://github.com/drmowinckels"
+      mastodon      = "https://fosstodon.org/@Drmowinckels"
+      linkedin      = "https://www.linkedin.com/in/drmowinckels/"
+      stackoverflow = "https://stackoverflow.com/users/8003165/athanasia-mowinckel"
+      orcid         = "https://orcid.org/0000-0002-5756-0223"
+      researchgate  = "https://www.researchgate.net/profile/Athanasia_Mowinckel"
+      rss           = "/index.xml"
 
     [params.footerSection]
         content = ""
@@ -98,3 +125,13 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
   category = "categories"
 
 
+
+# The htmlwidget outputs in blog bundles are plotly widgets embedded via
+# iframe, not pages. Dropping text/html from contentTypes makes Hugo treat
+# them as page resources and publish them verbatim.
+[contentTypes]
+  [contentTypes."text/markdown"]
+  [contentTypes."text/asciidoc"]
+  [contentTypes."text/org"]
+  [contentTypes."text/pandoc"]
+  [contentTypes."text/rst"]
