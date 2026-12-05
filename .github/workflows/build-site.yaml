@@ -86,8 +86,20 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+
+      - name: Find pinned theme commit
+        id: theme
+        run: echo "sha=$(git rev-parse HEAD:themes/hugo-deco)" >> "$GITHUB_OUTPUT"
+
+      # hugo-deco is private; its deploy key only reaches that repo, so it gets its own checkout.
+      - name: Checkout theme
+        uses: actions/checkout@v7
         with:
-          submodules: true
+          repository: drmowinckels/hugo-deco
+          ref: ${{ steps.theme.outputs.sha }}
+          path: themes/hugo-deco
+          ssh-key: ${{ secrets.HUGO_DECO_DEPLOY_KEY }}
+          persist-credentials: false
 
       - name: Setup variables
         id: version
