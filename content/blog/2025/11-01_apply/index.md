@@ -28,7 +28,7 @@ seo: Master apply() in R for multidimensional data analysis.
 ---
 
 
-In my [first apply post](lets-get-applying), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
+In my [first apply post](/blog/2022/lets-get-applying/), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
 Here's the thing: `apply()` is actually quite different from `sapply()` and `mapply()`.
 While those work on lists and vectors, `apply()` is designed specifically for matrices and arrays.
 

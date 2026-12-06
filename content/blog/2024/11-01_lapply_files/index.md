@@ -18,7 +18,7 @@ summary: Learn how to use apply-functions in R to read multiple files efficientl
 seo: Efficiently read multiple files in R using sapply and lapply. Eliminate loops and streamline your data importing process.
 ---
 
-I've written about how to use [apply-functions](/blog/2022/11-07-lets-get-applying) before, and did promise to expand on this topic.
+I've written about how to use [apply-functions](/blog/2022/lets-get-applying/) before, and did promise to expand on this topic.
 Next on the list is how to use apply to read in multiple files without needing to loop to iterate over the files.
 
 Let me tell you, looking at my old scripts from my PhD I did this in a very very cumbersome way.

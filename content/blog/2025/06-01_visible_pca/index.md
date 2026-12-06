@@ -33,7 +33,7 @@ seo: >-
 ---
 
 I thought I'd continue on exploring my long covid data this month too.
-My [last post](./blog/2025/visible) we dived a little into the data I have gathered using the [Visible app](https://www.makevisible.com/) for over a year now.
+My [last post](/blog/2025/visible) we dived a little into the data I have gathered using the [Visible app](https://www.makevisible.com/) for over a year now.
 I showed you how the Visible app helped me monitor my heart rate and HRV, gave me a "stability score" each morning, and provided monthly functional capacity assessments (the awesome FUNCAP27).
 We looked at how my data hinted at progress, particularly after I started implementing Dr. Simon's pacing strategies (taking frequent micro-breaks, even for small tasks).
 
@@ -470,7 +470,7 @@ clusters_df
     # ℹ 18 more rows
 
 Then we combine the clusters data with the loadings for the three top components, and the loadings of the factors over `0.2` to keep it neat (else the sankey plot will show lines for every tracker out of each Principal component).
-I'm using the [ggsankey](https://github.com/davidsjoberg/ggsankey) package by [David Sjoberg](David%20Sjoberg) here, which is _not_ on CRAN, but I think makes the most beautiful Sankey diagram
+I'm using the [ggsankey](https://github.com/davidsjoberg/ggsankey) package by [David Sjoberg](https://github.com/davidsjoberg) here, which is _not_ on CRAN, but I think makes the most beautiful Sankey diagram
 (hint hint David, get it on CRAN, will ya?).
 
 This package contains a very convenient function `make_long` which translates your data into the necessary format for the plot.

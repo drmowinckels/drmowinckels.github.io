@@ -174,7 +174,7 @@ Chores uses ellmer chats, so we know from above already that we have an Ollama c
 
 Open your `.Rprofile` (either by knowing where it is or using `usethis::edit_r_profile()`).
 
-Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](blog/2024/rproject)).
+Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](/blog/2024/rproject/)).
 You need to add this option about what ellmer chat option you want to use.
 
 ``` r

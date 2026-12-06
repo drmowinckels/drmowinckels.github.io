@@ -26,7 +26,7 @@ _This post was featured on [R Weekly](https://rweekly.org/2025-W15.html)_
 _This post is on request from [Maëlle Salmon](https://masalmon.eu/), who has finally decided to give Positron a go!_
 
 I started using [Positron last year](/blog/2024/positron).
-We all know [I'm not working](/blog/2025/longcovid), so it's not like I've been totally immersed in Positron.
+We all know [I'm not working](/blog/2025/the-difficult-year/), so it's not like I've been totally immersed in Positron.
 I have, on the other hand, been doing some side-projects for myself and R-Ladies, and writing blog posts exclusively in Positron for about 6 months now.
 I have not needed RStudio for all this time, and it's at the point where I feel uninstalling it is just around the corner.
 

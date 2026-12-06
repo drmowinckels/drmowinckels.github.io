@@ -35,7 +35,7 @@ seo: >-
   strategies.
 ---
 
-[I have previously](./blog/2025/the-difficult-year) written about having been sick with long covid for a year.
+[I have previously](/blog/2025/the-difficult-year/) written about having been sick with long covid for a year.
 It's not a picnic, and recovery is a slow and tedious process of extremely slowly trying to increase what I can manage to do within a single day.
 
 Pretty early on, I started tracking my symptoms and experiences.

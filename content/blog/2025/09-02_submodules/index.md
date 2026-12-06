@@ -231,7 +231,7 @@ But I did know how to use git submodules, and so I decided to use them instead.
 [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) are a Git feature that allows you to include and manage external repositories within a parent repository.
 Git will actually complain if you try to add a repository inside another repository without using submodules, so this is a common use case.
 
-In my post on [customizing your GitHub profile](./blog/2024/github-profile/), I mentioned that I use git submodules to get information about my latest blog posts.
+In my post on [customizing your GitHub profile](/blog/2024/github-profile/), I mentioned that I use git submodules to get information about my latest blog posts.
 There, I have my website repo as a submodule in my profile repository.
 This allows me to keep the profile repository lightweight while still displaying the latest posts from my blog.
 It does also post a small issue, because the submodule is not automatically updated when I push new posts to my blog.

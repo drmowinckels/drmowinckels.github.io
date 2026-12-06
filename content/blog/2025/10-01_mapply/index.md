@@ -20,7 +20,7 @@ seo: >-
 ---
 
 
-In [an older post](./blog/2022/lets-get-applying/), I showed the basics of replacing loops with apply functions.
+In [an older post](/blog/2022/lets-get-applying/), I showed the basics of replacing loops with apply functions.
 I briefly touched on `mapply` at the end, but it deserves its own explanation because it's incredibly useful once you understand when to reach for it.
 
 > The key difference: `sapply` works with one varying input, `mapply` works with multiple varying inputs that need to be paired up.
