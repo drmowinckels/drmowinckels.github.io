@@ -1,5 +1,5 @@
 ---
 title: R packages
 layout: hexwall
-lead: What I maintain, pulled weekly from r-universe. Most-starred first; the ggseg brain atlases are listed on the ggsegverse site. Open one for the details.
+lead: "What I maintain, pulled weekly from r-universe. Most-starred first; the ggseg brain atlases live on [ggsegverse](https://ggsegverse.github.io). Open one for the details."
 ---
