@@ -120,7 +120,7 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
 
 
 # Talks is built from data/talks.json and has no pages, so the home page's
-# rooms are listed rather than found.
+# rooms are listed rather than found, and Talks counts the data file.
 [[menu.rooms]]
    name    = "Blog"
    url     = "/blog/"
@@ -129,6 +129,8 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
    name    = "Talks"
    url     = "/talks/"
    weight  = 3
+   [menu.rooms.params]
+     data  = "talks"
 [[menu.rooms]]
    name    = "Projects"
    url     = "/projects/"
