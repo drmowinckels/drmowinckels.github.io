@@ -1,6 +1,6 @@
 ---
 title: "Research assistant"
-org: "Guido Biele, University of Oslo."
+org: "Guido Biele, University of Oslo"
 band: "Work"
 date: 2011-01-01
 until: "2012"

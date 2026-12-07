@@ -1,4 +1,6 @@
 ---
+eyebrow: "Hugo theme"
+lead: "My first theme for the [Hugo](https://gohugo.io/) static site generator, built with UIkit 3. It was the theme of this website until the 2027 relaunch."
 title: "Hugo Igloo theme"
 image: "https://drmowinckels.io/hugo-igloo/theme.png"
 date: 2024-01-01

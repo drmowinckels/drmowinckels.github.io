@@ -20,6 +20,6 @@ community through [R-Ladies Oslo](https://www.meetup.com/rladies-oslo/) and on t
 
 <!-- Download my [CV in pdf](/about/resume/am_mowinckel_cv.pdf) -->
 
-### Publications
+## Publications
 
 {{< publications-summary >}}

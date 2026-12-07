@@ -1,4 +1,6 @@
 ---
+eyebrow: "R packages"
+lead: "A set of packages for visualizing brain atlas data in R."
 title: The ggseg-suite
 image: "ggseg.png"
 date: 2020-07-01
@@ -16,7 +18,7 @@ social_media:
 
 
 
-### Talks
+## Talks
 
 27.11.2020 - Keynote - [NORMENT Early Researchers Meeting](https://athanasiamo.github.io/talks/slides/2020.11.27-norment-ggseg/)  
 10.11.2020 - Plenary talk - [NHS-R Conference](https://athanasiamo.github.io/nhsr-2020/)  

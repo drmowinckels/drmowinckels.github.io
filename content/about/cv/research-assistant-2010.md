@@ -1,6 +1,6 @@
 ---
 title: "Research assistant"
-org: "Thomas Espeseth, University of Oslo."
+org: "Thomas Espeseth, University of Oslo"
 band: "Work"
 date: 2010-01-01
 node: garnet

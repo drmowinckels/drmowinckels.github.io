@@ -1,4 +1,6 @@
 ---
+eyebrow: "Workshop"
+lead: "A 6 hour introduction to Quarto for report generation in R. Combining code with prose to create reports in a seamless environment."
 title: "Quartaki - Introduction to Quarto"
 image: "https://rstudio.github.io/cheatsheets/html/images/logo-quarto.png"
 date: 2020-08-27
