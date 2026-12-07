@@ -209,7 +209,7 @@ if("cli" %in% utils::installed.packages()){
 }
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-5.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-5.svg" alt="Terminal output printing the R version, macOS version and system time with cli" width="768" />
 
 As with praise, we start with checking if the package is installed.
 Just to be sure we don't get an error on startup.
@@ -234,7 +234,7 @@ Now that we know where out libraries are set to, we can print this information i
 cli::cli_bullets(.libPaths())
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-7.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-7.svg" alt="Terminal output listing the two library paths as plain cli bullets" width="768" />
 
 Now, I can keep it to that, but I'm gonna over-think it.
 I want my bullets to actually start with bullets!
@@ -262,7 +262,7 @@ cli::cli_bullets(
                   )))
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-9.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-9.svg" alt="Terminal output listing the two library paths, each prefixed with a bullet point" width="768" />
 
 Now we have a nice list of library paths, with bullets, in the console.
 Let's put all we have for now together in our `.Rprofile` file.
@@ -296,7 +296,7 @@ if("praise" %in% instl){
 } # end if praise installed
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-10.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-10.svg" alt="Terminal startup message with R version, OS, system time, bulleted library paths and a random praise for Mo" width="768" />
 
 ## A colour bar, because we can!
 
@@ -328,7 +328,7 @@ colour <- rep("#88398a", 10)
 lapply(colour, cli::make_ansi_style) 
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-12.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-12.svg" alt="Terminal output of a list of ten cli ANSI style objects" width="768" />
 
 Now we have a vector of ANSI colours, next we need to apply them to a character.
 To make a colourbar, I'm going to use the ANSI character for 'LOWER THREE EIGHTHS BLOCK', which is a thick underscore, and I'm going to make it 6 characters long for each colour.
@@ -358,7 +358,7 @@ style <- cli::make_ansi_style("#88398a")
 style(thick_bar)
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-15.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-15.svg" alt="Terminal output of a single purple bar of six block characters, printed as a cli ANSI string" width="768" />
 
 Lastly, we need to `cat` this again, to print it nicely to the console.
 
@@ -368,7 +368,7 @@ style <- cli::make_ansi_style("#88398a")
 cat(style(thick_bar))
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-16.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-16.svg" alt="A single purple bar of six block characters printed with cat" width="768" />
 
 Now, since we want a longer bar, we need to apply across all the 10 colours specified.
 
@@ -381,7 +381,7 @@ lapply(colour, cli::make_ansi_style) |>
   })
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-17.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-17.svg" alt="A long purple colour bar followed by a list of ten NULL values" width="768" />
 
 The colourbar looks great. But all those NULLs, Ack!
 We can use `invisible` to suppress the output of the `cat` function.
@@ -398,7 +398,7 @@ invisible(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-18.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-18.svg" alt="A long purple colour bar with no extra output" width="768" />
 
 Now we have a nice purple colour bar.
 We are going to make the pride bar now.
@@ -419,7 +419,7 @@ invisible(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-19.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-19.svg" alt="A colour bar in the rainbow pride flag colours plus white, pink, light blue, brown and black" width="768" />
 
 Now, we need something that will detect that we are in the month of June, so we can toggle the pride colours rather than the purple.
 
@@ -457,7 +457,7 @@ invisible(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-21.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-21.svg" alt="The combined colour bar code output, showing the pride colour bar because the post was rendered in June" width="768" />
 
 Alrighty!
 We now have can make a file that:
@@ -548,7 +548,7 @@ if("praise" %in% instl){
 }
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-23.svg" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-23.svg" alt="Final custom R startup message with system info, bulleted library paths, a pride colour bar and a random praise for Mo" width="768" />
 
 There you have it!
 The piece of (rather long) code that customised my R startup to something shorter, more informative and also that makes me smile every time.

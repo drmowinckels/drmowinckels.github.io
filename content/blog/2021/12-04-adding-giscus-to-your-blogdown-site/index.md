@@ -34,7 +34,7 @@ I followed all the steps he provides for getting giscus installed for your githu
 
 The difference between Joel and me, is that I am not going to switch away from blogdown to distill. I love blogdown too much, and I love hugo too much. So where he starts describing how to get giscus working with distill, I’ll take you through getting it working with blogdown/hugo!
 
-# Creating a new layouts file
+## Creating a new layouts file
 
 This will require some navigation in your hugo theme’s folders.
 You will need to navigate to the html template for you blog/post sections or wherever your theme has the comments section defined.
@@ -96,7 +96,7 @@ your_site/
 What will happen, is that when hugo renders your site, it will use the layouts file in your folder rather than the theme’s folder. Its a way of customising hugo without disturbing the main theme.
 I saved it, rendered the site and it worked! I had giscus installed on my page.
 
-# Adding giscus to a theme
+## Adding giscus to a theme
 
 The theme for my site, is actually my own adaptation of the hugo theme [instoduction](https://github.com/victoriadrake/hugo-theme-introduction) by Victoria Drake. My version has a couple of extra features, like the options to have blogposts shown in a grid with images, rather than a simple list.
 
@@ -147,7 +147,7 @@ And in the example config.toml I added the following:
 This connects the information placed in the config file with the information that the comments.html template needs to work.
 This way, users of my theme need only fill in the correct information in the config.toml to get giscus working on their blog.
 
-# Using a custom theme.
+## Using a custom theme.
 
 Giscus also allows users to specify a custom theme to the comment section. I still want to tweak mine a little, but adding a custom theme was really a matter of making a css file that the “theme” part of the script wl poing to, rather than a pre-defined theme (like the default “light” theme).
 

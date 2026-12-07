@@ -128,6 +128,7 @@ These two, together with my symptom ratings of the evening before, produce a cal
 
 ```{r}
 #| label: measurements
+#| fig-alt: "Three panels of daily HR variability, resting HR and stability score from the Visible app, April 2024 to April 2025, with smoothed trends: HRV dips in autumn then recovers, resting HR rises in autumn then eases, stability dips around October then improves"
 # Set some ggplot2 defaults
 theme_set(theme_light())
 theme_update(
@@ -203,6 +204,7 @@ These are basically all the remaining tracker categories when you take away Meas
 
 ```{r}
 #| label: activities
+#| fig-alt: "Four panels of daily activity ratings over a year: emotionally stressful stays low, mentally demanding hovers around 1, physically active slowly rises, socially demanding peaks around December"
 visible <- visible |>
   mutate(
     type = case_match(
@@ -267,6 +269,7 @@ Let's have a look at symptoms.
 
 ```{r}
 #| label: symptoms
+#| fig-alt: "Grid of 25 daily symptom ratings over a year; most stay near zero, while allergies, constipation, joint pain, muscle weakness and nerve pain drop off early, and fatigue stays elevated throughout"
 #| output-height: 700px
 #| fig-height: 10
 visible |>
@@ -319,6 +322,7 @@ I think I would really like to look at that, despite knowing I have had little c
 
 ```{r}
 #| label: funcap-cats
+#| fig-alt: "Eight panels of monthly Funcap27 functional capacity by category over a year, with wide confidence bands; home and walking trend upward, light sensitivity declines, hygiene stays highest"
 #| output-height: 700px
 #| fig-height: 10
 
@@ -387,6 +391,7 @@ I think if we split the panels by each question in the questionnaire, though, we
 
 ```{r}
 #| label: funcap-all
+#| fig-alt: "Grid of all 27 Funcap27 questions plotted monthly over a year, showing which specific daily tasks improved, such as stepping outside and short walks, and which stayed at zero, such as working a full day or using public transport"
 #| output-height: 1700px
 #| fig-height: 20
 
@@ -432,6 +437,7 @@ Thankfully, scoring is just the mean of each day.
 
 ```{r}
 #| label: featured
+#| fig-alt: "Line chart of monthly average Funcap27 score from April 2024 to April 2025, dropping from 2.9 to 2 in May then climbing steadily to around 3.2"
 funcap_sum <- visible |>
   filter(category == "FunCap27") |>
   group_by(odate) |>
@@ -474,6 +480,7 @@ We really need to zoom in on smaller timeframes to get a proper view on how this
 
 ```{r}
 #| label: zoom-hrv
+#| fig-alt: "Daily HR variability bar charts split into four three-month panels, values mostly between 50 and 60 with a slight dip in late 2024"
 #| output-height: 1700px
 #| fig-height: 20
 
@@ -526,6 +533,7 @@ My (resting) HR has been fairly stable around 60 beats per minute, which is a de
 
 ```{r}
 #| label: zoom-hr
+#| fig-alt: "Daily resting heart rate bar charts split into four three-month panels, values mostly between 55 and 65, slightly higher in autumn 2024"
 #| output-height: 1700px
 #| fig-height: 20
 zooms$`Resting HR`
@@ -543,6 +551,7 @@ So it is very much a thing I need to be careful of, and knowing that now, I feel
 
 ```{r}
 #| label: zoom-stability
+#| fig-alt: "Daily stability score bar charts split into four three-month panels, scores mostly 3 to 4 with occasional drops to 1 or 2"
 #| output-height: 1700px
 #| fig-height: 20
 zooms$`Stability Score`
@@ -616,6 +625,7 @@ Matrix correlations need full observations (no `NA`s), and only numeric data.
 
 ```{r}
 #| label: correlation matrix
+#| fig-alt: "Heatmap correlation matrix of all tracked measurements, activities and symptoms; most correlations are weak, with stability score negatively correlated with crash, fatigue and resting HR, and a few grey rows for symptoms with no variance"
 #| output-height: 700px
 #| fig-height: 10
 visible_wide <- visible_wide |>
@@ -676,6 +686,7 @@ Then we plot it to have a look at what the results are telling us.
 
 ```{r}
 #| label: clustering
+#| fig-alt: "Circle packing diagram of hierarchical clustering of the tracked variables, grouping for example crash, fatigue and anxiety together, and HR variability, stability score and physical activity together"
 #| cache: true
 library(cluster)
 library(pvclust)

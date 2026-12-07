@@ -91,7 +91,7 @@ penguins %>%
 
     ## Warning: Removed 2 rows containing missing values (geom_point).
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" alt="Scatter plot of penguin bill depth against bill length, showing distinct clusters of points" width="672" />
 
 ``` r
 library(tidyr)

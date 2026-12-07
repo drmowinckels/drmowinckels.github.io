@@ -167,6 +167,7 @@ Once we have that, we can get our neat scree plot.
 
 ```{r}
 #| label: pca-scree
+#| fig-alt: "Scree plot of variance explained by each of 28 principal components; PC1 explains about 17 percent, PC2 about 9 percent, then the curve flattens from PC3 onward"
 
 ggplot(pca_variance, aes(x = component, y = var_exp)) +
   geom_line() +
@@ -212,6 +213,7 @@ We can create a nice barchart to show these loadings fairly easily with ggplot2
 
 ```{r}
 #| label: pca-facets
+#| fig-alt: "Bar charts of variable loadings on PC1, PC2 and PC3 in alphabetical order, with crowded overlapping labels that make the strongest contributors hard to see"
 
 loadings_df |>
   pivot_longer(
@@ -239,6 +241,7 @@ I'll make a special function that will order the x-axis according to the loading
 
 ```{r}
 #| label: pca-pretty
+#| fig-alt: "Loadings for PC1 to PC3 sorted from most positive to most negative: PC1 is led by fatigue and crash against stability score, PC2 by depression and nausea against resting HR, PC3 by joint pain and sleep against emotionally stressful"
 #| output-height: 400px
 #| fig-height: 12
 
@@ -286,6 +289,7 @@ This will place all the most important components in order at the very left of t
 
 ```{r}
 #| label: pca-pretty2
+#| fig-alt: "Absolute loadings for PC1 to PC3 sorted by size with a cut-off line at 0.2, coloured by sign, showing which trackers contribute strongly to each component"
 #| output-height: 400px
 #| fig-height: 12
 pca_bar2 <- function(data) {
@@ -330,7 +334,7 @@ I also added a horizontal line at the `0.2` loading value, to give us a general 
 Usually, people will use `0.3` or higher for larger samples.
 But my data is very little for a PCA, and we are just using it here as a fun way to explore my condition and symptoms, but as a rule to decide with scientific rigour.
 
-#### PC1: The "Overall Severity" or "Neurological Burden" Component
+### PC1: The "Overall Severity" or "Neurological Burden" Component
 
 Looking at the top plot for **PC1**, we see strong positive loadings (tall green bars) for `Fatigue`, `Nausea`, `Crash`, `Depression`, and `Headache`. 
 These are clearly my most debilitating and pervasive Long Covid symptoms. 
@@ -338,14 +342,14 @@ On the negative side (purple/blue bars), `Resting HR`, `HR Variability`, and `St
 This means that when these symptoms (fatigue, crash, depression, etc.) are high, my stability score is low, my resting heart rate is high, and my HRV is low.
 
 
-#### PC2: The "Inflammatory/Physical Discomfort" Component
+### PC2: The "Inflammatory/Physical Discomfort" Component
 
 Moving to the middle plot for **PC2**, we see different strong contributors. `Depression`, `Period`, `Nausea`, and `Physically active` (surprisingly, or perhaps inversely related) have high positive loadings. 
 On the negative side, `Resting HR` and `Muscle weakness` show strong negative loadings.
 
 This component seems to capture a dimension related to more general physical discomfort, potentially linked to inflammatory responses, and surprisingly, how physically active I *can be* (or how that activity impacts this cluster). 
 
-#### PC3: The "Exertion & Recovery Balance" Component
+### PC3: The "Exertion & Recovery Balance" Component
 
 The bottom plot for **PC3** is interesting. 
 We see high positive loadings for `Joint pain`, `Sleep`, `Muscle aches`, and `Brain fog`. 
@@ -445,6 +449,7 @@ With this data, we can finally get a nice flowchart of the trackers between the 
 
 ```{r}
 #| label: pca-sankey
+#| fig-alt: "Sankey diagram linking PC1, PC2 and PC3 through their strongest trackers to the symptom groups Neurological, Menstruation, Exertion and Emotional"
 
 sankey_df |>
   ggplot(aes(

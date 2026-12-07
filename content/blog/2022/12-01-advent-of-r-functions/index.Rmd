@@ -675,7 +675,7 @@ And most of the time, I get to use the standard build and wrap for subplots etc.
 But sometimes, I need some plot that is more specialised, needs som pre-computation of some sort before plotting.
 In those cases, I make a convenience function for the plotting, so I can call it at need, so make the same type of plot over and over for different settings.
 
-```{r}
+```{r, fig.alt=c("Bar chart of penguin counts by sex with percentage labels: about 48 percent female, 49 percent male and 3 percent missing", "Bar chart of penguin counts by species with percentage labels: Adelie 44 percent, Chinstrap 20 percent, Gentoo 36 percent", "Bar chart of penguin counts by island with percentage labels: Biscoe 49 percent, Dream 36 percent, Torgersen 15 percent")}
 library(ggplot2)
 library(dplyr)
 
@@ -718,7 +718,7 @@ Some times, it would be convenient to make subplots easily, and wrap them all to
 We can do this with yesterday's function, 
 by adding another layer of complexity!
 
-```{r}
+```{r, fig.alt=c("Three bar charts side by side, one per penguin species, each showing counts by sex with percentage labels", "Three bar charts side by side, one per penguin species, each showing counts by island; Chinstrap only on Dream and Gentoo only on Biscoe")}
 library(patchwork)
 ggbar_wrap <- function(data, wrap, grouping){
   # Nest data by wrapping column

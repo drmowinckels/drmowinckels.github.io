@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 Lately, I've been doing some work in getting [Hugo]() websites building through Github actions, and then have them deployed with Netlify. 
 Of course, once we are building with GitHub actions we _could_ also just use GitHub pages to deploy, and I'll show how you can do that too, even if I will keep using Netlify. 
 
-# Why build with GitHub actions and not let Netlify do all the job?
+## Why build with GitHub actions and not let Netlify do all the job?
 
 Well, there is definitely good reasons to let Netlify do all the work for you.
 The less you are doing your self, the less you have to maintain, and long-term maintenance of things can take a toll.
@@ -40,7 +40,7 @@ This page contains a plot of my publication citations, and also a knitted academ
 These are files I _don't_ want in my history, blowing up my repository size at every knit. 
 And at every knit is often in my case, as I update them daily through GitHub actions (I'll get to that shortly) so that people can get update information about my research activities without me having to do too much work on that aspect of it. 
 
-# How do you keep the files out of version control but rendered on your website?
+## How do you keep the files out of version control but rendered on your website?
 
 This is where GitHub Actions shines.
 GitHub Actions is a service that runs Continuous Integration, meaning that using a set-up file you can ask workers (computers run by GitHub) to do certain operations on your repository at certain triggers (at push, pull-requests or even on a schedule with crontab). 
@@ -49,7 +49,7 @@ This if often used for package and pipeline testing, but can also be used to bui
 What we want is Github Actions to run certain operations on a set schedule, build our website with hugo, and then trigger a Netlify deployment. 
 In particular, we want to render the `content/about.Rmd` and knit my CV which is located in `content/about/resume/am_mowinckel_cv.Rmd`, and _not_ commit these to git, just have them rendered right before Hugo build
 
-# Where to start?
+## Where to start?
 
 First, you'll need to have your website repository on GitHub. 
 There are other CI services one can use, but GitHub is free and so are its actions for small jobs like what we want to do. 

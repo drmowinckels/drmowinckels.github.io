@@ -214,6 +214,7 @@ This can be useful for debugging, and it's just nice to know.
 To do this, I'm going to use the {cli} package, which can print nice colours, bullet points and all sorts of fun things!
 
 ```{asciicast}
+#| fig-alt: "Terminal output printing the R version, macOS version and system time with cli"
 if("cli" %in% utils::installed.packages()){
   cli::cli_text(R.version.string)
   cli::cli_text("Running under {utils::osVersion}")
@@ -238,6 +239,7 @@ In particular, this will also help expose if you are in an {renv} project, as th
 Now that we know where out libraries are set to, we can print this information in a nice way using the {cli} package, with `cli_bullets`.
 
 ```{asciicast}
+#| fig-alt: "Terminal output listing the two library paths as plain cli bullets"
 cli::cli_bullets(.libPaths())
 ```
 
@@ -256,6 +258,7 @@ stats::setNames(.libPaths(),
 Now that we have all the pieces, we can feed them to cli_bullets.
 
 ```{asciicast}
+#| fig-alt: "Terminal output listing the two library paths, each prefixed with a bullet point"
 cli::cli_bullets(
   stats::setNames(.libPaths(),
                   rep("*", length(.libPaths())
@@ -271,6 +274,7 @@ cat("\014")
 ```
 
 ```{asciicast}
+#| fig-alt: "Terminal startup message with R version, OS, system time, bulleted library paths and a random praise for Mo"
 instl <- utils::installed.packages()
 if("cli" %in% instl){
   cli::cli_text(R.version.string)
@@ -317,6 +321,7 @@ If you don't know about the `apply` functions, then [I have a post on that](/blo
 In short, its a type of loop, that applies the same function to all values of a vector.
 
 ```{asciicast}
+#| fig-alt: "Terminal output of a list of ten cli ANSI style objects"
 colour <- rep("#88398a", 10)
 lapply(colour, cli::make_ansi_style) 
 ```
@@ -340,6 +345,7 @@ Here is the true tricky part.
 The ansi-colour style we have is actually a list of functions that can be applied to a string.
 
 ```{asciicast}
+#| fig-alt: "Terminal output of a single purple bar of six block characters, printed as a cli ANSI string"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 style <- cli::make_ansi_style("#88398a") 
 style(thick_bar)
@@ -348,6 +354,7 @@ style(thick_bar)
 Lastly, we need to `cat` this again, to print it nicely to the console.
 
 ```{asciicast}
+#| fig-alt: "A single purple bar of six block characters printed with cat"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 style <- cli::make_ansi_style("#88398a") 
 cat(style(thick_bar))
@@ -356,6 +363,7 @@ cat(style(thick_bar))
 Now, since we want a longer bar, we need to apply across all the 10 colours specified.
 
 ```{asciicast}
+#| fig-alt: "A long purple colour bar followed by a list of ten NULL values"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 lapply(colour, cli::make_ansi_style) |>
@@ -368,6 +376,7 @@ The colourbar looks great. But all those NULLs, Ack!
 We can use `invisible` to suppress the output of the `cat` function.
 
 ```{asciicast}
+#| fig-alt: "A long purple colour bar with no extra output"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 
@@ -385,6 +394,7 @@ We need to make a vector of the pride colours.
 I'm going to use the hex codes for the pride flag colours.
 
 ```{asciicast}
+#| fig-alt: "A colour bar in the rainbow pride flag colours plus white, pink, light blue, brown and black"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- c("#e50000", "#ff8d00", "#ffee00",
                     "#028121", "#004cff", "#770088",
@@ -411,6 +421,7 @@ grepl("-06-", Sys.Date() )
 Putting it all together as chunk together, we get a piece of code that will create our custom colourbar.
 
 ```{asciicast}
+#| fig-alt: "The combined colour bar code output, showing the pride colour bar because the post was rendered in June"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 if(grepl("-06-", Sys.Date() )){
@@ -482,6 +493,7 @@ if(interactive()){
 ```
 
 ```{asciicast, verbose=FALSE}
+#| fig-alt: "Final custom R startup message with system info, bulleted library paths, a pride colour bar and a random praise for Mo"
 instl <- utils::installed.packages()
 if("cli" %in% instl){
   cli::cli_text(R.version.string)

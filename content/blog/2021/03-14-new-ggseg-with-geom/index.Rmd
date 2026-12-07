@@ -36,7 +36,7 @@ Before, it was rather cumbersome to re-position the brain slices as you'd like t
 
 Let's have a look at it.
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas drawn with ggseg() in the default dispersed position, four brain views in a single row labelled by hemisphere"}
 library(ggplot2)
 library(ggseg)
 
@@ -52,7 +52,7 @@ Where the brain slices are ordered neatly in a single row.
 
 This can be changes to a grid by using the "stacked" position.
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas drawn with ggseg() in the stacked position, lateral and medial views in a two by two grid with hemispheres as rows"}
 ggseg(atlas = dk, 
       mapping = aes(fill = region),
       show.legend = FALSE, 
@@ -67,7 +67,7 @@ But in the geom, we have more flexibility because of the position!
 
 When using the geom, the syntax is quite different from `ggseg()` but more close to other ggplots.
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas drawn with geom_brain(), four views in a single row with regions filled automatically and numeric axes"}
 ggplot() +
   geom_brain(atlas = dk, show.legend = FALSE)
 ```
@@ -90,7 +90,7 @@ Currently, this only works for the cortical atlases, I'm working on something ev
 So, the new ggseg version now also comes with a `position_brain()` function, that is meant to be called from _within `geom_brain()`_. 
 It takes a formula, that should be familiar to ggplot users used to working with facets, in particular `facet_grid()`. 
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas positioned with position_brain(hemi ~ side), hemispheres in rows and lateral and medial sides in columns"}
 ggplot() +
   geom_brain(
     atlas = dk, 
@@ -102,7 +102,7 @@ ggplot() +
 See what's happened? By using the formula, we could now position the slices so that the hemispheres are in each row, and the lateral/medial side are in the columns.
 We could easily switch that up, though, so that the sides are in rows and hemisphere in columns
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas positioned with position_brain(side ~ hemi), sides in rows and hemispheres in columns"}
 ggplot() +
   geom_brain(
     atlas = dk, 
@@ -113,7 +113,7 @@ ggplot() +
 
 We could even alter their order in the default single row if we wanted.
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas positioned with position_brain(. ~ side + hemi), four views in a single row reordered by side then hemisphere"}
 ggplot() +
   geom_brain(
     atlas = dk, 
@@ -124,7 +124,7 @@ ggplot() +
 
 or get them stacked in one single column.
 
-```{r}
+```{r, fig.alt="Desikan-Killiany atlas positioned with position_brain(side + hemi ~ .), four views stacked in a single column"}
 ggplot() +
   geom_brain(
     atlas = dk, 
@@ -141,7 +141,7 @@ So do please explore the newer ggseg-package, I believe it's truly a step up fro
 It is also now filled with custom S3 classes for the atlases, meaning you'll have better print, plot and other methods related to the atlases.
 These should together give everyone a better experience with the package and all the atlases that are compatible with this plotting system we have created.
 
-```{r featured}
+```{r featured, fig.alt="Desikan-Killiany cortical atlas plotted with the atlas plot method and theme_brain2, two by two grid of lateral and medial views in distinct region colours"}
 plot(dk, 
      show.legend = FALSE,
      position = position_brain(hemi ~ side)

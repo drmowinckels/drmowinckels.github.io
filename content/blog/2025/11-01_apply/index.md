@@ -766,7 +766,7 @@ image(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" width="720" />
+<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" alt="Viridis heatmap of the group average fMRI signal for axial slice z=20 at timepoint 50, showing a brain outline with the brightest values along the frontal edge" width="720" />
 
 This gives you a 4D array representing the average response across all participants.
 This is your group template - what the "average brain" is doing during this task.

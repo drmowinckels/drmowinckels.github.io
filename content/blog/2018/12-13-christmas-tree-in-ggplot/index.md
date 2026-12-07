@@ -249,5 +249,5 @@ cone %>%
 
 There you go! My little Christmas tree!
 
-# Merry Christmas, y'all!
+## Merry Christmas, y'all!
 

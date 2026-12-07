@@ -214,7 +214,7 @@ ggplot(pca_variance, aes(x = component, y = var_exp)) +
   scale_x_continuous(breaks = scales::pretty_breaks(n = 10))
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/pca-scree-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/pca-scree-1.png" alt="Scree plot of variance explained by each of 28 principal components; PC1 explains about 17 percent, PC2 about 9 percent, then the curve flattens from PC3 onward" width="768" />
 
 **What the Scree Plot tells us:** This plot helps us decide how many principal components are worth interpreting.
 Usually, we focus on the components before the "elbow."
@@ -281,7 +281,7 @@ loadings_df |>
   )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/pca-facets-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/pca-facets-1.png" alt="Bar charts of variable loadings on PC1, PC2 and PC3 in alphabetical order, with crowded overlapping labels that make the strongest contributors hard to see" width="768" />
 
 Downside with using facets here, is that while the trackers are the same across each plot, it also makes it harder in this case to clearly see which trackers contribute the most to each component.
 I'll make a special function that will order the x-axis according to the loading value, and then make each plot individually before we put them together again with {patchwork}.
@@ -323,7 +323,7 @@ loadings_df |>
   )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/pca-pretty-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/pca-pretty-1.png" alt="Loadings for PC1 to PC3 sorted from most positive to most negative: PC1 is led by fatigue and crash against stability score, PC2 by depression and nausea against resting HR, PC3 by joint pain and sleep against emotionally stressful" width="768" />
 
 This is starting to look much easier to interpret now.
 Now, we can focus on the trackers that contribute most on each end of the scale.
@@ -367,7 +367,7 @@ loadings_df |>
   )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/pca-pretty2-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/pca-pretty2-1.png" alt="Absolute loadings for PC1 to PC3 sorted by size with a cut-off line at 0.2, coloured by sign, showing which trackers contribute strongly to each component" width="768" />
 
 I like this plot much better.
 The directionality of the most important factors are very clear, and we can more easily see what contributes the most.
@@ -375,21 +375,21 @@ I also added a horizontal line at the `0.2` loading value, to give us a general 
 Usually, people will use `0.3` or higher for larger samples.
 But my data is very little for a PCA, and we are just using it here as a fun way to explore my condition and symptoms, but as a rule to decide with scientific rigour.
 
-#### PC1: The "Overall Severity" or "Neurological Burden" Component
+### PC1: The "Overall Severity" or "Neurological Burden" Component
 
 Looking at the top plot for **PC1**, we see strong positive loadings (tall green bars) for `Fatigue`, `Nausea`, `Crash`, `Depression`, and `Headache`.
 These are clearly my most debilitating and pervasive Long Covid symptoms.
 On the negative side (purple/blue bars), `Resting HR`, `HR Variability`, and `Stability Score` have strong negative loadings.
 This means that when these symptoms (fatigue, crash, depression, etc.) are high, my stability score is low, my resting heart rate is high, and my HRV is low.
 
-#### PC2: The "Inflammatory/Physical Discomfort" Component
+### PC2: The "Inflammatory/Physical Discomfort" Component
 
 Moving to the middle plot for **PC2**, we see different strong contributors. `Depression`, `Period`, `Nausea`, and `Physically active` (surprisingly, or perhaps inversely related) have high positive loadings.
 On the negative side, `Resting HR` and `Muscle weakness` show strong negative loadings.
 
 This component seems to capture a dimension related to more general physical discomfort, potentially linked to inflammatory responses, and surprisingly, how physically active I _can be_ (or how that activity impacts this cluster).
 
-#### PC3: The "Exertion & Recovery Balance" Component
+### PC3: The "Exertion & Recovery Balance" Component
 
 The bottom plot for **PC3** is interesting.
 We see high positive loadings for `Joint pain`, `Sleep`, `Muscle aches`, and `Brain fog`.
@@ -541,7 +541,7 @@ sankey_df |>
   theme_void()
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/pca-sankey-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/pca-sankey-1.png" alt="Sankey diagram linking PC1, PC2 and PC3 through their strongest trackers to the symptom groups Neurological, Menstruation, Exertion and Emotional" width="768" />
 
 The Principal Component Analysis (PCA) is represented by the **leftmost two stages (PC -\> Tracker)**.
 This shows how individual symptoms (trackers) load onto the underlying, statistically derived principal components (PC1, PC2, PC3).

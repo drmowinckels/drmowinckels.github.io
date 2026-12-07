@@ -48,7 +48,7 @@ In a two-day workshop, there is a vast amount of information that is disseminate
     - If proper documentation exists, and even vignettes, use the `pkgdown` package to create a lovely website with all this documentation organized in a nice way  
 
 
-<img src="https://github.com/r-lib/usethis/raw/master/man/figures/logo.png" width="20%" /><img src="https://github.com/r-lib/testthat/raw/master/man/figures/logo.png" width="20%" /><img src="https://github.com/r-lib/pkgdown/raw/master/man/figures/logo.png" width="20%" /><img src="https://github.com/r-lib/devtools/raw/master/man/figures/logo.svg?sanitize=true" width="20%" /><img src="https://github.com/dreamRs/prefixer/raw/master/man/figures/logo_prefixer.png" width="20%" />
+<img src="https://github.com/r-lib/usethis/raw/master/man/figures/logo.png" alt="usethis hex logo" width="20%" /><img src="https://github.com/r-lib/testthat/raw/master/man/figures/logo.png" alt="testthat hex logo" width="20%" /><img src="https://github.com/r-lib/pkgdown/raw/master/man/figures/logo.png" alt="pkgdown hex logo" width="20%" /><img src="https://github.com/r-lib/devtools/raw/master/man/figures/logo.svg?sanitize=true" alt="devtools hex logo" width="20%" /><img src="https://github.com/dreamRs/prefixer/raw/master/man/figures/logo_prefixer.png" alt="prefixer hex logo" width="20%" />
 
 ## Get started
 ### Create a package

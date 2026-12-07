@@ -393,4 +393,4 @@ data |>
   theme_minimal()
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" alt="Density curves of reaction times for five data files, all peaking around 1000 ms with long right tails; data_04 peaks slightly later and data_05 is flatter" width="768" />

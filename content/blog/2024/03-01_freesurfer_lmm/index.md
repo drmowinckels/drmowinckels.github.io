@@ -784,7 +784,7 @@ qdec |>
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" alt="Tile plot of the qdec file content, one row per car and one column per variable, where binary dummy columns for cylinders and gears show two colours and standardised continuous columns show a gradient" width="672" />
 
 Through this plot I can see which data is binary (column only has two colours),
 and which are continuous (column has a gradient of colours).

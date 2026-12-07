@@ -44,12 +44,12 @@ Knowledge of the source of the data, the context in which the data was collected
 But these things all depend on the data at hand, and as such I will focus on how you can run models in R, and it will be up to you to try to translate your hypothesis into a model. 
 This can be hard, I have almost daily discussions with co-workers regarding this point.
 
-I am no genious here, I got the inspiration for this post from this amazing sheet made by [Jonas Kristoffer Lindeløv](Jonas Kristoffer Lindeløv)
+I am no genious here, I got the inspiration for this post from this amazing sheet made by [Jonas Kristoffer Lindeløv](https://lindeloev.github.io/tests-as-linear/)
 
 <iframe src="https://lindeloev.github.io/tests-as-linear/linear_tests_cheat_sheet.pdf" width ="100%" height="800px"></iframe>
 
 
-# R model syntax
+## R model syntax
 Before we get started, let's cover some R syntax regarding modelling. 
 While there might be specific versions of this formula depending on the modelling you are doing, there are general rules in R on how we specify models. 
 
@@ -145,7 +145,7 @@ tibble(eData)
 To summarise the data quickly, we have an experimental dataset, with two groups. One group has been given an intervention for depression, and the other is a control group. 
 We have depression scores from three time points, and each person has a single row of data, as would be expected from an SPSS file.
 
-# T-tests
+## T-tests
 The good old t-tests, tests your hypothesis against the null.
 In short, it tests whether your data deviates enough from a normal distribution around 0.
 R has a built in t-test version we can run, and we can test if depression scores at the first measurement deviates from null.
@@ -395,7 +395,7 @@ results
 See that all three models are giving us the same result? 
 The third model does so because we have pre-calculated the difference scores, rather than doing it formulaically within the `lm` function. 
 
-# Correlations
+## Correlations
 It's quite common to test correlations of two variables. 
 If you have two continuous (scalar) variables, you likely want to know the correlation between the two and if the correlation is significant (let's leave the significance debate aside during this post). 
 We will do a Peasons R tests here, though there are also other options.
@@ -499,7 +499,7 @@ This is because the linear model also will provide you with the intercept estima
 There is a slight deviation on the beta-coefficients between the two models, but they are almost identical, and both statistic and p-value for the correlation of `x` (here: depression score at end of study) with `y` (here: depression score at baseline) are the same.  
 
 
-# One-way ANOVA
+## One-way ANOVA
 Analyses of variance, likely the most staple analysis in psychology, together with its cousin ANCOVA of course.
 The models become more complex now, as we have more than one predictor for the dependent variable. 
 Let's say we want to know if there are differences between the two groups in terms of the baseline depression score. 
@@ -656,7 +656,7 @@ model_4_anova_tidy$statistic[1]
 that is so neat!
 
 
-# ANCOVA
+## ANCOVA
 Analysis of covariance is something you would run if you had another continuous (scalar) variable you want to use as a predictor for your dependent variable. 
 For instance, we have a measure of confidence, perhaps confidence levels at baseline affect the success of the intervention? 
 
@@ -804,7 +804,7 @@ model_5_ancova_tidy$statistic
 
 
 
-# Two-way ANOVA
+## Two-way ANOVA
 If we want to run a two-way anova, with two predictors having each their own main effect as well as an interaction term between them, we add them in the formula. Here we'll add a test for sex differences, and whether there is a sex difference within the groups on the depression change.
 
 
