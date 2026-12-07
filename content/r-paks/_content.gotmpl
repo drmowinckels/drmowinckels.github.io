@@ -1,8 +1,14 @@
 {{- /* One page per package in data/packages.json (scripts/get_packages.sh), in
        the order the script sorts them: most-starred first. Each package lives
        only in the wall's dialog. `list` has to be spelled out: an adapter page
-       with `render: never` otherwise drops out of the section's .Pages. */ -}}
-{{- range $i, $pkg := hugo.Data.packages }}
+       with `render: never` otherwise drops out of the section's .Pages.
+       The ggsegverse atlas packages (ggseg + capital) are left off the wall;
+       the ggseg core packages stay. */ -}}
+{{- $packages := slice }}
+{{- range hugo.Data.packages }}
+  {{- if not (findRE `^ggseg[A-Z]` .name) }}{{ $packages = $packages | append . }}{{ end }}
+{{- end }}
+{{- range $i, $pkg := $packages }}
   {{- $links := slice }}
   {{- with $pkg.docs }}{{ $links = $links | append (dict "text" "Documentation" "url" . "icon" "website") }}{{ end }}
   {{- with $pkg.source }}{{ $links = $links | append (dict "text" "Source" "url" . "icon" "github") }}{{ end }}
@@ -16,7 +22,7 @@
     "build" (dict "render" "never" "list" "always")
     "content" (dict "mediaType" "text/markdown" "value" $pkg.description)
     "params" (dict
-      "eyebrow" (cond (findRE `^ggseg[A-Z]` $pkg.name) "Brain atlas" "R package")
+      "eyebrow" "R package"
       "lead" $pkg.title
       "image" $pkg.logo
       "version" $pkg.version
