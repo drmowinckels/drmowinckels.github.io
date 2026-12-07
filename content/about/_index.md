@@ -1,4 +1,5 @@
 ---
+roomCount: false
 title: About
 layout: about
 name: Athanasia Mo Mowinckel

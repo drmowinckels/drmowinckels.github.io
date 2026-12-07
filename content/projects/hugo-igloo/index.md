@@ -10,8 +10,8 @@ social_media:
     - icon: world
       link: https://drmowinckels.io/hugo-igloo/
 summary: |
-    This is a theme for creating a website theme for the [Hugo](https://gohugo.io/) static site generator. The Hugo Igloo
-    theme is the theme of my website and created using UIkit 3. 
+    My first theme for the [Hugo](https://gohugo.io/) static site generator, built with UIkit 3.
+    It was the theme of this website until the 2027 relaunch.
 ---
 
 As a good friend said once: 
