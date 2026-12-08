@@ -1,7 +1,7 @@
 ---
 title: R packages
 dek: Tools I needed, tidied up so others can use them too
-ornament: walnut
+ornament: anemone
 weight: 20
 lead: >-
   Forty-odd packages, most of them small. Each one started as a problem I kept

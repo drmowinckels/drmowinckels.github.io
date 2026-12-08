@@ -1,7 +1,7 @@
 ---
 title: Brain atlases
 dek: Turning a parcellation into a figure you can read
-ornament: anemone
+ornament: walnut
 weight: 10
 lead: >-
   A brain atlas is a table of region names with no picture attached. The ggseg
