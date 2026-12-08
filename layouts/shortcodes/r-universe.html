@@ -1,0 +1,18 @@
+{{/* The packages in an r-universe, listed live in the reader's browser.
+
+       {{< r-universe universe="ggsegverse" prefix="ggseg" exclude="ggseg ggseg3d" >}}
+
+     Without the script, or when the API does not answer, the reader keeps a
+     link to the universe itself. */}}
+{{- $universe := .Get "universe" -}}
+{{- if not $universe -}}
+  {{- errorf "r-universe shortcode: no %q parameter (%s)" "universe" .Position -}}
+{{- end -}}
+<div class="r-universe" data-universe="{{ $universe }}" data-prefix="{{ .Get "prefix" }}" data-exclude="{{ .Get "exclude" }}">
+  <p><a href="https://{{ $universe }}.r-universe.dev">Browse the packages on r-universe</a></p>
+</div>
+{{- if not (.Page.Store.Get "r-universe-script") }}
+  {{- .Page.Store.Set "r-universe-script" true }}
+  {{- $js := resources.Get "js/r-universe.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
