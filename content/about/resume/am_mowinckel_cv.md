@@ -84,7 +84,7 @@ bind_rows(
 
 ```{r results='asis'}
 cat("\\footnotesize
-I am passionate about increasing the representation and retention of women in science, and in improving the formal training and competencies taught at the University. These interests are evident from task force and board memberships, and in activities I engage in outside of work, like R-Ladies.
+I am passionate about increasing the representation and retention of women in science, and in improving the formal training and competencies taught at the University. These interests are evident from task force and board memberships, and in activities I engage in outside of work, like RLadies+.
 ")
 ```
 
@@ -99,8 +99,8 @@ do.call(bind_rows,
     with = glue("{`membership-summary.organization.name`}"),
     where = `membership-summary.organization.address.city`,
     why = c(
-      "Global coordination of R-Ladies as a non-profit organisation",
-      "Assisting in daily coordination and webpage maintenance of R-Ladies globally",
+      "Global coordination of RLadies+ as a non-profit organisation",
+      "Assisting in daily coordination and webpage maintenance of RLadies+ globally",
       "Initiative running events for coding, networking and support of minority genders in the R-community")
   )
 

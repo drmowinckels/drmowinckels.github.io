@@ -35,7 +35,7 @@ So they're a mixed bunch. Some are infrastructure for the places I work:
 of Oslo's survey service, and [tsdrtools](https://github.com/lcbc-uio/tsdrtools)
 makes working on TSD, the university's secure research cluster, a little less
 painful. Some are for the community:
-[meetupr](https://rladies.github.io/meetupr/) is what R-Ladies chapters use to
+[meetupr](https://rladies.github.io/meetupr/) is what RLadies+ chapters use to
 pull their events. And some, like
 [neuromapr](https://lcbc-uio.github.io/neuromapr/), grew out of the
 brain-atlas work and took on a life of their own.

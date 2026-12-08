@@ -27,7 +27,7 @@ I'm a certified [Software Carpentry](https://software-carpentry.org/)
 instructor, and a lot of how I teach comes from there: live coding, small
 steps, and lots of room for mistakes. I teach at the University of Oslo's
 Digital Scholarship Days, and I've hosted workshops through rOpenSci and
-R-Ladies.
+RLadies+.
 
 Every workshop also teaches me something. Nothing shows you where your
 explanation has a hole faster than a room full of people trying to follow it.
