@@ -1,0 +1,29 @@
+---
+eyebrow: "Website"
+lead: "The [RLadies+](https://rladies.org/) website, built with Hugo from the community's own data."
+title: "The RLadies+ website"
+image_alt: "The RLadies+ logomark in lavender on a purple hexagon."
+date: 2019-10-23
+tags:
+  - rladies
+  - hugo
+  - community
+social_media:
+  - icon: github
+    link: https://github.com/rladies/rladies.github.io
+  - icon: world
+    link: https://rladies.org/
+summary: |
+  The RLadies+ website, built with Hugo and deployed on Netlify. Chapter pages, the speaker directory and event listings are generated from the community's own data repositories.
+---
+
+The RLadies+ website is the front door for the global community: chapters,
+events, the speaker directory, the blog and the news. It is built with
+[Hugo](https://gohugo.io/) and deployed on Netlify.
+
+Much of the site is not written by hand. Each build pulls the directory and the
+Meetup archive from their own repositories, fills in pages that have not yet
+been translated, and renders it all into one multilingual site. How it fits
+together is documented in the
+[RLadies+ Organisational Guide](https://guide.rladies.org/website/), so that
+the next maintainer does not have to reverse-engineer it.
