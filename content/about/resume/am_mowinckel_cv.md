@@ -4,7 +4,7 @@ date: "`r format(Sys.time(), '%B, %Y')`"
 qualifications: PhD
 position: Staff Scientist
 email: a.m.mowinckel@psykologi.uio.no
-profilepic: ../profile.png
+profilepic: ../photo.png
 www: "drmowinckels.io/"
 github: drmowinckels
 linkedin: drmowinckels
