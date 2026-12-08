@@ -9,7 +9,7 @@ tags:
   - programming
   - IDE
   - RStudio
-  - VScode
+  - vscode
 slug: "ide"
 image: feature.jpeg
 image_alt: A minimalist abstract image representing IDEs, with interconnected nodes symbolizing different programming environments.

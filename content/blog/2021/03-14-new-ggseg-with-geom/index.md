@@ -6,7 +6,7 @@ date: '2021-03-14'
 categories: []
 tags:
   - R
-  - Neuroimaging
+  - neuroimaging
   - ggseg
 image: 'index_files/figure-html/featured-1.png' 
 slug: "new-ggseg-with-geom"

@@ -6,7 +6,7 @@ date: '2018-08-30'
 output:
   html_document:
     keep_md: yes
-tags: [Plots, Packages, Neuroimaging, R]
+tags: [plots, Packages, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.png'
 slug: "introducing-the-ggseg-r-package-for-brain-segmentations"
 aliases:

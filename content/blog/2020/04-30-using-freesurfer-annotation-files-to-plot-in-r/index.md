@@ -6,7 +6,7 @@ date: '2020-04-30'
 output:
   html_document:
     keep_md: yes
-tags: [R, Neuroimaging, Plots]
+tags: [R, neuroimaging, plots]
 image: 'index_files/figure-html/featured-1.png'
 slug: "using-freesurfer-annotation-files-to-plot-in-r"
 aliases:

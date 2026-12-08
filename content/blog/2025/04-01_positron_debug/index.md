@@ -10,9 +10,9 @@ date: "2025-04-01"
 categories: []
 tags:
   - R
-  - Positron
+  - positron
   - IDE
-  - Debugging
+  - debugging
 slug: "positron-debugging"
 image: img/featured.png
 image_alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."

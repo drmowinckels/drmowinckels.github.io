@@ -6,7 +6,7 @@ date: '2018-05-25'
 output:
   html_document:
     keep_md: yes
-tags: [Plots, Neuroimaging, R]
+tags: [plots, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.png'
 slug: "circluar-plots-in-r-and-adding-images"
 aliases:

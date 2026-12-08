@@ -7,7 +7,7 @@ output:
   html_document:
     keep_md: yes
 allow_html: true
-tags: [Packages, Neuroimaging, Plots, R]
+tags: [Packages, neuroimaging, plots, R]
 image: "ggseg3d_still.png"
 slug: "ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly"
 aliases:

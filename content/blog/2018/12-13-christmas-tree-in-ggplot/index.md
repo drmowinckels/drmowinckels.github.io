@@ -6,7 +6,7 @@ date: '2018-12-13'
 output:
   html_document:
     keep_md: yes
-tags: [R, plot]
+tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
 slug: "christmas-tree-in-ggplot"
 aliases:

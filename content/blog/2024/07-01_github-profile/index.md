@@ -5,7 +5,7 @@ author: "Athanasia M. Mowinckel"
 date: '2024-07-01'
 categories: []
 tags:
-  - r
+  - R
   - GitHub
   - GitHub Actions
 slug: "github-profile"

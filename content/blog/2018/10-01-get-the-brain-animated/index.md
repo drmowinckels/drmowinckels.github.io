@@ -6,7 +6,7 @@ date: '2018-10-01'
 output:
   html_document:
     keep_md: yes
-tags: [Packages, Neuroimaging, R]
+tags: [Packages, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.gif' 
 slug: "get-the-brain-animated"
 aliases:

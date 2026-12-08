@@ -9,7 +9,7 @@ format:
       - ../../../../figure-to-markdown.lua
 tags:
   - R
-  - package development
+  - package-development
   - debugging
   - wrappers
 slug: sitrep-functions

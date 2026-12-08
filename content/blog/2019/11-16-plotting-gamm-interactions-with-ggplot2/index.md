@@ -6,7 +6,7 @@ date: '2019-11-16'
 output:
   html_document:
     keep_md: yes
-tags: [R, GAMM] 
+tags: [R, GAMM]
 image: 'index_files/figure-html/featured-1.png'
 slug: "plotting-gamm-interactions-with-ggplot2"
 aliases:

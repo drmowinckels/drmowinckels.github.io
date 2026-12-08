@@ -5,7 +5,7 @@ author: "Athanasia M. Mowinckel"
 date: '2024-06-01'
 categories: []
 tags:
-  - r
+  - R
   - startup
   - pride
 slug: "rproject"

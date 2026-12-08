@@ -10,7 +10,7 @@ date: "2024-11-01"
 categories:
   - apply-series
 tags:
-  - r
+  - R
   - iterating
 slug: lapply-files
 image: index.markdown_strict_files/figure-markdown_strict/featured-1.png

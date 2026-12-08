@@ -6,7 +6,7 @@ date: '2020-12-31'
 categories: []
 tags:
   - R
-  - Plots
+  - plots
 output:
   html_document:
     keep_md: yes

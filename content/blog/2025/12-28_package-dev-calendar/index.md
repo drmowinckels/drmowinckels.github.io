@@ -11,7 +11,7 @@ tags:
   - R
   - rpackageadvent2025
   - development
-  - advent
+  - advent calendar
   - tutorial
 slug: rpackage-dev-calendar
 seo: 25 days of modern R package development tools, techniques, and best practices

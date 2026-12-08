@@ -7,7 +7,7 @@ draft: true
 categories: []
 tags:
   - R
-  - plot
+  - plots
 slug: "external-images-to-heatplots"
 aliases:
   - '/blog/2021-04-02-external-images-to-heatplots'

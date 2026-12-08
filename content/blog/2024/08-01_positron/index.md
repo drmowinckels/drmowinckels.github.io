@@ -8,7 +8,7 @@ author: "Athanasia M. Mowinckel"
 date: '2024-08-01'
 categories: []
 tags:
-  - r
+  - R
   - data science
   - IDE
   - positron

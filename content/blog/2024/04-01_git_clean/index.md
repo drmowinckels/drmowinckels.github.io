@@ -8,8 +8,8 @@ image: 'confused-kitten.png'
 tags:
   - git
   - fail
-  - rstudio
-  - r
+  - RStudio
+  - R
 slug: "git-clean-woes"
 aliases:
   - '/blog/2024/2024/git-clean-woes/'

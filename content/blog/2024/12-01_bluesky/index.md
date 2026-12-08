@@ -9,7 +9,7 @@ author: "Athanasia M. Mowinckel"
 date: '2024-12-02'
 categories: 
 tags:
-  - r
+  - R
   - GitHub
   - API
   - Bluesky

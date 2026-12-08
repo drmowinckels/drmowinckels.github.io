@@ -6,7 +6,7 @@ date: '2019-12-11'
 output:
   html_document:
     keep_md: yes
-tags: [R, Plots]
+tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
 slug: "do-you-wanna-build-a-snowman"
 aliases:
