@@ -10,11 +10,20 @@ tags:
   - r-package
   - github-actions
   - community
-social_media:
-  - icon: github
-    link: https://github.com/rladies/jinx
-  - icon: world
-    link: https://rladies.github.io/jinx/
+facts:
+  - label: Since
+    value: "2026"
+  - label: Language
+    value: "R"
+  - label: Runs on
+    value: "GitHub Actions & Slack"
+links:
+  - text: Source
+    url: https://github.com/rladies/jinx
+    icon: github
+  - text: Documentation
+    url: https://rladies.github.io/jinx/
+    icon: website
 summary: |
   The operations bot for RLadies+. Organisers type `/jinx ...` in Slack or in a comment on any RLadies+ issue or pull request, and the same R package answers.
 ---

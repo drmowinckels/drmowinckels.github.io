@@ -9,11 +9,20 @@ tags:
   - rladies
   - hugo
   - community
-social_media:
-  - icon: github
-    link: https://github.com/rladies/rladies.github.io
-  - icon: world
-    link: https://rladies.org/
+facts:
+  - label: Since
+    value: "2019"
+  - label: Built with
+    value: "Hugo"
+  - label: Hosted on
+    value: "Netlify"
+links:
+  - text: Source
+    url: https://github.com/rladies/rladies.github.io
+    icon: github
+  - text: rladies.org
+    url: https://rladies.org/
+    icon: website
 summary: |
   The RLadies+ website, built with Hugo and deployed on Netlify. Chapter pages, the speaker directory and event listings are generated from the community's own data repositories.
 ---

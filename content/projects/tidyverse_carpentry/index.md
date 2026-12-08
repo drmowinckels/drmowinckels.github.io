@@ -6,28 +6,49 @@ mark: carpentries
 image: "https://www.tidyverse.org/images/hex-tidyverse.png"
 date: 2022-06-17
 tags:
-    - workshop
-    - tidyverse
-    - carpentry
-social_media:
-    - icon: github
-      link: https://github.com/drmowinckels/tidyquintro
-    - icon: world
-      link: https://drmowinckels.io/tidyquintro/
+  - workshop
+  - tidyverse
+  - carpentry
+facts:
+  - label: Length
+    value: "4 hours to 2 days"
+  - label: Style
+    value: "Carpentries"
+  - label: For
+    value: "Beginners & base-R users"
+links:
+  - text: Source
+    url: https://github.com/drmowinckels/tidyquintro
+    icon: github
+  - text: Materials
+    url: https://drmowinckels.io/tidyquintro/
+    icon: website
 summary: |
-    **Workshop**: How to work efficiently with datasets in R using the Tidyverse, a Carpentries-style workshop.
-    The workshop is intended to be interactive, was initially developed to be run as a webinar, and can be expanded to single or two whole day workshop.
-    The workshop is intended both for R beginners as well as intermediate R users who know base-R well but wish to learn more about the Tidyverse way of working with data. 
-    At the end of the workshop you will have a grasp of the Tidyverse way of working with data, and have learned new ways of efficiently working with data in R.
+  **Workshop**: How to work efficiently with datasets in R using the Tidyverse, a Carpentries-style workshop.
+  The workshop is intended to be interactive, was initially developed to be run as a webinar, and can be expanded to single or two whole day workshop.
+  The workshop is intended both for R beginners as well as intermediate R users who know base-R well but wish to learn more about the Tidyverse way of working with data. 
+  At the end of the workshop you will have a grasp of the Tidyverse way of working with data, and have learned new ways of efficiently working with data in R.
 ---
 
-R has become a popular tool for doing statistical analysis. 
-However, the sheer number of different packages for data preparation and analysis makes R code heterogeneous, hard to read, and error-prone. 
-A collection of packages in R have considerably improved the experience of working with datasets in R. 
-The Tidyverse meta-package for R provides a set of tools that work well together, with particular emphasis of streamlining data wrangling (i.e. altering the shape of matrix data, adding or removing variables etc.) in a manner that syntactically mimics natural language. 
-The intention of the TIdyverse is to make it easier to both write and read code in a natural way with a unified interface. 
-This course is intended both for R beginners as well as intermediate R users who know base-R well but wish to learn more about the Tidyverse way of working with data. 
-At the end of the workshop you will have a grasp of the Tidyverse way of working with data, and have learned new ways of efficiently working with data in R.
+R has become a popular tool for statistical analysis. However, the sheer number
+of packages for data preparation and analysis makes R code heterogeneous, hard
+to read, and error-prone.
 
-This workshop is a combination of presentation, live coding, and exercises. 
+The Tidyverse is a collection of packages that work well together, with
+particular emphasis on streamlining data wrangling (reshaping data, adding or
+removing variables, and so on) in a syntax that mimics natural language. Its
+aim is to make code easier both to write and to read, through a unified
+interface.
 
+## Who it is for
+
+The workshop is for R beginners, and for intermediate users who know base R
+well but want to learn the Tidyverse way of working with data. By the end, you
+will have a grasp of that way of working, and new ways of handling data
+efficiently in R.
+
+## How it runs
+
+The workshop combines presentation, live coding and exercises. It was first
+developed to run as a webinar, and can be expanded to a single or a two-day
+workshop.
