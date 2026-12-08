@@ -2,6 +2,7 @@
 eyebrow: "Workshop"
 lead: "How to work efficiently with datasets in R using the Tidyverse, a Carpentries-style workshop."
 title: "R and the Tidyverse for working with data"
+mark: carpentries
 image: "https://www.tidyverse.org/images/hex-tidyverse.png"
 date: 2022-06-17
 tags:

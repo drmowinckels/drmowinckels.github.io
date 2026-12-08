@@ -1,19 +1,24 @@
 ---
 eyebrow: "R packages"
-lead: "A set of packages for visualizing brain atlas data in R."
-title: The ggseg-suite
+lead: "A set of R packages for brain region visualisation, built on ggplot2."
+title: The ggsegverse
+mark: ggsegverse
 image: "ggseg.png"
 date: 2020-07-01
 weight: 1
+aliases:
+  - /projects/ggseg-suite/
 summary: |
-  **R-Packages**: A set of packages for visualizing brain atlas data in R. 
-  The packages create the possibility of visualizing brain atlas data directly in 2d fully inflated brains or brain slices through ggplot2, and as 3d mesh plots through plotly. 
+  **R packages**: The ggsegverse is a set of R packages for brain region visualisation, built on ggplot2.
+  The packages plot brain atlas data directly as 2D brains or brain slices through ggplot2, and as 3D meshes.
   They are intended to create easier workflows for researchers working in R and neuroimaging, reducing the need to switch between software too often.
 social_media:
   - icon: github
-    link: https://github.com/ggseg
+    link: https://github.com/ggsegverse
+  - icon: world
+    link: https://ggsegverse.github.io/
   - icon: star
-    link: https://ggseg.r-universe.dev/builds
+    link: https://ggsegverse.r-universe.dev
 ---
 
 

@@ -2,6 +2,7 @@
 eyebrow: "Website"
 lead: "The [RLadies+](https://rladies.org/) website, built with Hugo from the community's own data."
 title: "The RLadies+ website"
+mark: rladies
 image_alt: "The RLadies+ logomark in lavender on a purple hexagon."
 date: 2019-10-23
 tags:
