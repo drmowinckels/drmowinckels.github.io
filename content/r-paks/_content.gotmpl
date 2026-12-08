@@ -18,12 +18,12 @@
   {{- $.AddPage (dict
     "path" (lower $pkg.name)
     "title" $pkg.name
+    "description" $pkg.title
     "weight" (add $i 1)
     "build" (dict "render" "never" "list" "always")
     "content" (dict "mediaType" "text/markdown" "value" $pkg.description)
     "params" (dict
       "eyebrow" "R package"
-      "lead" $pkg.title
       "image" $pkg.logo
       "version" $pkg.version
       "status" (cond $pkg.on_cran "CRAN" "r-universe")
