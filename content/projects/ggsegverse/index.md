@@ -46,11 +46,11 @@ package, ggseg, and has grown into a family of packages under its own
 
 ## The atlases
 
-Beyond the atlases that ship with the core, a growing set of atlas packages
-covers cortical, subcortical, white-matter and cerebellar parcellations. They
-install from the [ggsegverse r-universe](https://ggsegverse.r-universe.dev):
-
-{{< r-universe universe="ggsegverse" prefix="ggseg" exclude="ggseg ggseg3d ggseg.formats ggseg.extra ggseg.meshes" >}}
+Beyond the atlases that ship with the core, the
+[ggsegverse r-universe](https://ggsegverse.r-universe.dev) carries
+{{< r-universe-count universe="ggsegverse" prefix="ggseg" exclude="ggseg ggseg3d ggseg.formats ggseg.extra ggseg.meshes" >}}
+atlas packages, covering cortical, subcortical, white-matter and cerebellar
+parcellations.
 
 Missing one? The
 [atlas wishlist](https://github.com/orgs/ggsegverse/discussions/categories/atlas-wishlist)
