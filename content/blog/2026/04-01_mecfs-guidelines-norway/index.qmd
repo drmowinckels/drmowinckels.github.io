@@ -8,7 +8,7 @@ format:
 author: "Athanasia M. Mowinckel"
 date: '2026-04-01'
 tags:
-  - me/cfs
+  - mecfs
   - longcovid
   - science
   - norway
