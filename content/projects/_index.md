@@ -1,5 +1,5 @@
 ---
 title: Projects
-lead: I have several topics related to R and Neuroscience that I am available to do.
+lead: Tools I build and workshops I teach in R and neuroscience. Get in touch if you would like one for your group.
 ---
 
