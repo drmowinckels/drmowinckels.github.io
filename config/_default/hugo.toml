@@ -2,8 +2,8 @@ baseURL  = "./"
 theme    = "hugo-deco"
 title    = "Dr. Mowinckel's"
 
-buildDrafts     = true    
-buildFuture     = true   
+buildDrafts     = false
+buildFuture     = false
 
 canonifyurls    = true    
 enableRobotsTXT = true
@@ -157,3 +157,9 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
   [contentTypes."text/org"]
   [contentTypes."text/pandoc"]
   [contentTypes."text/rst"]
+
+# Back matter belongs to writing: content/blog/_index.md turns both back on.
+[[cascade]]
+  [cascade.params]
+    citation = false
+    comments = false

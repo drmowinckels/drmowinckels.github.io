@@ -1,5 +1,9 @@
 ---
 title: Blog
+cascade:
+  params:
+    citation: true
+    comments: true
 lead: Tutorials, notes, and the occasional thinking-out-loud.
 ---
 
