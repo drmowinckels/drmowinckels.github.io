@@ -20,20 +20,6 @@ summary: "In this post I explore local large language models (LLMs) with R for c
 seo: "Unlocking code assistance with local LLMs & GitHub Copilot! Discover R optimization & streamline your workflow."
 ---
 
-```{r}
-#| include: false
-
-add_gif <- function(path){
-  if (knitr:::is_latex_output()) {
-    knitr::asis_output(sprintf(
-      '\\url(%s)', path
-    ))
-  } else {
-    knitr::include_graphics(path)
-  }
-}
-```
-
 Large Language Models as code helpers are really one of the biggest changes to programmers daily lives for a good while.
 While LLMs can't fix our applications for us, they can help us work a little faster and maybe get a first proof-of-concept out of the door.
 Before starting to use Positron, I relied on GitHub co-pilot (I am a registered Educator on GitHub so I have that for free) in both RStudio and VSCode to help me out.
@@ -241,11 +227,7 @@ After some discussions on LinkedIn, Bluesky and Mastodon, I started properly tes
 I also reached out to Simon directly to ask if he had any tips.
 The downside is that I cannot run the full 32b model, but had to go all the way down to the 7b model, the larger models were just taking too long (and I assume that is because they are too large for my computer to really work).
 
-```{r}
-#| echo: false
-
-add_gif("screencast/chores.gif")
-```
+<video src="screencast/chores.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the chores add-in in Positron rewriting an R function with the local qwen2.5-coder 7b model."></video>
 
 That leaves a lot to be desired, really.
 It likely is doing poorly because I can't run a larger and better model.
@@ -280,7 +262,7 @@ Darn!
 Oh well, hopefully they will get that sorted in not too long.
 
 
-### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="chores website" /></a>
+### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="gander website" /></a>
 
 Last one to try is Gander.
 This one is more flexible in a way, than both chores and ensure.
@@ -312,11 +294,7 @@ and some keybindings
 
 and let's give it a go!
 
-```{r}
-#| echo: false
-
-add_gif("screencast/gander.gif")
-```
+<video src="screencast/gander.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the gander add-in in Positron editing an R function with the local model."></video>
 
 Now, that is much better!
 The code still needs some fixing, but it is much better than what I got with chores.
@@ -366,11 +344,7 @@ There are lots more settings in the config for special commands.
 ```
 
 How does the chat look?
-```{r}
-#| echo: false
-
-add_gif("screencast/continue_ollama.gif")
-```
+<video src="screencast/continue_ollama.mp4" width="640" height="552" controls loop muted playsinline preload="metadata" aria-label="Screencast: the Continue chat panel in Positron answering a coding question through Ollama with the 14b model."></video>
 
 
 It does the job, verbose and all, but is quite slow.
@@ -502,11 +476,7 @@ Now I can trigger autocompletion in R files with `cmd + ctrl + l`.
 I also tried gander and chores and the results were really a lot nicer.
 Downside is only doing 50 of these per day... but I'm not working yet, so it won't be an issue for a good long while yet.
 
-```{r}
-#| echo: false
-
-add_gif("screencast/gh.gif")
-```
+<video src="screencast/gh.mp4" width="640" height="568" controls loop muted playsinline preload="metadata" aria-label="Screencast: Continue autocompleting R code in Positron with GitHub Copilot, triggered with cmd + ctrl + l."></video>
 
 ## Conclusion
 
