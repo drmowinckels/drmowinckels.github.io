@@ -3,7 +3,7 @@ announced: [bluesky, mastodon, linkedin, newsletter]
 doi: 10.5281/zenodo.24562630
 title: "The NOT_CRAN Line I Don't Remember Writing"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2026-11-26"
 tags:
   - R

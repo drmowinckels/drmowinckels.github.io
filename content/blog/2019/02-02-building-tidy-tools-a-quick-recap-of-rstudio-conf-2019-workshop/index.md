@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273490
 title: Building tidy tools - a quick recap of RStudio::conf 2019 workshop & teeny demonstration
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2019-02-02'
 output:
   html_document:

@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: Automate LinkedIn Carousels with R and Gemini
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-08-01'
 categories: []
 execute:

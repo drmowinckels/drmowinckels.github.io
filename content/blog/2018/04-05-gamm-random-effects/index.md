@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13256615
 title: GAMM random effects
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2018-04-05'
 output:
   html_document:

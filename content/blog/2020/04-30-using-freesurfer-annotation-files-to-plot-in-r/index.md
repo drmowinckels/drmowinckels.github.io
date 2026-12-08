@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273502
 title: Using Freesurfer annotation files to plot in R
-author: 'Dr. Mowinckel'
+author: "Athanasia M. Mowinckel"
 date: '2020-04-30'
 output:
   html_document:

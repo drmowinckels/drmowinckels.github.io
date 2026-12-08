@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273496
 title: ggseg3d - creating interactive brain segmentation plots with plotly
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2019-12-06'
 output:
   html_document:

@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273535
 title: Teaching you - teaching me
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-02-01'
 categories: []
 tags:

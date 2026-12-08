@@ -5,7 +5,7 @@ format:
   hugo-md:
     filters:
       - ../../../../figure-to-markdown.lua
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2026-04-01'
 tags:
   - me/cfs

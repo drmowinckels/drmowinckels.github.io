@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: "Unmasking Long Covid: PCA & Clustering Analysis of Symptom Syndromes"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: 2025-06-02
 categories: []
 tags:

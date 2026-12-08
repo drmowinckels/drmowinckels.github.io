@@ -2,7 +2,7 @@
 doi: 10.5281/zenodo.21373210
 title: "Outside My Stack: Building Entracte and Cairn With Claude"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2026-07-15"
 tags:
   - claude

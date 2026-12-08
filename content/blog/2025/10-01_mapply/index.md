@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.17244438
 title: 'Mapply: When You Need to Iterate Over Multiple Inputs'
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-10-01'
 categories:
   - apply-series

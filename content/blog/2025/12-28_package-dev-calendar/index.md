@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.18078344
 title: 'R Package Development Advent Calendar 2025: A Complete Journey'
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-12-28'
 format:
   hugo-md:

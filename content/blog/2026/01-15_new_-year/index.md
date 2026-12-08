@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.21373205
 title: "Year in review — 2025"
-author: "Dr. Mowinckel"
+author: "Athanasia M. Mowinckel"
 date: "2026-01-19"
 format:
   hugo-md:

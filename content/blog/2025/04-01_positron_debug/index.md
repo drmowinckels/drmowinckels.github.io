@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: "Positron: current joys and pains"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2025-04-01"
 categories: []
 tags:

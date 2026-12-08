@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: A year with Visible Long-Covid Tracking
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2025-05-01"
 categories: []
 tags:

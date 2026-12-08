@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273562
 title: The IDEs I use
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-05-01'
 categories: []
 tags:

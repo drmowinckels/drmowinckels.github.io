@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273543
 title: Setting up a Freesurfer LMM through R
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-03-01'
 image: 'index_files/figure-html/featured-1.png'
 tags:

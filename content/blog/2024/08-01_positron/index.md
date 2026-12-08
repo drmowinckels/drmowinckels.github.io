@@ -4,7 +4,7 @@ editor_options:
   markdown: 
     wrap: sentence
 title: Positron IDE - A new IDE for data science
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-08-01'
 categories: []
 tags:

@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273524
 title: Let's Get Apply'ing
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2022-11-07'
 categories: 
   - apply-series

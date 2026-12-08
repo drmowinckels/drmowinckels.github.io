@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273504
 title: Changing your Blogdown Workflow
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2020-05-25'
 categories: []
 tags:

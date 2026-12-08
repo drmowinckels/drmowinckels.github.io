@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273427
 title: Introducing the ggseg R-package for brain segmentations
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2018-08-30'
 output:
   html_document:

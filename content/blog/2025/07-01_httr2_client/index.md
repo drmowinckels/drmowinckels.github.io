@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: "Decoding OAuth2 M2M with httr2: Client Setup & API Testing"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2025-07-01"
 categories: []
 tags:
