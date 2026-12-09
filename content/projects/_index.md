@@ -1,6 +1,6 @@
 ---
 title: Projects
-lead: Tools I build and workshops I teach in R and neuroscience. Get in touch if you would like one for your group.
+lead: Tools and apps I build, and workshops I teach in R and neuroscience. Get in touch if you would like one for your group.
 cascade:
   - target:
       kind: page
