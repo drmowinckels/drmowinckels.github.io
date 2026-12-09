@@ -3,6 +3,7 @@ title: "Design"
 layout: portfolio
 lead: "Logos and brand identities, mostly for the things I build."
 columns: 3
+captions: false
 ordering: weight
 ---
 
