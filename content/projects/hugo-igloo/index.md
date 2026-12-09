@@ -38,10 +38,14 @@ theme, all on my lonesome.
 
 ## What's in it
 
+![Igloo's landing page: a pale teal igloo drawing above the name "Igloo" and the tagline "a frozen experience", on dark blue, with the menu below.](landing.webp)
+
 - A landing page with a carousel and a slider
 - Card grids and a timeline for listing posts, talks and projects
 - A citation block for posts, comments and a language switcher
 - Shortcodes for callouts, and for quoting Bluesky and Mastodon posts
+
+![A blog post in Igloo: a white card over a dark banner with "BLOG" in large letters, the date beside the text, and a hexagonal photo of ice breaking out of the card's corner.](blog.webp)
 
 It is built on [UIkit 3](https://getuikit.com/) and licensed MIT.
 

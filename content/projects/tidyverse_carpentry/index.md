@@ -40,6 +40,27 @@ removing variables, and so on) in a syntax that mimics natural language. Its
 aim is to make code easier both to write and to read, through a unified
 interface.
 
+## What it covers
+
+The workshop works through seven short tutorials, each building on the last:
+
+1. **Plotting** with ggplot2, to see the data before changing it
+2. **Subsetting** rows with `filter()` and columns with `select()`
+3. **Chaining** steps together with the pipe
+4. **Mutating**: adding or altering variables, also within groups
+5. **Pivoting** between long and wide formats
+6. **Summarising** the whole dataset, or one group at a time
+7. **Nesting**: keeping whole data sets inside a column
+
+## Practising as you go
+
+The tutorials ship as an R package, built with
+[learnr](https://rstudio.github.io/learnr/). Each one runs in the browser with
+small R consoles where learners try things out, with the tidyverse and the
+[palmerpenguins](https://allisonhorst.github.io/palmerpenguins/) data already
+loaded. Exercises are checked as you go with
+[gradethis](https://pkgs.rstudio.com/gradethis/), and the plotting and subsetting tutorials end with a short quiz.
+
 ## Who it is for
 
 The workshop is for R beginners, and for intermediate users who know base R
