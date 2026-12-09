@@ -3,10 +3,10 @@
     "name": "ggseg",
     "title": "Plotting Tool for Brain Atlases",
     "description": "Provides a 'ggplot2' geom and position for visualizing brain region data on cortical, subcortical, and white matter tract atlases. Brain atlas geometries are stored as polygon data, enabling seamless integration with the 'ggplot2' ecosystem including faceting, custom scales, and themes. Mowinckel & Vidal-Piñeiro (2020) <doi:10.1177/2515245920928009>.",
-    "version": "2.2.1.9030",
+    "version": "2.2.1.9033",
     "on_cran": true,
     "stars": 279,
-    "downloads_last_month": 1257,
+    "downloads_last_month": 1186,
     "logo": "https://github.com/ggsegverse/ggseg/raw/HEAD/man/figures/logo.png",
     "source": "https://github.com/ggsegverse/ggseg",
     "docs": "https://ggsegverse.github.io/ggseg/"
@@ -27,7 +27,7 @@
     "name": "ggseg.extra",
     "title": "Create Brain Atlases for the 'ggsegverse' Plotting Ecosystem",
     "description": "Create brain atlas data sets compatible with the 'ggsegverse' plotting packages. Provides pipelines for building cortical, subcortical, white-matter tract, and cerebellar atlases from 'FreeSurfer' annotation files, 'GIFTI' and 'CIFTI' surface formats, 'neuromaps', cerebellar flatmaps, and volumetric 'NIfTI' images. The atlases it builds are intended for visualising results as general anatomical guidance, not as a source of precision geometry for analysis. Mowinckel & Vidal-Piñeiro (2020) <doi:10.1177/2515245920928009>.",
-    "version": "1.9.9.9168",
+    "version": "1.9.9.9172",
     "on_cran": false,
     "stars": 66,
     "downloads_last_month": 0,
@@ -39,10 +39,10 @@
     "name": "ggseg3d",
     "title": "Interactive 3D Brain Atlas Visualization",
     "description": "Plot brain atlases as interactive 3D meshes using 'Three.js' via 'htmlwidgets', or render publication-quality static images through 'rgl' and 'rayshader'. A pipe-friendly API lets you map data onto brain regions, control camera angles, toggle region edges, overlay glass brains, and snapshot or ray-trace the result. Additional atlases are available through the 'ggsegverse' r-universe. Mowinckel & Vidal-Piñeiro (2020) <doi:10.1177/2515245920928009>.",
-    "version": "2.1.2.9021",
+    "version": "2.1.2.9025",
     "on_cran": true,
     "stars": 46,
-    "downloads_last_month": 709,
+    "downloads_last_month": 659,
     "logo": "https://github.com/ggsegverse/ggseg3d/raw/HEAD/man/figures/logo.png",
     "source": "https://github.com/ggsegverse/ggseg3d",
     "docs": "https://ggsegverse.github.io/ggseg3d/"
@@ -133,13 +133,13 @@
   },
   {
     "name": "tsdrtools",
-    "title": "Convenience package for installing R-packages on UiO TSD",
-    "description": "Some packages are hard to install on the secure closed server of the University of Oslo, TSD This package has some functions to help users more easily install packages to TSD that cannot be installed using the mini-CRAN service within TSD.",
-    "version": "0.1.03",
+    "title": "Install R Packages on Offline and Air-Gapped Computers",
+    "description": "Downloads R packages together with all of their recursive dependencies into a portable, 'CRAN'-like repository archive. The archive can be moved to a computer without internet access, such as the University of Oslo's Services for Sensitive Data ('TSD'), where the packages are installed in dependency order with a status report and the build logs of any failed installation.",
+    "version": "0.2.0",
     "on_cran": false,
     "stars": 6,
     "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/tsdrtools/raw/HEAD/man/figures/logo.svg",
+    "logo": "https://github.com/capro-uio/tsdrtools/raw/HEAD/man/figures/logo.svg",
     "source": null,
     "docs": null
   },
@@ -176,18 +176,6 @@
     "stars": 4,
     "downloads_last_month": 0,
     "logo": "https://github.com/ggsegverse/ggsegAal/raw/HEAD/man/figures/logo.svg",
-    "source": null,
-    "docs": null
-  },
-  {
-    "name": "questionnaires",
-    "title": "Package with functions to calculate components and sums for LCBC\nquestionnaires",
-    "description": "Creates summaries and factorials of answers to questionnaires.",
-    "version": "0.0.3",
-    "on_cran": false,
-    "stars": 4,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/questionnaires/raw/HEAD/man/figures/logo.png",
     "source": null,
     "docs": null
   },
@@ -258,7 +246,7 @@
     "version": "1.0.4",
     "on_cran": true,
     "stars": 2,
-    "downloads_last_month": 543,
+    "downloads_last_month": 656,
     "logo": "https://github.com/capro-uio/nettskjemar/raw/HEAD/man/figures/logo.png",
     "source": "https://github.com/capro-uio/nettskjemar",
     "docs": null
@@ -300,18 +288,6 @@
     "docs": null
   },
   {
-    "name": "Conversions",
-    "title": "Collection of functions that convert certain RAW data in the\nLCBC database",
-    "description": "Collection of functions that convert certain RAW data in the LCBC database.",
-    "version": "0.0.0.9000",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/Conversions/raw/HEAD/man/figures/logo.png",
-    "source": null,
-    "docs": null
-  },
-  {
     "name": "cloudflarer",
     "title": "Interface to the 'Cloudflare' API",
     "description": "An 'R' interface to the 'Cloudflare' REST API (<https://developers.cloudflare.com/api/>). Wraps the v4 API with authenticated requests, response unwrapping, paginated list helpers, and a generic request function so users can call any endpoint that is not yet covered by a dedicated wrapper.",
@@ -324,25 +300,13 @@
     "docs": null
   },
   {
-    "name": "eprimeParser",
-    "title": "LCBC E-prime data processing pipeline",
-    "description": "This package contains functions to process the eprime data for LCBC. The functions are adaptations of scripts James Michael Roe made, that Athanasia Monika Mowinckel converted.",
-    "version": "0.0.1.0",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": null,
-    "source": null,
-    "docs": null
-  },
-  {
     "name": "ggseg.formats",
     "title": "Brain Atlas Data Structures for the 'ggsegverse' Ecosystem",
     "description": "Provides the 'ggseg_atlas' S3 class used across the 'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA', 'SUIT') and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for 'FreeSurfer' statistics files.",
-    "version": "0.0.4.9045",
+    "version": "0.0.4.9050",
     "on_cran": true,
     "stars": 0,
-    "downloads_last_month": 1032,
+    "downloads_last_month": 969,
     "logo": "https://github.com/ggsegverse/ggseg.formats/raw/HEAD/man/figures/logo.png",
     "source": "https://github.com/ggsegverse/ggseg.formats",
     "docs": "https://ggsegverse.github.io/ggseg.formats/"
@@ -420,30 +384,6 @@
     "docs": null
   },
   {
-    "name": "lcbcr",
-    "title": "LCBC brand package",
-    "description": "Functions and setups with brand styling and lab general setups.",
-    "version": "0.0.1.900",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/lcbcr/raw/HEAD/man/figures/logo.png",
-    "source": null,
-    "docs": null
-  },
-  {
-    "name": "nettskjema.tsd",
-    "title": "Decrypt and Organise Nettskjema Data Within TSD",
-    "description": "Working with Nettskjema (<https://nettskjema.no/>) data inside TSD can be challenging. This package aims to aid users in managing their incoming Nettskjema data by decrypting the data and storing the nettskjema data and meta-data in convenient and standardised ways. This package functionality currently only works on the Linux VMs of TSD, and for version 1 of the nettskjema data delivery to TSD.",
-    "version": "0.0.1",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/nettskjema.tsd/raw/HEAD/man/figures/logo.svg",
-    "source": null,
-    "docs": "https://lcbc-uio.github.io/nettskjema.tsd/"
-  },
-  {
     "name": "neuromat",
     "title": "Create Model Matrices for Neuroimaging Analyses",
     "description": "Neuroimaging software often requires the specification of model matrices to run analyses. These can be difficult to correctly. This package helps neuroscientists to create such This includes creating qdec-files for Freesurfer Linear Mixes Effects models.",
@@ -452,30 +392,6 @@
     "stars": 0,
     "downloads_last_month": 0,
     "logo": null,
-    "source": null,
-    "docs": null
-  },
-  {
-    "name": "noasr",
-    "title": "NOAS convenience functions",
-    "description": "Functions created to work well with LCBC's Nephew of All Spreadsheet data.",
-    "version": "0.0.2",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/noasr/raw/HEAD/man/figures/logo.png",
-    "source": null,
-    "docs": null
-  },
-  {
-    "name": "psykinematix",
-    "title": "Utilities to work with data from Psykinematix Visual\nPsychophysics",
-    "description": "Psykinematix Visual Psychophysics is a tool to develop and deploy psychophysical experiments. This packages enables the user to read in data from this tool into R for further processing.",
-    "version": "0.0.0.9000",
-    "on_cran": false,
-    "stars": 0,
-    "downloads_last_month": 0,
-    "logo": "https://github.com/LCBC-UiO/psykinematix/raw/HEAD/man/figures/logo.svg",
     "source": null,
     "docs": null
   },

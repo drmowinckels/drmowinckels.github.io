@@ -3,7 +3,8 @@
 # once each, most-starred first.
 set -euo pipefail
 
-universes=(drmowinckels ggsegverse lcbc-uio capro-uio)
+# lcbc-uio is left out: its packages are internal to LCBC.
+universes=(drmowinckels ggsegverse capro-uio)
 out="$(dirname "$0")/../data/packages.json"
 fields="Package,Title,Description,Version,URL,Maintainer,_pkglogo,_homeurl,_cranurl,_stars,_downloads,_owner"
 
