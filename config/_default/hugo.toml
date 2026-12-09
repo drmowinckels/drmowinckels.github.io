@@ -86,17 +86,24 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
    url     = "/blog"
    weight  = 2
 [[menu.main]]
+   name       = "Work"
+   identifier = "work"
+   weight     = 3
+[[menu.main]]
    name    = "Talks"
    url     = "/talks"
-   weight  = 3
+   parent  = "work"
+   weight  = 1
 [[menu.main]]
    name    = "Projects"
    url     = "/projects"
-   weight  = 4
+   parent  = "work"
+   weight  = 2
 [[menu.main]]
    name    = "Design"
    url     = "/design"
-   weight  = 5
+   parent  = "work"
+   weight  = 3
 
 
 # Talks is built from data/talks.json and has no pages, so the home page's
