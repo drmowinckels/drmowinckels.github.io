@@ -17,6 +17,8 @@ facts:
     value: "R"
   - label: Runs on
     value: "GitHub Actions & Slack"
+  - label: Commands
+    value: "48"
 links:
   - text: Source
     url: https://github.com/rladies/jinx
@@ -31,18 +33,35 @@ summary: |
 Jinx runs on GitHub Actions as `jinx[bot]`, with a Cloudflare Worker bridging
 Slack to the same machinery. Organisers reach her two ways: by typing
 `/jinx ...` in Slack, or by posting `/jinx ...` as a comment on an issue or
-pull request in any RLadies+ repository.
+pull request in any RLadies+ repository. Either way, the same R package
+answers.
 
-Day to day, Jinx handles the work that used to land on a few volunteers:
+## What she does
 
-- onboarding organisers and chapters
+Jinx answers 48 commands. Twenty of them are open to anyone, like `help`,
+`events` or `chapter-status`. The other 28 change something, like setting up
+a chapter, inviting someone to Slack or offboarding an organiser, and only run
+for members of the global team.
+
+Day to day, that covers the work that used to land on a few volunteers:
+
+- onboarding organisers and new chapters
 - reviewing pull requests to the directory
-- monitoring chapters and syncing events
-- announcements, reports and translation checks
+- monitoring chapter health and syncing events from Meetup
+- announcements, blog feeds, reports and translation checks
 - Slack invites for the community
 
+Around two dozen scheduled workflows run the rest without anyone asking:
+event sync, the Meetup archive, reminders for stale chapter intakes, and the
+global team's onboarding and offboarding.
+
+## Reusable workflows
+
 She also ships reusable GitHub Actions workflows that any RLadies+ repository
-can adopt in a few lines of YAML: welcoming and thanking contributors, labelling
-and assigning reviewers, validating chapter data, and relaying `/jinx`
-commands. Every secret a command needs lives on the Jinx repository alone, so a
-repository can use her without being able to read anything she uses.
+can adopt in a few lines of YAML: welcoming and thanking contributors,
+labelling and assigning reviewers, posting the blog-review checklist,
+validating chapter data, and relaying `/jinx` commands.
+
+Every secret a command needs (Airtable, Slack, Cloudflare, Meetup) lives on
+the Jinx repository alone. A repository that adopts her commands relays to
+Jinx without being able to read anything she uses.

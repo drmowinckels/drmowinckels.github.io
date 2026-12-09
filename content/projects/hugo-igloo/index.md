@@ -12,6 +12,10 @@ facts:
     value: "Hugo & UIkit 3"
   - label: Ran this site
     value: "Until 2026"
+  - label: Since
+    value: "2023"
+  - label: Needs Hugo
+    value: "0.117 or later"
 links:
   - text: Source
     url: https://github.com/drmowinckels/hugo-igloo
@@ -28,8 +32,21 @@ As a good friend said once:
 
 > Webdev is not your work, don't lie. It's your hobby.
 
-ok, so I paraphrased a little, but that's the essence of it.
-I love webdev, and I love creating websites.
+OK, so I paraphrased a little, but that's the essence of it. I love webdev,
+and I love creating websites. Igloo was my first attempt at creating a Hugo
+theme, all on my lonesome.
 
-So, this is my first attempt at creating a Hugo theme, all on my lonesome.
-I hope others will like it as much as I do!
+## What's in it
+
+- A landing page with a carousel and a slider
+- Card grids and a timeline for listing posts, talks and projects
+- A citation block for posts, comments and a language switcher
+- Shortcodes for callouts, and for quoting Bluesky and Mastodon posts
+
+It is built on [UIkit 3](https://getuikit.com/) and licensed MIT.
+
+## Retired
+
+Igloo ran this website until the 2027 relaunch, when it was replaced by a new
+theme. The repository is
+still there for anyone who wants to start from it.
