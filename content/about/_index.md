@@ -10,7 +10,6 @@ bio: >-
   Building R tools for brain-atlas visualisation, teaching the Tidyverse, and
   organising for [RLadies+ Oslo](https://www.meetup.com/rladies-oslo/) and the
   [RLadies+ Global Team](https://rladies.org/about-us/team/).
-lead: Cognitive neuroscientist, R developer, and an advocate for gender diversity and equity in the R community.
 ---
 
 <!-- Download my [CV in pdf](/about/resume/am_mowinckel_cv.pdf) -->
