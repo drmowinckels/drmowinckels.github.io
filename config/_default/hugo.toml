@@ -145,25 +145,33 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
    url     = "/blog"
    weight  = 2
 [[menu.footer]]
+   name       = "Work"
+   identifier = "work"
+   weight     = 3
+[[menu.footer]]
    name    = "Talks"
    url     = "/talks"
-   weight  = 3
+   parent  = "work"
+   weight  = 1
 [[menu.footer]]
    name    = "Projects"
    url     = "/projects"
-   weight  = 4
+   parent  = "work"
+   weight  = 2
 [[menu.footer]]
    name    = "R packages"
    url     = "/r-paks"
-   weight  = 5
+   parent  = "work"
+   weight  = 3
 [[menu.footer]]
    name    = "Design"
    url     = "/design"
-   weight  = 6
+   parent  = "work"
+   weight  = 4
 [[menu.footer]]
    name    = "Newsletter"
    url     = "/newsletter"
-   weight  = 7
+   weight  = 4
 
 # We only use tag as a taxonomies
 # You can add more by yourself
