@@ -3,6 +3,7 @@ eyebrow: "Bot"
 lead: "The operations bot for [RLadies+](https://rladies.org/): an R package that answers organisers in Slack and on GitHub."
 title: "Jinx, the RLadies+ operations bot"
 mark: jinx
+image: "logo.png"
 image_alt: "Jinx, a black cat with a pink crescent moon on her forehead and a purple collar."
 date: 2026-03-05
 tags:
