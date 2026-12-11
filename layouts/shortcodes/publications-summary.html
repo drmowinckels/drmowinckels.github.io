@@ -1,4 +1,4 @@
-{{- $pubs := hugo.Data.publications -}}
+{{- $pubs := partial "data-entries.html" "publications" -}}
 {{- $cites := 0 -}}
 {{- range $pubs }}{{ $cites = add $cites .cited_by }}{{ end -}}
 <p>

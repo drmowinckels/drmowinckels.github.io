@@ -26,7 +26,7 @@ jobs:
       - name: Commit and push if changed
         id: commit
         run: |
-          git add data/talks.json
+          git add data/talks
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

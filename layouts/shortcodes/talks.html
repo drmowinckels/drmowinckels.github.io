@@ -1,13 +1,13 @@
-{{/* The talks in data/talks.json carrying a tag, newest first.
+{{/* The talks in data/talks/ carrying a tag, newest first.
 
        {{< talks tag="ggseg" >}} */}}
 {{- $tag := .Get "tag" -}}
 {{- if not $tag -}}
   {{- errorf "talks shortcode: no %q parameter (%s)" "tag" .Position -}}
 {{- end -}}
-{{- $talks := where hugo.Data.talks "tags" "intersect" (slice $tag) -}}
+{{- $talks := where (partial "data-entries.html" "talks") "tags" "intersect" (slice $tag) -}}
 <ul class="talk-list">
-  {{- range sort $talks "date" "desc" }}
+  {{- range sort (sort $talks "slug" "desc") "date" "desc" }}
     {{- $date := time.AsTime .date }}
     <li>
       <time datetime="{{ $date.Format "2006-01-02" }}">{{ partial "dates.html" $date }}</time>

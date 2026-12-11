@@ -26,6 +26,9 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
+      - name: Data split helper behaves
+        run: bash scripts/test_split_data.sh
+
       - name: 📝 Get latest blog post 📝
         id: check-post
         env:
