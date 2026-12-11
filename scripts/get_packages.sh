@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Writes data/packages.json: every package I maintain across my r-universes,
-# once each, most-starred first.
+# Writes data/packages/ (one file per package) and data/metrics/packages.json
+# (stars and downloads): every package I maintain across my r-universes, once each.
 set -euo pipefail
 
 # lcbc-uio is left out: its packages are internal to LCBC.
 universes=(drmowinckels ggsegverse capro-uio)
-out="$(dirname "$0")/../data/packages.json"
+here="$(dirname "$0")"
+entries_file=$(mktemp)
+trap 'rm -f "$entries_file"' EXIT
 fields="Package,Title,Description,Version,URL,Maintainer,_pkglogo,_homeurl,_cranurl,_stars,_downloads,_owner"
 
 all=$(for u in "${universes[@]}"; do
@@ -30,14 +32,6 @@ jq '
       docs: ((.URL // "") | split(",") | map(gsub("^\\s+|\\s+$"; ""))
              | map(select(test("github\\.io"))) | first)
     })
-  | sort_by(-.stars, .name)
-' <<<"$all" >"$out.tmp"
+' <<<"$all" >"$entries_file"
 
-count=$(jq length "$out.tmp")
-if [ "$count" -eq 0 ]; then
-  rm "$out.tmp"
-  echo "No packages found; leaving $out untouched" >&2
-  exit 1
-fi
-mv "$out.tmp" "$out"
-echo "$count packages → $out"
+bash "$here/split_data.sh" "$entries_file" packages '.name' stars downloads_last_month

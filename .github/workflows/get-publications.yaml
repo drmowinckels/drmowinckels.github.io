@@ -24,7 +24,7 @@ jobs:
       - name: Commit and push if changed
         id: commit
         run: |
-          git add data/publications.json
+          git add data/publications data/metrics/publications.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
