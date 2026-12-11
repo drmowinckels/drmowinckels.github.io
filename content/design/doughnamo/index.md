@@ -7,6 +7,7 @@ lead: "A single line drawing of a loaf, for a sourdough companion."
 year: 2025
 client: "Self-initiated"
 medium: "Logo and website"
+tools: ["Inkscape"]
 links:
   - text: doughnamo.site
     url: https://doughnamo.site/

@@ -7,7 +7,7 @@ lead: "Concentric lines like growth rings, for a project on the origins of brain
 year: 2026
 client: "LCBC, University of Oslo"
 medium: "Logo, in six lockups"
-tools: ["Affinity Designer"]
+tools: ["Inkscape"]
 links:
   - text: Origo Cogito at LCBC
     url: https://www.lcbc.uio.no/english/origo-cogito/

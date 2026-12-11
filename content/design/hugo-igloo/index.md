@@ -7,6 +7,7 @@ lead: "A faceted igloo for my first Hugo theme."
 year: 2023
 client: "Self-initiated"
 medium: "Logo and Hugo theme"
+tools: ["Inkscape"]
 links:
   - text: Theme demo
     url: https://drmowinckels.io/hugo-igloo/

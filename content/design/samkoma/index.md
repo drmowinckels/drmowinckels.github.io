@@ -7,6 +7,7 @@ lead: "A grid of time slots with one lit up: the time that works for everyone."
 year: 2026
 client: "Self-initiated"
 medium: "Logo, app icon and website"
+tools: ["Inkscape"]
 links:
   - text: samkoma.org
     url: https://samkoma.org/

@@ -7,6 +7,7 @@ lead: "A wordmark whose first t is a fixation cross."
 year: 2026
 client: "CAPRO, University of Oslo"
 medium: "Logo, wordmark and brand book"
+tools: ["Inkscape"]
 links:
   - text: Tachisto
     url: https://capro.dev/tachisto/

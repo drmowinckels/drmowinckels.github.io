@@ -7,6 +7,7 @@ lead: "A hex sticker for most of the R packages I maintain."
 year: "2018–2026"
 client: "LCBC, CAPRO, RLadies+ and the ggsegverse"
 medium: "Hex stickers"
+tools: ["Inkscape"]
 image_alt: "Seventeen R package hex stickers on cream, among them ggseg's colourful brain, rambutan's pink spiky fruit, meetupr's red m, nettskjemar's blue ticks and the LCBC tree for several lab packages."
 ---
 
