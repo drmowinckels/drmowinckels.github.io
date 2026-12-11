@@ -35,6 +35,9 @@ You'll find the rest on the [projects page](/projects/).
 ## Away from the screen
 
 I have a background in dance: ballet, contemporary and jazz.
+It was my first love, and I trained to be a professional until I was 20.
+Then injury and personal preferences changed it, and I pursued higher education.
+
 Dance teaches you discipline and patience, both of which science demands in spades.
 It also teaches you how much work goes into making something look effortless, and I think that's stuck with me.
 
