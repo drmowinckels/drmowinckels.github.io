@@ -15,8 +15,7 @@ links:
 image_alt: "The Entracte mark on cream: a dark teal stepped arch, like a theatre proscenium, with an open doorway beneath."
 ---
 
-Entracte is a break reminder, named after the interval between two acts at the
-theatre. Its mark is a stepped proscenium arch.
+Entracte is a break reminder, named after the interval between two acts at the theatre.
+Its mark is a stepped proscenium arch.
 
-The arch also works at menu bar size, with variants for each state the app
-can be in: active, paused, inactive and bedtime.
+The arch also works at menu bar size, with variants for each state the app can be in: active, paused, inactive and bedtime.

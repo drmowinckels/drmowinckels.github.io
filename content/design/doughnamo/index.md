@@ -14,7 +14,5 @@ links:
 image_alt: "The Doughnamo logo: a warm grey line drawing of a round sourdough loaf with a spiral swirl on top, on near-black."
 ---
 
-Doughnamo is a companion for sourdough baking: a glossary, recipes, guides and
-calculators for scaling and hydration. The logo is a loaf drawn in a single
-warm line, with its swirl of scoring on top, made to sit on the site's dark,
-rustic theme.
+Doughnamo is a companion for sourdough baking: a glossary, recipes, guides and calculators for scaling and hydration.
+The logo is a loaf drawn in a single warm line, with its swirl of scoring on top, made to sit on the site's dark, rustic theme.

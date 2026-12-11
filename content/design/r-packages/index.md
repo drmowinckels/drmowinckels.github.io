@@ -10,10 +10,7 @@ medium: "Hex stickers"
 image_alt: "Seventeen R package hex stickers on cream, among them ggseg's colourful brain, rambutan's pink spiky fruit, meetupr's red m, nettskjemar's blue ticks and the LCBC tree for several lab packages."
 ---
 
-Every R package gets a hex sticker, and these are the ones I made for mine:
-the [ggsegverse](/projects/ggsegverse/) core packages, the LCBC lab's
-packages, the tools for the University of Oslo's Nettskjema and TSD services,
-meetupr for RLadies+, and smaller ones like rambutan and cloudflarer.
+Every R package gets a hex sticker, and these are the ones I made for mine: the [ggsegverse](/projects/ggsegverse/) core packages, the LCBC lab's packages, the tools for the University of Oslo's Nettskjema and TSD services, meetupr for RLadies+, and smaller ones like rambutan and cloudflarer.
 
-The atlas packages of the ggsegverse are left out here; there are too many,
-and they share one design. The [R packages](/r-paks/) page has them all.
+The atlas packages of the ggsegverse are left out here; there are too many, and they share one design.
+The [R packages](/r-paks/) page has them all.

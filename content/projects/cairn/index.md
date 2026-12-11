@@ -26,15 +26,12 @@ links:
     icon: github
 ---
 
-Cairn is a desktop time tracker. It does what you would expect, starting and
-stopping a timer with a project, tags and a description, and reporting on
-where the time went.
+Cairn is a desktop time tracker.
+It does what you would expect, starting and stopping a timer with a project, tags and a description, and reporting on where the time went.
 
-What makes it different is that it also listens, passively, to your work
-signals: the folder open in your editor, your git branch, the site in your
-browser, your calendar. Rules you write turn those signals into time on a
-project automatically. When a rule is not sure, Cairn asks a quiet "Working
-on X?" rather than guessing.
+What makes it different is that it also listens, passively, to your work signals: the folder open in your editor, your git branch, the site in your browser, your calendar.
+Rules you write turn those signals into time on a project automatically.
+When a rule is not sure, Cairn asks a quiet "Working on X?" rather than guessing.
 
-All data stays on your machine. There are no accounts, no telemetry and no
-cloud.
+All data stays on your machine.
+There are no accounts, no telemetry and no cloud.

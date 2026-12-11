@@ -20,13 +20,13 @@ links:
     icon: website
 ---
 
-Doughnamo is a website for sourdough bakers, from the first loaf to the
-fiftieth. It gathers what you need in one place:
+Doughnamo is a website for sourdough bakers, from the first loaf to the fiftieth.
+It gathers what you need in one place:
 
 - a glossary of sourdough terms and techniques
 - recipes, from beginner loaves to more advanced bakes
 - guides on flour, hydration and keeping a starter alive
 - calculators for scaling a recipe and working out its hydration
 
-You can switch between grams and ounces, and between 24- and 12-hour time. It
-is built with Hugo, in a dark, rustic theme.
+You can switch between grams and ounces, and between 24- and 12-hour time.
+It is built with Hugo, in a dark, rustic theme.

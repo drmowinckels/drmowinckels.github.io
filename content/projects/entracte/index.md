@@ -25,22 +25,16 @@ links:
     icon: github
 ---
 
-Entracte lives in your menu bar and nudges you to take breaks, and it tries
-hard not to interrupt. It is pronounced the French way, "ahn-TRAHKT".
+Entracte lives in your menu bar and nudges you to take breaks, and it tries hard not to interrupt.
+It is pronounced the French way, "ahn-TRAHKT".
 
 ## What it does
 
-- **Three kinds of break**: short micro breaks for your eyes and posture,
-  longer breaks, and a sleep prompt in a bedtime window you set.
-- **Knows when to stay quiet**: it holds off during Do Not Disturb, when your
-  camera is on in a meeting, when you have already stepped away, and outside
-  your working hours.
-- **Pause from the menu bar**, for a set time or until tomorrow, with the icon
-  showing that you are paused.
-- **Works across monitors**, and can shrink the break to a window so the rest
-  of your desktop stays reachable.
+- **Three kinds of break**: short micro breaks for your eyes and posture, longer breaks, and a sleep prompt in a bedtime window you set.
+- **Knows when to stay quiet**: it holds off during Do Not Disturb, when your camera is on in a meeting, when you have already stepped away, and outside your working hours.
+- **Pause from the menu bar**, for a set time or until tomorrow, with the icon showing that you are paused.
+- **Works across monitors**, and can shrink the break to a window so the rest of your desktop stays reachable.
 - **A gentler mode** that swaps the full-screen break for a notification.
 - **A daily screen-time budget**, if you want a nudge to wind down.
 
-It keeps a local history of the breaks you took, dismissed, and the ones it held back, with a
-time-of-day breakdown and a 12-week heatmap.
+It keeps a local history of the breaks you took, dismissed, and the ones it held back, with a time-of-day breakdown and a 12-week heatmap.

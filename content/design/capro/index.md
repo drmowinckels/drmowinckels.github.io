@@ -15,9 +15,7 @@ links:
 image_alt: "The CAPRO logo: a white leaping ibex on a dark hexagon, crossed by a red line chart, beside 'CAPRO' in red and 'UiO: Life science' in grey."
 ---
 
-CAPRO is a team at the Department of Psychology, University of Oslo, that
-helps social science and humanities projects capture and process large data.
+CAPRO is a team at the Department of Psychology, University of Oslo, that helps social science and humanities projects capture and process large data.
 The logo puts a leaping ibex in a hexagon, crossed by a rising line chart.
 
-I designed the logo and built the website, [capro.dev](https://capro.dev/),
-which also hosts the team's tools, among them Tachisto.
+I designed the logo and built the website, [capro.dev](https://capro.dev/), which also hosts the team's tools, among them Tachisto.

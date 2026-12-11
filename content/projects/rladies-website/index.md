@@ -31,17 +31,14 @@ summary: |
   The RLadies+ website, built with Hugo and deployed on Netlify. Chapter pages, the speaker directory and event listings are generated from the community's own data repositories.
 ---
 
-The RLadies+ website is the front door for the global community: chapters,
-events, the speaker directory, the blog and the news. It is built with
-[Hugo](https://gohugo.io/) and deployed on Netlify, in English, Spanish,
-Portuguese and French.
+The RLadies+ website is the front door for the global community: chapters, events, the speaker directory, the blog and the news.
+It is built with [Hugo](https://gohugo.io/) and deployed on Netlify, in English, Spanish, Portuguese and French.
 
 ## Built from data
 
-Much of the site is not written by hand. Each build pulls the directory and
-the Meetup archive from their own repositories, merges chapters with their
-events, fills in pages that have not been translated yet, and renders it all
-into one multilingual site. Every pull request gets its own preview deploy.
+Much of the site is not written by hand.
+Each build pulls the directory and the Meetup archive from their own repositories, merges chapters with their events, fills in pages that have not been translated yet, and renders it all into one multilingual site.
+Every pull request gets its own preview deploy.
 
 ```mermaid
 graph TB
@@ -57,8 +54,5 @@ M -->|Pull request| P[Preview on Netlify]
 
 ## Built by many
 
-Forty-four people have contributed to the repository, credited through the
-[all-contributors](https://allcontributors.org) specification. How it all
-fits together is documented in the
-[RLadies+ Organisational Guide](https://guide.rladies.org/website/), so that
-the next maintainer does not have to reverse-engineer it.
+Forty-four people have contributed to the repository, credited through the [all-contributors](https://allcontributors.org) specification.
+How it all fits together is documented in the [RLadies+ Organisational Guide](https://guide.rladies.org/website/), so that the next maintainer does not have to reverse-engineer it.

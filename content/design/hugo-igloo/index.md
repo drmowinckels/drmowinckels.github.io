@@ -14,6 +14,5 @@ links:
 image_alt: "The Igloo logo: a faceted igloo in pale ice blues and teals with a dark doorway, on deep blue."
 ---
 
-The logo for [Igloo](/projects/hugo-igloo/), the Hugo theme that ran this site
-until the 2027 relaunch. The igloo is built from flat facets of ice blue and
-teal, and it also sits in the middle of the theme's menu.
+The logo for [Igloo](/projects/hugo-igloo/), the Hugo theme that ran this site until the 2027 relaunch.
+The igloo is built from flat facets of ice blue and teal, and it also sits in the middle of the theme's menu.

@@ -15,10 +15,7 @@ links:
 image_alt: "The Origo Cogito logo: concentric blue, grey and orange lines in the shape of a brain around an orange dot, above 'OrigoCogito' in orange and blue serif and the tagline 'Origins of brain health across the lifespan'."
 ---
 
-A logo for Origo Cogito, a project at the Center for Lifespan Changes in Brain
-and Cognition about the origins of brain health across the lifespan.
-Concentric lines grow out from a single point like growth rings, and together
-they draw the outline of a brain.
+A logo for Origo Cogito, a project at the Center for Lifespan Changes in Brain and Cognition about the origins of brain health across the lifespan.
+Concentric lines grow out from a single point like growth rings, and together they draw the outline of a brain.
 
-It comes in six lockups: horizontal, stacked and the mark alone, each on light
-and dark.
+It comes in six lockups: horizontal, stacked and the mark alone, each on light and dark.
