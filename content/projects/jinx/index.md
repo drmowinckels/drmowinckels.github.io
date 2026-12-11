@@ -8,7 +8,7 @@ date: 2026-03-05
 tags:
   - rladies
   - r-package
-  - github-actions
+  - GitHub Actions
   - community
 facts:
   - label: Since
