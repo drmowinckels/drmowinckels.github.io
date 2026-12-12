@@ -40,7 +40,7 @@ Because these guidelines, if implemented as drafted, risk real harm to patients.
 
 I'll be honest with you: this is personal.
 I've been on sick leave since January 2024 with post-COVID condition.
-I've [written about that year](../../../../blog/2025/the-difficult-year) and [tracked my symptoms with data](../../../../blog/2025/visible) on this blog before.
+I've [written about that year](/blog/2025/the-difficult-year) and [tracked my symptoms with data](/blog/2025/visible) on this blog before.
 My wife lives with ME/CFS.
 I know this illness from both sides, as patient and as caretaker, and what I see in these guidelines worries me deeply.
 
@@ -227,7 +227,7 @@ But every single time I exceed my capacity, a trip to the post office, a vet vis
 This is not deconditioning.
 It is not a lack of belief in recovery.
 It is a physiological response I can measure in my heart rate data.
-I've [explored this data in depth](../../../../blog/2025/visible-pca) using PCA and clustering analysis of my symptom tracking, and the patterns are clear.
+I've [explored this data in depth](/blog/2025/visible-pca) using PCA and clustering analysis of my symptom tracking, and the patterns are clear.
 
 The guidelines recommend the opposite of what helped me.
 

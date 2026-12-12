@@ -40,20 +40,20 @@ seo: >-
 ---
 
 
-It's been a full year since I [last dove into my Visible data here](../../../../blog/2025/visible-pca), and almost two since I [first wrote about it](../../../../blog/2025/visible).
+It's been a full year since I [last dove into my Visible data here](/blog/2025/visible-pca), and almost two since I [first wrote about it](/blog/2025/visible).
 A lot has happened in that time --- most importantly, I'm doing *better*.
 Not all the way better, but better.
 Better enough that I sometimes forget for a few hours that I'm sick, which I genuinely could not have said this time last year.
 
 This time, I thought I'd sit down with the same export again --- now with twice as much data --- and try out some new plots and analyses I haven't shown here before.
-I'm not going to re-do everything from before, so go check out [those](../../../../blog/2025/visible) [two](../../../../blog/2025/visible-pca) posts if you want the full backstory and the original analyses.
+I'm not going to re-do everything from before, so go check out [those](/blog/2025/visible) [two](/blog/2025/visible-pca) posts if you want the full backstory and the original analyses.
 What I *do* want to do is look at things year-over-year, see whether my slow improvement actually shows up clearly in the numbers, and try a few techniques I've been itching to play with.
 
 ## Loading two years of data
 
 Getting the data out is exactly as easy as last year --- Visible's "Export Health Data" button still gives a tidy CSV, and the structure hasn't changed.
 So I'll just plug the new export straight into the same cleaning pipeline I built last year.
-If the cleaning steps look unfamiliar, the [first post](../../../../blog/2025/visible) walks through them in detail.
+If the cleaning steps look unfamiliar, the [first post](/blog/2025/visible) walks through them in detail.
 
 Then I'll add a simple `year` indicator that splits the data roughly in half.
 **Year 1** is the period covered by last year's posts (April 2024 -- April 2025), and **Year 2** is everything since (May 2025 -- April 2026).
@@ -377,7 +377,7 @@ The early months of 2024 have wide, lumpy distributions, with long tails out to 
 Most of the more recent months are narrower and more symmetric, with the long tails appearing less often.
 
 That tightening is the bit I find most reassuring.
-As I mentioned [last year](../../../../blog/2025/visible), big HRV spikes for me are usually a warning sign that a crash is coming.
+As I mentioned [last year](/blog/2025/visible), big HRV spikes for me are usually a warning sign that a crash is coming.
 So a tighter distribution doesn't just mean "more average days" --- it means fewer of the warning-sign spikes that used to arrive in clusters.
 Fewer spikes and fewer dips is the win here, not just "higher numbers on average".
 
