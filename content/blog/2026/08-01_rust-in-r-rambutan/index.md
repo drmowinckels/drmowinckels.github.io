@@ -206,17 +206,6 @@ check_url("https://www.r-project.org")
 That one line goes through four layers before it touches the network, and I found the shape of it genuinely clarifying once I could see it.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 flowchart TD
     subgraph r["R"]

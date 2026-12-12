@@ -149,7 +149,7 @@ Anyway, e-mail to IT sent. Let's see what they say.
 
 Coincidentally, [Heidi Seibold](https://heidiseibold.com/) wrote something about this on mastodon just a couple of days after this, which was lovely and validating to me.
 
-<iframe src="https://fosstodon.org/@HeidiSeibold/111725444131565682>/embed" class="mastodon-embed" style="max-width: 100%; border: 0" width="400" height="400" allowfullscreen="allowfullscreen"></iframe>
+{{< toot user="HeidiSeibold" server="fosstodon.org" toot="111725444131565682" >}}
 
 
 ### How many versions of R?

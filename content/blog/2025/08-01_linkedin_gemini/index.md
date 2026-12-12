@@ -977,17 +977,6 @@ With the individual components of our workflow now in place, let's visualize how
 The following diagram illustrates the flow of communication between our R script and the Gemini API, from uploading the file to generating the final content.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 graph TD
     subgraph R Script

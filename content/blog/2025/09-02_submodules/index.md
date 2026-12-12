@@ -74,17 +74,6 @@ At the same time, the content team can focus on creating and managing the conten
 A well-managed team and project can benefit greatly from this modular approach, as it allows for parallel development and reduces the risk of conflicts and errors.
 
 ```mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
 subgraph Hugo
   BackEndModule[Build Module]
@@ -149,17 +138,6 @@ I know this confused me when I first started using Hugo modules.
 6.  **Theme Files Mounted** - Hugo makes the theme's files available to your website (like how the app appears on your home screen ready to use)
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
     subgraph "Hugo Theme Modules"
         A[Hugo Site] --> B[hugo.toml]
@@ -311,17 +289,6 @@ The key difference is that with Git submodules, you have to do a lot more manual
 It's more hands-on but gives you more control over exactly which version you're using.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
     subgraph "Git Submodules"
         K[Hugo Site] --> L[.gitmodules]
