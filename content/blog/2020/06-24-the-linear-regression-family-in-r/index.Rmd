@@ -2,7 +2,7 @@
 title: The Linear Regression Family in R
 author: "Athanasia M. Mowinckel"
 date: '2020-06-24'
-slug: 2020-06-24-the-linear-regression-family-in-r
+slug: "the-linear-regression-family-in-r"
 categories: []
 tags:
   - R
@@ -12,7 +12,8 @@ output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: "index.en_files/figure-html/featured-1.png"
+image: "index_files/figure-html/featured-1.png"
+image_alt: "Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change."
 ---
 
 ```{r setup, include=F}
@@ -49,7 +50,7 @@ This can be hard, I have almost daily discussions with co-workers regarding this
 
 I am no genious here, I got the inspiration for this post from this amazing sheet made by [Jonas Kristoffer Lindeløv](https://lindeloev.github.io/tests-as-linear/)
 
-<iframe src="https://lindeloev.github.io/tests-as-linear/linear_tests_cheat_sheet.pdf" width ="100%" height="800px"></iframe>
+<iframe src="https://lindeloev.github.io/tests-as-linear/linear_tests_cheat_sheet.pdf" width ="100%" height="800px" title="PDF: Common statistical tests are linear models, cheat sheet by Jonas Kristoffer Lindeløv"></iframe>
 
 
 ## R model syntax
@@ -455,7 +456,7 @@ Rather than only getting an idea whether the variable as a whole has an effect, 
 For instance, while we combined the data twice on purpose here to make a point, this could also have happened by accident in a `join` statement or the like, duplicating rows of data.
 Looking at the values for each level might give insight into something wrong having happened, like in this table. The probability of two gropus showing _identical_ estimates is just so low. 
 
-```{r "featured"}
+```{r "featured", fig.alt = "Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change."}
 eData %>% 
   mutate(`sex:group` = interaction(sex, group, sep=":")) %>% 
   ggplot(aes(x = sex:group, 

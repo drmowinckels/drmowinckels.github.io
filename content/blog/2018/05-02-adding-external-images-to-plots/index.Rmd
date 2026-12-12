@@ -7,6 +7,7 @@ output:
   html_document:
     keep_md: yes
 image: 'index_files/figure-html/unnamed-chunk-16-1.png'
+image_alt: "Bar chart of random values for the brain networks scoring 60 or more, with a large axial brain slice showing each network's activation beneath its bar."
 ---
 
 Two weeks ago we had out first RLadies-Oslo meetup! It was such a great turnout, and I had so much fun presenting to the group of lovely folks! 
@@ -52,7 +53,7 @@ head(DATA)
 ## Let's do some plotting!
 I always start out with what the data plot will look like first, then add inn the images last. This is the easiest process, in my opinion. So, we make a bar chart of the values for each network on the y-axis, and each network on the x-axis. We use the `stat="identity"` option, because we want to plot the actual value provided on the y, not a count of the x-axis occurence, which is default bar chart behaviour.
 
-```{r fig.width=20, fig.height=9}
+```{r fig.width=20, fig.height=9, fig.alt = "Bar chart of random values from 0 to 100 for 40 brain networks named 0000 to 0039 along the x-axis."}
 library(ggplot2)
 ggplot(DATA) + geom_histogram(aes(x=names, y=values), stat="identity")
 ```
@@ -76,7 +77,7 @@ Now that it's a graphics object, we can place it in the plot. `annotate_custom` 
 
 Given that this is a bar chart, where each element on the x is centered on an integer, I'm using xmin and xmax on x -/+ 0.5, to get the image in the right spot. The y really depends on the aspect ratio of your image, trial-and-error is usually needed to get it in the right size.
 
-```{r fig.width=20, fig.height=9}
+```{r fig.width=20, fig.height=9, fig.alt = "The same bar chart with one small brain slice image placed at the bottom of the first bar, 0000."}
 ggplot(DATA) + 
   geom_histogram(aes(x=names, y=values), stat="identity") +
   annotation_custom(grob=g, xmin=.5, xmax=1.5, ymin=0, ymax=10)
@@ -86,7 +87,7 @@ Whoop! Brain in plot! Now, let's get them all in there! I do this in for loops, 
 Untill then, let's get for-looping.
 First, save the base plot to an object in your environment, one of the lovely things with ggplot it the possibility to incrementally add elements to it.
 
-```{r}
+```{r, fig.alt = "The bar chart with a tiny brain slice at the bottom of every bar; the crowded x-axis labels overlap each other."}
 PLOT = ggplot(DATA) + 
   geom_histogram(aes(x=names, y=values), stat="identity") 
 
@@ -104,14 +105,14 @@ PLOT
 
 Whoop! More brains in plot! The axis text is a little hard to read, so we can angle it for better viewing. Which we can conveniently do with ggplots lovely theme operations.
 
-```{r}
+```{r, fig.alt = "The same bar chart with brains at the bar bottoms, now with x-axis labels rotated so they are readable."}
 PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 ```
 
 Unfortunately, some of our brains are in the foreground of their bar-top, and so the value is hard to see. We can try placing the brains on above the bars instead. 
 
 
-```{r}
+```{r, fig.alt = "Brain slices placed just above the top of each bar, like brains popping out of chimneys; the brains above the tallest bars are cut off at 100."}
 PLOT = ggplot(DATA) + 
   geom_histogram(aes(x=names, y=values), stat="identity") 
 
@@ -129,7 +130,7 @@ PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 
 That looks fun! It's like brains popping out of chimneys :D But some of the top brains are cropped. Poor brains! Easy enough to fix by scaling the Y, so that it doesn't stop at 100, but maybe 110.
 
-```{r}
+```{r, fig.alt = "The same brains-above-bars chart with the y-axis extended to 110, so no brain is cropped."}
 PLOT + 
   theme(axis.text.x = element_text(angle=60, vjust=-.001)) +
   scale_y_continuous(limits=c(0,110))
@@ -140,7 +141,7 @@ Nice! I'm pretty happy with that for a fun plot. But I wouldn't necessarily subm
 
 In this case, I'll use ggplot built-in `Inf` notation, which gives you the edge of the plotting area. This is very convenient. `Inf` on the x-axis signifies the right-hand boundary, while `-Inf` is the left-hand one. For Y, they are the top and bottom, respectively. I only need to y in this case.
 
-```{r}
+```{r, fig.alt = "Bar chart with a tiny brain slice under each of the 40 bars, below the zero line, too small and crowded to make out."}
 PLOT = ggplot(DATA) + 
   geom_histogram(aes(x=names, y=values), stat="identity") 
 
@@ -158,7 +159,7 @@ PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 
 right-o! It's a little crowded though. Let's reduce the plot to the ones where the value exceeds 60, let's pretend that's some magic significance threshold.
 
-```{r}
+```{r, fig.alt = "Bar chart reduced to the 17 networks with values of 60 or more, with still-tiny brain slices below each bar."}
 library(tidyverse)
 Data_reduced = DATA %>% filter(values >= 60)
 
@@ -180,7 +181,7 @@ PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 hmmm. The brains are still teeny-tiny! That's becasue the plotting area between `-Inf`  and 0 is a constant, and is determined by ggplot to make it pretty. Thankfully, all we need to do is to make the y-limits go into the negative values to increase the image size. Because ymin of the images are bound to `-Inf` their bottom will follow the scale of the plot!
 
 
-```{r}
+```{r, fig.alt = "The reduced bar chart with the y-axis extended below zero, so the brain slice under each bar is now large and clearly visible."}
 PLOT + 
   theme(axis.text.x = element_text(angle=60, vjust=-.001)) +
   scale_y_continuous(limits=c(-10,100))

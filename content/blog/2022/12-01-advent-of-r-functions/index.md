@@ -9,6 +9,7 @@ tags:
   - R
   - R functions 2022
 image: 'featured.jpg'
+image_alt: "A small spruce tree wrapped in brown paper beside a brass bowl holding four purple candles and a glittery gold star, on a dark blue cloth."
 toc: true
 slug: "advent-of-r-functions"
 aliases:

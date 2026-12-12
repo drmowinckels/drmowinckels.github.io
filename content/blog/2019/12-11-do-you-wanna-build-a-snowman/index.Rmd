@@ -7,6 +7,7 @@ output:
     keep_md: yes
 tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Animated snowman with top hat, red scarf and stick arms on a navy night sky with falling snow, with Merry Christmas! written diagonally in gold italic script."
 ---
 
 ```{r setup, include=F}
@@ -18,7 +19,7 @@ Last year I made a [Christmas tree ggplot](/blog/2018/christmas-tree-in-ggplot/)
 That was a lot of fun, and I decided I wanted to do something similar this year too.
 But this year we're going to build a snowman.
 
-```{r, echo=FALSE}
+```{r, echo=FALSE, fig.alt = "Meme with the caption Do you wanna build a snowman, the song line from Disney's Frozen."}
 knitr::include_graphics("https://pics.me.me/do-you-wanna-build-a-snowman-13927884.png")
 ```
 
@@ -33,7 +34,7 @@ That would mean a lot of code (at least for me), so {ggforce} is truly to the re
 `geom_circle` needs an x and y position of the _center_ of the circle, and then the radius of that circle. 
 Here we specify three circles, with different radii. 
 
-```{r "circles1"}
+```{r "circles1", fig.alt = "ggplot of three nested circle outlines of different sizes, all touching at the bottom, instead of stacked on top of each other."}
 library(tidyverse)
 library(ggforce)
 
@@ -53,7 +54,7 @@ We need the circles stacked on top of eachother, not within eachother.
 An easy way to do this, is to calculate the y position of the circle middle using the radius information.
 We will square the radius in a mutate (remember, a `mutate` can add or alter columns in the dataset in a row-wise fashion).
 
-```{r "circles2"}
+```{r "circles2", fig.alt = "Three circle outlines stacked vertically, but upside down: the largest on top and the smallest at the bottom."}
 snowman <- tibble(
   x = 0,
   r = 3:1
@@ -71,7 +72,7 @@ This means we will be operating with negative numbers on the y-axis, but I don't
 We save this plot to `p` so we can continue adding new layers of data as we build our snowman.
 This way we don't need to repeat the previous code all the time.
 
-```{r "body"}
+```{r "body", fig.alt = "Three white circles stacked correctly as a snowman body: small head on top, medium middle and large bottom ball."}
 snowman <- tibble(
   x = 0,
   r = 3:1
@@ -96,7 +97,7 @@ So we do not need to tweak that more later.
 
 ## Face 
 
-```{r "face"}
+```{r "face", fig.alt = "The snowman body with two black dot eyes and a small orange triangle carrot nose added to the head."}
 face <- tibble(
   x = c(-0.5, 0.5, 0),
   y = c(.75, .75, 1)*-1,
@@ -117,7 +118,7 @@ I have to be honest, I don't really understand the mapping of the `start` and `e
 In stead of plotting the _entire_ circle, it plots parts of the circle, specified by the `start` and `end` arguments.
 We need to specify the x and y  coordinates for the middle of the arc, which we take from the first circle specification for the head of the snowman, and then I just did some random values for `start` and `end` untill the mouth was in the position I wanted.
 
-```{r "mouth"}
+```{r "mouth", fig.alt = "The snowman now also has a smiling black arc for a mouth."}
 p <- p +
   geom_arc(aes(x0 = snowman$x[nrow(snowman)], 
                y0 = snowman$y[nrow(snowman)], 
@@ -132,7 +133,7 @@ and I wanted arms and fingers a little uneven, so they would look like snowmen o
 Each arm consists of an arm and two fingers, and in addition to coordinates for the end points of each of these in a dataset, we also give pairs of two points the same name, so we can connect them using `geom_line`. 
 In `geom_line` using the `group` argument informs the geom which points belong together and should be connected with a line, else it will try to connect them all!
 
-```{r "arms"}
+```{r "arms", fig.alt = "The snowman with two black stick arms with forked twig hands added to the middle ball."}
 arms <- tibble(
   x = c(-3.5, -2, -3, -3.4, -3, -3.2,
         2, 3.6, 3.1, 3.5, 3.1, 3.3),
@@ -163,7 +164,7 @@ Let's give him some accessories, it's all in the detailes.
 First up, some buttons.
 These are farily easy, we position all buttons at `x = 0` and then at `y = c(-3, -4, -5)` for nice even spacing.
 
-```{r "buttons"}
+```{r "buttons", fig.alt = "The snowman with three large black buttons down the middle ball."}
 p <- p +
   geom_point(aes(x = 0, y = -3:-5), size = 4)
 p
@@ -173,7 +174,7 @@ And what is a snowman without a hat?
 We give him a tophat, 'cause he's a gentleman (and tophats are not particularly hard to draw with a polygon). 
 Since we're making a polygon, we need x and y position for each polygon corner(breakpoint), and add an id column so we can tell `geom_polygon` that all these points belong to a single polygon.
 
-```{r "tophat"}
+```{r "tophat", fig.alt = "The snowman wearing a dark grey top hat tilted slightly on its head."}
 tophat <- tibble(
   x = c(-1, -0.9, -0.3, -0.4, 1.1, 0.8, 1.5, 1.4),
   y = c(0, .25, .15, 1, .75, -0.04, -.25, -.5),
@@ -191,7 +192,7 @@ But it looks a little chilly, he needs a scarf, and we'll use lines for that.
 For simplicitiy.
 And then make it red.
 
-```{r "scarf"}
+```{r "scarf", fig.alt = "The snowman with a dark red scarf around its neck, one end hanging down the front."}
 scarf <- tibble(
   x = c(-0.5, 0.3, 0.4, 0.3, 0.5), 
   y = c(-2, -2, -3, -2, -2)
@@ -224,7 +225,7 @@ So each snowflake is identified with the 'id' column, and a new column 'time' ag
 
 Since last year, Thomas Lin Pedersen (yeah, the {ggforce} guy, he also maintains [gganimate](https://gganimate.com/), and lots of cool other plot-related packages. Seriously, follow him, you'll not regret it [@thomasp85](https://twitter.com/thomasp85)) did a rewrite of the {gganimate} package, and so also controlling the animation became lots easier, and follows rules more familiar from general ggplot functions. 
 
-```{r "snow"}
+```{r "snow", fig.alt = "Animation of the finished snowman on a grey ggplot background, with a few pale snowflakes falling around it."}
 library(gganimate)
 
 plot_window <- tibble(
@@ -277,7 +278,7 @@ Then, we will group everything by x, and have a cumulative count of the occuranc
 This will create a scalar numeric value, that increases as y increases, which is what a gradient is!
 By using this dataset in `geom_tile` and using the 'id' column as the fill, we will get a heatplot, and then we alter the colour of the tiles so that we start with a soft dark blue, end end with a dark navy blue. 
 
-```{r "background"}
+```{r "background", fig.alt = "A plain rectangle with a gradient from dark navy at the top to lighter purple-blue at the bottom; the tiles cover the snowman entirely."}
 background <- expand_grid(
   x = seq(plot_window$x[1], 
           plot_window$x[2]),
@@ -303,7 +304,7 @@ Remember that ggplot layers are added in the sequence you provide them.
 Since the tiles are the last geom we add, it will be placed on top of the others. 
 To fix this, we will remake the entire plot, and make sure things come in the other we want them to be, starting with the background.
 
-```{r }
+```{r , fig.alt = "Animation of the complete snowman with hat, scarf, buttons and stick arms on a navy-to-purple gradient night sky, with snowflakes falling."}
 
 # Initiate plot
 p <- ggplot() +
@@ -380,7 +381,7 @@ Look at him! :) I'm quite happy with this guy.
 Play around with it as you like, figure out what I did and how.
 Show me your snowmen too!
 
-```{r "featured", fig.width=4}
+```{r "featured", fig.width=4, fig.alt = "Animated snowman with top hat, red scarf and stick arms on a navy night sky with falling snow, with Merry Christmas! written diagonally in gold italic script."}
 p +
   geom_text(aes(x = 0, y = -8, label = "Merry Christmas!"),
             colour = "goldenrod", vjust = 1, 

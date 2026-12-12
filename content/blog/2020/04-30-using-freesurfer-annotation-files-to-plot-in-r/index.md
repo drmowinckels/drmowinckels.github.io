@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, neuroimaging, plots]
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "ggseg plot of the Desikan-Killiany atlas: lateral and medial views of the left and right hemispheres, each region filled with its own colour and outlined in black."
 slug: "using-freesurfer-annotation-files-to-plot-in-r"
 aliases:
   - '/blog/2020-04-30-using-freesurfer-annotation-files-to-plot-in-r'
@@ -24,7 +25,7 @@ For instance, areas of the brain that control language or visual processing, or 
 If you have worked with Freesurfer, the Desikan Killany coortical atlas (aparc) is likely well known to you. 
 This is an atlas that consist of 36 segments, which are well-defined ([Automatically Parcellating the Human Cerebral Cortex](https://surfer.nmr.mgh.harvard.edu/ftp/articles/fischl04-parcellation.pdf), Fischl et al., (2004). Cerebral Cortex, 14:11-22.) 
 
-![](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan.jpg)<!-- -->![](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan-m.jpg)<!-- -->
+![FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, lateral view, each region in its own colour.](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan.jpg)<!-- -->![FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, medial view, each region in its own colour.](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan-m.jpg)<!-- -->
 
 Since the brain is full of sulci (grooves), we often inflate the brain surface so we can more clearly see the entire brain.
 This is what is shown  above. 
@@ -46,7 +47,7 @@ ggseg(atlas = dk, mapping = aes(fill=region),
   scale_fill_brain("dk")
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![ggseg plot of the Desikan-Killiany atlas: lateral and medial views of the left and right hemispheres, each region filled with its own colour and outlined in black.](index_files/figure-html/featured-1.png)<!-- -->
 
 Similarly is our package `ggseg3d`, where you can render the proper 3d version using plotly.
 
@@ -64,7 +65,7 @@ p
 ```
 
 
-<!--html_preserve--><iframe src="ggseg_1_widget.html" width="100%" height="500px"></iframe><!--/html_preserve-->
+<!--html_preserve--><iframe src="ggseg_1_widget.html" width="100%" height="500px" title="Interactive 3D plotly brain plot of the Desikan-Killiany atlas from ggseg3d, right lateral view without axes"></iframe><!--/html_preserve-->
 
 That is some nerdy fun!
 
@@ -332,7 +333,7 @@ p
 ```
  
 
-<!--html_preserve--><iframe src="ggseg_2_widget.html" width="100%" height="500px"></iframe><!--/html_preserve-->
+<!--html_preserve--><iframe src="ggseg_2_widget.html" width="100%" height="500px" title="Interactive 3D plotly mesh of the right hemisphere Desikan-Killiany regions, built from the converted FreeSurfer annotation"></iframe><!--/html_preserve-->
 
 This tok me well over a week to pan out. :)
 The translations of Andersons' scripts, the trying desperately to be able to map the faces to colour without splitting up into multiple `.ply`s. 

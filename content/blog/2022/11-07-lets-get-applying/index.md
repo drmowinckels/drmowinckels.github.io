@@ -9,6 +9,7 @@ tags:
   - R
   - apply
 image: blobby_bricks_TradingCard.jpg
+image_alt: "AI-generated card titled blobby bricks: a small glowing cube-shaped blob laying flat stones on a winding path through a green, tree-lined valley."
 slug: "lets-get-applying"
 aliases:
   - '/blog/2022-11-07-lets-get-applying'

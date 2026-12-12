@@ -11,6 +11,7 @@ categories:
 tags: 
   - R
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Line plot of depression score across three time points, one line per participant, each of the 30 participants in its own colour with a categorical legend."
 slug: "r-just-dive-into-it"
 aliases:
   - '/blog/2018-11-09-r-just-dive-into-it'
@@ -36,7 +37,7 @@ Rstudio will now create a folder called "R_start" on your Desktop and will go in
 Lets also open a file we can place our script in (or our Syntax if you want). Click the little green circle with the pluss sign, and open an `RScript`
 
 You'll have something that looks like this once you've done so:
-![](https://swcarpentry.github.io/r-novice-gapminder/fig/01-rstudio-script.png)
+![RStudio window with four panes: a script editor at top left, the console below it, the environment pane at top right and the files pane at bottom right.](https://swcarpentry.github.io/r-novice-gapminder/fig/01-rstudio-script.png)
 
 The top left quadrant is where your script will go (i.e. is where we are building the syntax). The bottom left is the **console** that _executes_ your commands or you script. Whenever we want to do something, it is in the console that we do it. In a way, this is where R as a program lives, the rest or RStudio is just a way of communicating with it. The top right quadrant will show you any data (called objects in R) that you have active and available, and the bottom right is a place you can navigate to where you want to be working. The bottom right hows you the content of the folder you are in, which is the "R_start" folder on your Dekstop. 
 
@@ -336,7 +337,7 @@ eData %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
+![Histogram of baseline depression scores (depress1) ranging from the low 30s to 50, with counts of up to four per bin.](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
 
 We are using tidyverse's ggplot to make some pretty plots. It's quite something else than what SPSS gives you. 
 Again, with the pipe we are saying _"Take `eData` create a ggplot with variable `depress1` as the x-axis, and create a histogram"_.
@@ -355,7 +356,7 @@ eData %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
+![Histogram of baseline depression scores with bars filled by sex, the male and female counts stacked on top of each other.](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
 
 ```r
 # Bars next to each other
@@ -368,7 +369,7 @@ eData %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-2.png)<!-- -->
+![Histogram of baseline depression scores with male and female bars placed side by side within each bin.](index_files/figure-html/unnamed-chunk-14-2.png)<!-- -->
 
 ```r
 # In different subplots
@@ -382,7 +383,7 @@ eData %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-3.png)<!-- -->
+![Histogram of baseline depression scores split into two panels, males on the left and females on the right.](index_files/figure-html/unnamed-chunk-14-3.png)<!-- -->
 
 ## The tall data format
 If you notice, there are actually three variables with `depress` in them. This was measures three times!
@@ -433,7 +434,7 @@ eData_tall %>%
   geom_line()
 ```
 
-![](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
+![Line plot of depression score at depress1, depress2 and depress3, one black line per participant, most lines sloping downward over time.](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
 
 I'm saying _"Take the data in `eData_tall` make a plot with the variable time on the x-axis, the variable  depress as the y-axis, and group the lines by the id". 
 
@@ -445,7 +446,7 @@ eData_tall %>%
   geom_line(aes(colour=id))
 ```
 
-![](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
+![Same per-participant depression lines coloured by id on a continuous blue gradient, which makes individual people hard to tell apart.](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
 
 and there we actually see a problem! in the data, `id` is read as a double precision **number** to the colour bar provides shades of a colour. But, these are distinctly different people! This issue traces all the way back to the original `eData` so we are going to make sure we fix that, and then recreate the `eData_tall` data based on that again.
 
@@ -482,7 +483,7 @@ eData_tall %>%
   geom_line(aes(colour=id))
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![Per-participant depression lines across three time points, now with id as a factor so each of the 30 participants gets a distinct colour in a categorical legend.](index_files/figure-html/featured-1.png)<!-- -->
 Weee! Now we have 30 distinct colours, and there is no colourbar, but a categorical legend. 
 
 ## Plot some regression lines!
@@ -501,7 +502,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-20-1.png)<!-- -->
+![Jittered scatter plot of depression score against time 1 to 3 with a blue linear regression line and grey confidence band, sloping gently downward.](index_files/figure-html/unnamed-chunk-20-1.png)<!-- -->
 
 nice! So, again, we are saying _"Take `eData_tall`, change the time variable by removing all alphabetic characters and make it into an integer. Plot this with time on the x-axis, depress on the y-axis, create a scatter plot with a little bit of random noise, and add a regression line using a linear model."_
 

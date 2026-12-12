@@ -8,10 +8,11 @@ output:
     keep_md: yes
 tags: [plots, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Chord diagram of ten brain networks coloured by group, with a small axial brain slice placed outside the rim next to each network's section."
 slug: "circluar-plots-in-r-and-adding-images"
 aliases:
   - '/blog/2018-05-25-circluar-plots-in-r-and-adding-images'
-ssummary: Create visually appealing circular plots (chord diagrams) in R using the circlize package. Learn to integrate brain images with your data to showcase relationships between different brain networks. Step-by-step guide on setting up pairs of data, customizing colors, and adding external images to your plots.
+summary: Create visually appealing circular plots (chord diagrams) in R using the circlize package. Learn to integrate brain images with your data to showcase relationships between different brain networks. Step-by-step guide on setting up pairs of data, customizing colors, and adding external images to your plots.
 seo: Create circular plots in R with circlize. Integrate brain images to visualize relationships between brain networks. Step-by-step guide on data setup, color customization, and image integration.
 ---
 
@@ -117,7 +118,7 @@ library(circlize)
 chordDiagram(PAIRS, preAllocateTracks = list(track.height = 0.25))
 ```
 
-![](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
+![Default circlize chord diagram connecting ten networks labelled 0000 to 0009, with randomly coloured chords and tick marks and labels around the rim.](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
 
 Boom! Chord diagram! Now, notice how the entire viewport has been set. `circlize` will create the enitre plot space, and I have not figured out how to override this (like adding transparent background etc.). But since I have [ImageMagick](https://www.imagemagick.org) I have very easy ways of manipulating the images afterwards, so I don't really mind. 
 
@@ -128,7 +129,7 @@ Ok now, the plot is a little "gritty" for me. I don't really like the many text 
 chordDiagram(PAIRS, annotationTrack = c("grid"),preAllocateTracks = list(track.height = 0.25))
 ```
 
-![](index_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
+![The same chord diagram with the text and tick annotations removed, leaving only the coloured outer grid, and a new random colour palette.](index_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
 
 
 Nice, it's a little cleaner for me to work with now. And notice how the colors changed!
@@ -169,7 +170,7 @@ chordDiagram(PAIRS,annotationTrack = c("grid"), preAllocateTracks = list(track.h
              order=DATA$names, grid.col = setNames(DATA$gColor, DATA$names))
 ```
 
-![](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
+![Chord diagram with sections and chords coloured in three Wes Anderson Moonrise2 colours by network group, but same-group networks are scattered around the circle.](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
 
 whoop! Now, you'll notice I used a command called `setNames` when adding the colours. This is because `circlize` wants a names vector for colours, so it know exactly which network should be which colour. In this way, it does not matter which order you provide the network names in (through the `order` call), the colours are always assigned correcly. Nice!
 
@@ -182,7 +183,7 @@ chordDiagram(PAIRS,annotationTrack = c("grid","name"), preAllocateTracks = list(
              order=oDATA$names, grid.col = setNames(oDATA$gColor, oDATA$names))
 ```
 
-![](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
+![Chord diagram with network labels, now ordered so networks of the same colour group sit next to each other around the circle.](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
 
 Now, we're cooking! Let's get some text annotations in there. Like in the previous tutorial, we'll need to do this through a loop. If I ever get around to learning to use `purr` I'll get back to this and probably make it more efficient and pretty. For now, loops are easy for my brain to work with.
 
@@ -226,7 +227,7 @@ DATA$images[grep("0000", oDATA$images)] %>%
   rasterImage(x-0.09, y-0.09, x+0.09, y+0.09)
 ```
 
-![](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
+![The ordered chord diagram with a single brain slice image placed outside the rim next to network 0000.](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
 
 
 ```r
@@ -250,7 +251,7 @@ for(si in get.all.sector.index()){
 }
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![The ordered chord diagram with a small axial brain slice placed outside the rim next to every network's section.](index_files/figure-html/featured-1.png)<!-- -->
 
 Brain chord diagram! (malapropos: check out my friend's consultancy page [BrainChord](http://www.brainchord.co.uk/) - "We help women to optimise their work performance while taking care of their brain health and wellbeing". She does some excellent work!).
 
@@ -288,7 +289,7 @@ for(si in get.all.sector.index()){
 }
 ```
 
-![](index_files/figure-html/unnamed-chunk-19-1.png)<!-- -->
+![Chord diagram of only the Attention group's connections, where network 0008 takes up half the circle and the other networks are squeezed into a corner.](index_files/figure-html/unnamed-chunk-19-1.png)<!-- -->
 
 That does not look right. See how the networks in the group are made larger, while the others are bunched up in a corner? That's not what we want. We want all the networks plotted as before, but we want to highlight the chords from the network we are plotting. I've found that using HEX alpha codes is the best way to go. Short intro to HEX colours, HEXs code for red, blue and green with pairs of digits succeeding a hash. Usually, most HEXs are only 6 digits, however, 8 digit HEXs also code for the opacity (or alpha/transparency) of the coded colour. You'll notice we have 6 digits in our HEX, and so we'll ass two more, to code for alpha. You can have a look at alpha-codes for HEX [here](https://css-tricks.com/8-digit-hex-codes/)
 
@@ -320,7 +321,7 @@ for(si in get.all.sector.index()){
 }
 ```
 
-![](index_files/figure-html/unnamed-chunk-20-1.png)<!-- -->
+![Brain chord diagram where every network outside the Attention group is fully transparent, leaving only the 0008 chords visible and the rest of the circle blank.](index_files/figure-html/unnamed-chunk-20-1.png)<!-- -->
 
 We're getting there, but it's not what we are truly after. We want the sections to still show, but the chords to change colour. That is thankfully not so hard, you can spacify both the chord and the chord border colour in circlize if you want. We'll stick to the chord colour. We will assign the `grid.col` colours with the coloumn without the alpha set (which effectively means alpha is 100%), and then use the columns with the alpha set with the `col` specification.
 
@@ -346,7 +347,7 @@ for(si in get.all.sector.index()){
 }
 ```
 
-![](index_files/figure-html/unnamed-chunk-21-1.png)<!-- -->
+![Brain chord diagram with all sections coloured again but every chord drawn in the Attention colour, including chords not involving the Attention network.](index_files/figure-html/unnamed-chunk-21-1.png)<!-- -->
 
 But what is this? Why are there suddenly coloured chords that are NOT part of the Attention group? Well, when colouring the chords only, you can't set the colour by the network (or section), because it will colour **all** chords connecting to the section. What we need, is to specity the colour of **each** chord. So instead of creating an hex alpha colour code in the original data, we should set it in the `PAIRS` dataframe, that has all the pair-wise connections.
 
@@ -384,6 +385,6 @@ for(si in get.all.sector.index()){
 }
 ```
 
-![](index_files/figure-html/unnamed-chunk-22-1.png)<!-- -->
+![Brain chord diagram with all sections coloured and only the chords connecting to the Attention network 0008 drawn, all others transparent.](index_files/figure-html/unnamed-chunk-22-1.png)<!-- -->
 
 That's what we want. Now, we can loop through the groups and make one for each if we want. Maybe even make a gif? I'm not going to do that now, but there are loads of fun things one can do!

@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, RStudio]
 image: 'rstudioconf.png' 
+image_alt: "rstudio::conf 2019 website banner: a blue-tinted photo of Austin's Congress Avenue bridge with bats flying overhead, titled January 15-18, 2019, Austin."
 slug: "why-rstudio-conf-is-the-best-conference-experience-i-have-had"
 aliases:
   - '/blog/2019-01-19-why-rstudio-conf-is-the-best-conference-experience-i-have-had'
@@ -25,7 +26,7 @@ RStudio::conf was my second, non-field specific conference. The first being [Sta
 
 So, to the point of this post, the reasons why RStudio::conf has far surpassed any conference experience I have had. There are quite some reasons, but I will try to keep it to the main points; what I believe are the key reasons that make RStudio::conf such an amazing conference to attend.
 
-![](rstudioconf.png)
+![rstudio::conf 2019 website banner: a blue-tinted photo of Austin's Congress Avenue bridge with bats flying overhead, titled January 15-18, 2019, Austin.](rstudioconf.png)
 
 ## 1. All talks are relevant
 I had a genuinely difficult task of finding which sessions I wanted to attend. Of course, this can also be seen as the negative (actually what I said in the survey, sorry RStudio folks, its useless feedback 'cause you obviously need parallel sessions). There were so many cool things to learn about, hear about, and so many properly good speakers. 
@@ -66,4 +67,4 @@ data.frame(t=seq(0, 2*pi, by=0.1)) %>%
   theme_void()
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![A red heart shape drawn with ggplot2, with the blue RStudio R logo in its centre.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->

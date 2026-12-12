@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Animated ggplot Christmas tree on a black background: a green two-tone triangle covered in red, gold and silver baubles of different shapes, a gold star on top and white snow falling."
 slug: "christmas-tree-in-ggplot"
 aliases:
   - '/blog/2018-12-13-christmas-tree-in-ggplot'
@@ -58,7 +59,7 @@ cone %>%
   geom_polygon(fill="#213c18")
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![A plain dark green triangle drawn with geom_polygon on a default grey ggplot grid, x from 1 to 9 and y from 1 to 5.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 ## Add some fancy stuff
 This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting. 
@@ -80,7 +81,7 @@ cone %>%
   geom_polygon(data=fancy, fill = "#668c6f")
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
+![The triangle with a lighter green polygon laid over it, leaving dark green zigzag wedges on the right that give an abstract layered tree shape.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
 ## BAUBLES!
 What christmas tree would it be without some baubles!
@@ -144,7 +145,7 @@ cone %>%
   scale_shape_manual(values = c(20:25,8))
 ```
 
-![](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
+![The layered green tree covered in about 60 baubles in red, gold, beige and silver, drawn as circles, squares, triangles, diamonds and asterisks of different sizes.](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
 
 ## Add the topper and animate some sparkly!
 We need a tree topper, in Norway, we usually add the Christmas star.
@@ -184,7 +185,7 @@ cone %>%
   ease_aes('quadratic-in-out') 
 ```
 
-![](index_files/figure-html/unnamed-chunk-4-1.gif)<!-- -->
+![Animation of the bauble tree on a black background with no axes and a gold star topper, the baubles fading in and out so they appear to sparkle.](index_files/figure-html/unnamed-chunk-4-1.gif)<!-- -->
 
 
 ## The snow!
@@ -245,7 +246,7 @@ cone %>%
   ease_aes('sine-in-out') 
 ```
 
-![](index_files/figure-html/featured-1.gif)<!-- -->
+![The sparkling Christmas tree animation with small white snowflakes falling in the black background.](index_files/figure-html/featured-1.gif)<!-- -->
 
 There you go! My little Christmas tree!
 

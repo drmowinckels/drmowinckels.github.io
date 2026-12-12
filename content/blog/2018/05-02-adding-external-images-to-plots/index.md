@@ -8,6 +8,7 @@ output:
   html_document:
     keep_md: yes
 image: 'index_files/figure-html/unnamed-chunk-16-1.png'
+image_alt: "Bar chart of random values for the brain networks scoring 60 or more, with a large axial brain slice showing each network's activation beneath its bar."
 slug: "adding-external-images-to-plots"
 aliases:
   - '/blog/2018-05-02-adding-external-images-to-plots'
@@ -101,7 +102,7 @@ ggplot(DATA) + geom_histogram(aes(x=names, y=values), stat="identity")
 ## Warning: Ignoring unknown parameters: binwidth, bins, pad
 ```
 
-![](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
+![Bar chart of random values from 0 to 100 for 40 brain networks named 0000 to 0039 along the x-axis.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
 That's a bar chart alright! Ok, let's increase complexity by adding **one** image to begin with. The function I use to add external images is `annotate_custom` which is the only ggplot function I have found that will do what I want. But first, we will need to actually read in the image from it's filepath, transform it into a graphics object `grob` within R, so that we may plot it. For this we need both the `png` and `grid` packages.
 
@@ -136,7 +137,7 @@ ggplot(DATA) +
 ## Warning: Ignoring unknown parameters: binwidth, bins, pad
 ```
 
-![](index_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
+![The same bar chart with one small brain slice image placed at the bottom of the first bar, 0000.](index_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
 Whoop! Brain in plot! Now, let's get them all in there! I do this in for loops, because I just don't know any other way to do it. If you do, post me a comment. I'll be so thankful for a more elegant solution!
 
 Untill then, let's get for-looping.
@@ -165,7 +166,7 @@ for(i in 1:nrow(DATA)){
 PLOT
 ```
 
-![](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
+![The bar chart with a tiny brain slice at the bottom of every bar; the crowded x-axis labels overlap each other.](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
 
 Whoop! More brains in plot! The axis text is a little hard to read, so we can angle it for better viewing. Which we can conveniently do with ggplots lovely theme operations.
 
@@ -174,7 +175,7 @@ Whoop! More brains in plot! The axis text is a little hard to read, so we can an
 PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 ```
 
-![](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
+![The same bar chart with brains at the bar bottoms, now with x-axis labels rotated so they are readable.](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
 
 Unfortunately, some of our brains are in the foreground of their bar-top, and so the value is hard to see. We can try placing the brains on above the bars instead. 
 
@@ -202,7 +203,7 @@ for(i in 1:nrow(DATA)){
 PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 ```
 
-![](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
+![Brain slices placed just above the top of each bar, like brains popping out of chimneys; the brains above the tallest bars are cut off at 100.](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
 
 That looks fun! It's like brains popping out of chimneys :D But some of the top brains are cropped. Poor brains! Easy enough to fix by scaling the Y, so that it doesn't stop at 100, but maybe 110.
 
@@ -213,7 +214,7 @@ PLOT +
   scale_y_continuous(limits=c(0,110))
 ```
 
-![](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
+![The same brains-above-bars chart with the y-axis extended to 110, so no brain is cropped.](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
 
 Nice! I'm pretty happy with that for a fun plot. But I wouldn't necessarily submit that to a fancy academic journal, where even colours are a stretch. For something like that, i'd put the brains below the bars, which we can easily do!
 
@@ -243,7 +244,7 @@ for(i in 1:nrow(DATA)){
 PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
+![Bar chart with a tiny brain slice under each of the 40 bars, below the zero line, too small and crowded to make out.](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
 
 right-o! It's a little crowded though. Let's reduce the plot to the ones where the value exceeds 60, let's pretend that's some magic significance threshold.
 
@@ -293,7 +294,7 @@ for(i in 1:nrow(Data_reduced)){
 PLOT + theme(axis.text.x = element_text(angle=60, vjust=-.001))
 ```
 
-![](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
+![Bar chart reduced to the 17 networks with values of 60 or more, with still-tiny brain slices below each bar.](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
 
 hmmm. The brains are still teeny-tiny! That's becasue the plotting area between `-Inf`  and 0 is a constant, and is determined by ggplot to make it pretty. Thankfully, all we need to do is to make the y-limits go into the negative values to increase the image size. Because ymin of the images are bound to `-Inf` their bottom will follow the scale of the plot!
 
@@ -305,7 +306,7 @@ PLOT +
   scale_y_continuous(limits=c(-10,100))
 ```
 
-![](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
+![The reduced bar chart with the y-axis extended below zero, so the brain slice under each bar is now large and clearly visible.](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
 
 That's how I add images to my plots! In a later post, I hope to introduce you to adding images to other types of plots, like circle plots and networks. 
 

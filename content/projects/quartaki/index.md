@@ -4,6 +4,7 @@ lead: "A 6 hour introduction to Quarto for report generation in R. Combining cod
 title: "Quartaki - Introduction to Quarto"
 mark: quarto
 image: "logo.png"
+image_alt: "Blue hexagon with the white Quarto logo, a circle divided into quarters beside the word quarto."
 date: 2020-08-27
 tags:
   - workshop

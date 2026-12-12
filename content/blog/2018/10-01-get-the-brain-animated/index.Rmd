@@ -7,6 +7,7 @@ output:
     keep_md: yes
 tags: [Packages, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Brain atlas with lateral and medial views of both hemispheres, regions coloured by made-up cortical thickness on a blue to red to gold scale, titled Age: 5."
 ---
 
 ```{r setup, include=F}
@@ -42,7 +43,7 @@ new_data = base_atlas %>%
 ```
 
 Lets plot it to have a looksie
-```{r}
+```{r, fig.alt = "Stacked Desikan-Killany brain plot with each region filled by random cortical thickness from about 4 to 5 on a blue, light blue, red and gold gradient, with grey region outlines."}
 new_data %>% 
   ggseg(mapping=aes(fill=thickness), position="stacked", colour="darkgrey") +
   scale_fill_gradientn(colours=c("dodgerblue4","light blue","firebrick","goldenrod"))
@@ -71,7 +72,7 @@ full_data = full_data %>% bind_rows()
 Now we should have a data frame with values for each region and hemisphere across the ages 5-40. 
 Let's have a look at how it looks when we facet it.
 
-```{r}
+```{r, fig.alt = "Grid of brain plots faceted by age from 5 to 40, plus an extra NA facet that holds only the medial wall, which is missing from every age facet."}
 full_data %>% 
   ggseg(mapping=aes(fill=thickness), position="stacked", colour="darkgrey") +
   scale_fill_gradientn(colours=c("dodgerblue4","light blue","firebrick","goldenrod")) +
@@ -107,7 +108,7 @@ full_data = full_data %>% bind_rows()
 You see how we've been informed that the data have been joined by `hemi` and `region`, which is exactly what we want. Let's see what it looks like now.
 
 
-```{r}
+```{r, fig.alt = "Grid of eight brain plots faceted by age from 5 to 40, each showing a different random pattern of thickness colours with the grey medial wall in place."}
 full_data %>% 
   ggseg(mapping=aes(fill=thickness), position="stacked", colour="darkgrey") +
   scale_fill_gradientn(colours=c("dodgerblue4","light blue","firebrick","goldenrod")) +
@@ -118,7 +119,7 @@ Even more crazy! But again, this is expected behaviour. You see, we have supplie
 
 To plot this as we want, we need to tell `ggseg` that we are supplying a new `atlas` **not** new data.
 
-```{r}
+```{r, fig.alt = "Same eight-facet grid by age from 5 to 40 when the data are passed as the atlas, each complete brain coloured by its own random thickness values."}
 ggseg(atlas=full_data, mapping=aes(fill=thickness), position="stacked", colour="darkgrey") +
   scale_fill_gradientn(colours=c("dodgerblue4","light blue","firebrick","goldenrod")) +
   facet_wrap(~Age)
@@ -132,7 +133,7 @@ While I am still far from comfortable with gganimate (I struggle to control spee
 
 We use the same bare plot as before, but substitute the facet with a transition. The transition here you provide with the variable that contains the different transitions, and information about the transition length and state length, which I am more unsure of. At the end, we'll make sure the title of the plot corresponds with the age currently displaying, with some more `gganimate` magic.
 
-```{r "featured", message=F, fig.show = "animate", ffmpeg.format="gif", dev="png", results="hide"}
+```{r "featured", message=F, fig.show = "animate", ffmpeg.format="gif", dev="png", results="hide", fig.alt = "Animation cycling through ages 5 to 40, the title updating with each age while the thickness colours of every brain region change between frames."}
 library(gganimate)
 library(transformr)
 
@@ -150,7 +151,7 @@ animate(t, fps = 10)
 
 ```
 
-![](index_files/figure-html/featured-1.gif)
+![Animation cycling through ages 5 to 40, the title updating with each age while the thickness colours of every brain region change between frames.](index_files/figure-html/featured-1.gif)
 
 
  

@@ -7,6 +7,7 @@ output:
   html_document:
     keep_md: yes
 image: 'index_files/figure-html/unnamed-chunk-4-1.png'
+image_alt: "Spaghetti plot of y against x2, one grey line per participant, with a green GAMM smooth and confidence band that rises to a peak near 0.25 then falls and levels off."
 tags: [R, GAMM]
 draft: false
 slug: "gamm-spaghetti-plots-in-r-with-ggplot"
@@ -112,7 +113,7 @@ dat %>%
 ## `geom_smooth()` using method = 'loess' and formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![Spaghetti plot of y against x2 with grey lines and points per participant and a blue loess smooth that peaks near x2 = 0.25 and then declines.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 The data is not particularly well crafted, but it serves to make my point I believe. `geom_smooth` runs a loess model for prediction, which, given this data, makes a lot of sense. But it's not what I want, and it won't take into account the repeated measures. Let's go over to the gamm models. I'll omit gam, because you can easily get gams in ggplot by running:
 
@@ -129,7 +130,7 @@ dat %>%
 ## `geom_smooth()` using formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/plotGam1-1.png)<!-- -->
+![The same spaghetti plot with a blue geom_smooth GAM curve that peaks near x2 = 0.25, dips, and flattens towards 1.](index_files/figure-html/plotGam1-1.png)<!-- -->
 
 but that's definately not what we want, despite the horrible data
 
@@ -144,7 +145,7 @@ dat %>%
   geom_smooth(method="gam", formula=y~s(x,bs='cr'))
 ```
 
-![](index_files/figure-html/plotGam2-1.png)<!-- -->
+![The same spaghetti plot with a GAM smooth using a cubic regression spline formula, looking almost identical to the default GAM curve.](index_files/figure-html/plotGam2-1.png)<!-- -->
 
 The downside to this is that it is only modelling the one term, and we want a fit that takes into account all our covariates, but only plots the one prediction, holding the others constant. trying to increase formula complexity in ggplot directly wont work, it's just not made for something so complex.
 
@@ -167,7 +168,7 @@ dat %>%
 ## object 'group' not found
 ```
 
-![](index_files/figure-html/plotGam3-1.png)<!-- -->
+![The same spaghetti plot with no smooth line at all, because the GAM formula with a random effect fails inside geom_smooth.](index_files/figure-html/plotGam3-1.png)<!-- -->
 
 So, let's have a look at what we want to model. This particular example is compelx, because it is the complex that is hard to predict and plot. The simple ones will work with the above, provigin a formula directly to `geom_stat`. We're using three smoothing splines on three predictors in this model, and including two random intercepts. But we are really only interested in the `x2` smoothing spline, the others are just covariates of no interest.
 
@@ -237,7 +238,7 @@ dat %>%
   geom_line(aes(y=pred$fit), col="blue", lwd=1)
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
+![Spaghetti plot with a jagged blue line and red ribbon from predict() on the GAMM, zigzagging wildly instead of forming a smooth curve.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
 Now, there are packages to help do this. For instance, visreg has a gamm plotting function. However, [visreg](https://cran.r-project.org/web/packages/visreg/visreg.pdf) requires attached data, or each variable existing in the global environment. I don't like working with attached data, in my opinion in makes the workflow less transparent, and it's hard to debug issues. If you forget to detach the data, you can spend hours trying to figure out why things aren't working, without noticing that the attached data may be messing things up. 
 
@@ -303,7 +304,7 @@ dat %>%
   geom_line(data=pred, aes(y=fit), show.legend = F, color='forestgreen')
 ```
 
-![](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
+![Spaghetti plot with a smooth green GAMM prediction and confidence band for x2 from itsadug, peaking near 0.25 and levelling off after 0.5.](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
 
 
 That's looking much nicer! Hurrah! I also made a convenience function for my self, to make the predicted data. This would only work for other numeric predictors, and it's not particularly pretty coding, as it's using ugly eval parsing, but that's how I got it working for me.
@@ -343,7 +344,7 @@ dat %>%
   geom_line(data=pred, aes(y=fit), show.legend = F, color='forestgreen')
 ```
 
-![](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
+![The same spaghetti plot and green GAMM prediction for x2, now made with the custom GammPredData helper function, identical to the previous plot.](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
 
 You might want to grab each predictor and plot them? That can be done also, and I'll use a combination of `apply`'es to do so, for convenience. I love apply'es...
 
@@ -434,7 +435,7 @@ dat2 %>%
   facet_wrap(~Pred, scales="free")
 ```
 
-![](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
+![Four facets, one per predictor x0 to x3, each a spaghetti plot with a coloured GAMM fit: x0 and x3 nearly flat, x1 rising steadily, x2 peaking near 0.25.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
 And that is it. My first blogpost, and I hope it is to some help. 
 

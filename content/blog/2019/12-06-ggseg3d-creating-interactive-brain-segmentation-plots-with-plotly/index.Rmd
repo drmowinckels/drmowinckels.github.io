@@ -8,6 +8,7 @@ output:
 allow_html: true
 tags: [Packages, neuroimaging, plots, R]
 image: "ggseg3d_still.png"
+image_alt: "3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region."
 ---
 
 ```{r setup, include=F}
@@ -44,7 +45,7 @@ ggseg3d()
 ```{r, echo = FALSE}
 library(ggseg3d)
 p <- ggseg3d()
-add_widget(p, "ggseg_1")
+add_widget(p, "ggseg_1", title = "Interactive 3D plotly brain plot of the right hemisphere with the Desikan-Killiany atlas regions in distinct colours")
 ```
 
 
@@ -88,5 +89,5 @@ show.legend
 Logical. Toggle legend if colour is numeric.
 ```
 
-![](ggseg3d_still.png)
+![3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region.](ggseg3d_still.png)
 

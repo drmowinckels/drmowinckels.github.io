@@ -4,6 +4,7 @@ lead: "My first theme for the [Hugo](https://gohugo.io/) static site generator, 
 title: "Hugo Igloo theme"
 mark: igloo
 image: "theme.png"
+image_alt: "Flat illustration of an igloo built from pale turquoise ice blocks with a dark arched entrance."
 date: 2024-01-01
 tags:
   - hugo

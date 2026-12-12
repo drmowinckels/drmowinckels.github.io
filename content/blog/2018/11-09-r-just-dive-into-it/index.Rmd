@@ -5,8 +5,10 @@ date: '2018-11-09'
 output:
   html_document:
     keep_md: yes
-tags: [R for psychologists, R]
+tags: 
+  - R
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Line plot of depression score across three time points, one line per participant, each of the 30 participants in its own colour with a categorical legend."
 ---
 
 ```{r setup, include=F}
@@ -28,7 +30,7 @@ Rstudio will now create a folder called "R_start" on your Desktop and will go in
 Lets also open a file we can place our script in (or our Syntax if you want). Click the little green circle with the pluss sign, and open an `RScript`
 
 You'll have something that looks like this once you've done so:
-![](https://swcarpentry.github.io/r-novice-gapminder/fig/01-rstudio-script.png)
+![RStudio window with four panes: a script editor at top left, the console below it, the environment pane at top right and the files pane at bottom right.](https://swcarpentry.github.io/r-novice-gapminder/fig/01-rstudio-script.png)
 
 The top left quadrant is where your script will go (i.e. is where we are building the syntax). The bottom left is the **console** that _executes_ your commands or you script. Whenever we want to do something, it is in the console that we do it. In a way, this is where R as a program lives, the rest or RStudio is just a way of communicating with it. The top right quadrant will show you any data (called objects in R) that you have active and available, and the bottom right is a place you can navigate to where you want to be working. The bottom right hows you the content of the folder you are in, which is the "R_start" folder on your Dekstop. 
 
@@ -163,7 +165,7 @@ Again, we are saying _"Take `eData`, group it by the unique values in variable `
 It's always a good idea to have a look at what your data looks like. Theres a column calles `depress1`, which is depression at baseline, this is after all data from a depression intervention experiment.
 
 Lets have a look at its distribution:
-```{r}
+```{r, fig.alt = "Histogram of baseline depression scores (depress1) ranging from the low 30s to 50, with counts of up to four per bin."}
 eData %>% 
   ggplot(aes(x=depress1)) +
   geom_histogram()
@@ -174,7 +176,7 @@ Again, with the pipe we are saying _"Take `eData` create a ggplot with variable 
 The observant might notice that after ggplot there is a `+` not a ` %>% `. I'll not go into that, just know in ggplot we add more geoms (type of plots) to eachother with `+`. 
 
 Maybe we would like to see the difference between men and women? We can do that is several different ways:
-```{r}
+```{r, fig.alt = c("Histogram of baseline depression scores with bars filled by sex, the male and female counts stacked on top of each other.", "Histogram of baseline depression scores with male and female bars placed side by side within each bin.", "Histogram of baseline depression scores split into two panels, males on the left and females on the right.")}
 # Bars coloured but on top of each other
 eData %>% 
   ggplot(aes(x=depress1, fill=sex)) +
@@ -209,7 +211,7 @@ I did quite a lot there, so lets go through it. I said _"Take `eData`, gather th
 We can plot this now, just to see what this has made it possible for us to do.
 We can now plot each persons change on depression score over the three measurements:
 
-```{r }
+```{r, fig.alt = "Line plot of depression score at depress1, depress2 and depress3, one black line per participant, most lines sloping downward over time."}
 eData_tall %>% 
   ggplot(aes(x=time, y=depress, group=id)) +
   geom_line()
@@ -218,7 +220,7 @@ eData_tall %>%
 I'm saying _"Take the data in `eData_tall` make a plot with the variable time on the x-axis, the variable  depress as the y-axis, and group the lines by the id". 
 
 We can also colour the lines by the id, so we can see each person's trajecotry better:
-```{r}
+```{r, fig.alt = "Same per-participant depression lines coloured by id on a continuous blue gradient, which makes individual people hard to tell apart."}
 eData_tall %>% 
   ggplot(aes(x=time, y=depress, group=id)) +
   geom_line(aes(colour=id))
@@ -256,7 +258,7 @@ eData_tall = eData %>%
 Our script is not update, and we can run it in its entirety by `cmd/ctrl + shift + enter`, or by pressing `Run` at the top right corner of the scripts quadrant.
 
 Let's try making that last plot again:
-```{r "featured"}
+```{r "featured", fig.alt = "Per-participant depression lines across three time points, now with id as a factor so each of the 30 participants gets a distinct colour in a categorical legend."}
 eData_tall %>% 
   ggplot(aes(x=time, y=depress, group=id)) +
   geom_line(aes(colour=id))
@@ -266,7 +268,7 @@ Weee! Now we have 30 distinct colours, and there is no colourbar, but a categori
 ## Plot some regression lines!
 We usually want to understand the trend in the data, right? So, let's add a linear regression line, and some confidence intervals around this line. Sounds complicated you say? Nay! we only need to alter the `depress` variable into something numeric, which I'm going to cheat a bit here. I'm doing to remove all alphabetic characters from the variable, and then change it to an integer.
 
-```{r}
+```{r, fig.alt = "Jittered scatter plot of depression score against time 1 to 3 with a blue linear regression line and grey confidence band, sloping gently downward."}
 eData_tall %>% 
   mutate(time = as.integer(gsub("[[:alpha:]]","",time))) %>% 
   ggplot(aes(x=time, y=depress)) +

@@ -7,6 +7,7 @@ output:
     keep_md: yes
 tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Animated ggplot Christmas tree on a black background: a green two-tone triangle covered in red, gold and silver baubles of different shapes, a gold star on top and white snow falling."
 
 ---
 
@@ -20,7 +21,7 @@ So here is my process for making the Christmas tree in ggplot.
 
 ## The tree cone
 First, lest just make a triangle and make it green!
-```{r, fig.width=4}
+```{r, fig.width=4, fig.alt = "A plain dark green triangle drawn with geom_polygon on a default grey ggplot grid, x from 1 to 9 and y from 1 to 5."}
 library(tidyverse, quietly = T)
 
 cone = data.frame(x = 1:9,
@@ -36,7 +37,7 @@ cone %>%
 ## Add some fancy stuff
 This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting. 
 So it enved up with this more abstract, contemporary thing, which I actually really like!
-```{r, fig.width=4}
+```{r, fig.width=4, fig.alt = "The triangle with a lighter green polygon laid over it, leaving dark green zigzag wedges on the right that give an abstract layered tree shape."}
 fancy = cone %>% 
   mutate(xoff = ifelse(x<5, x+.4, ifelse(x>5, x-.4, NA))) %>% 
   gather(del, x, contains("x")) %>% 
@@ -55,7 +56,7 @@ cone %>%
 ## BAUBLES!
 What christmas tree would it be without some baubles!
 We define some nice christmas'y colours, do some data sample-randomness stuff, and voila!
-```{r, fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5)}
+```{r, fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5), fig.alt = "The layered green tree covered in about 60 baubles in red, gold, beige and silver, drawn as circles, squares, triangles, diamonds and asterisks of different sizes."}
 library(gganimate, quietly = T)
 
 # Define bauble colours
@@ -107,7 +108,7 @@ cone %>%
 ## Add the topper and animate some sparkly!
 We need a tree topper, in Norway, we usually add the Christmas star.
 And then I wanted some ornaments to seemlingly sparkle a little, so we add a small animation too!
-```{r , fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5)}
+```{r , fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5), fig.alt = "Animation of the bauble tree on a black background with no axes and a gold star topper, the baubles fading in and out so they appear to sparkle."}
 
 cone %>% 
   ggplot(aes(x=x, y=y)) +
@@ -147,7 +148,7 @@ cone %>%
 ## The snow!
 I also wanted to have some snow falling in the background. 
 
-```{r featured, fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5)}
+```{r featured, fig.width=4, message=F, gganimate = list(nframes = 50, fps = 5), fig.alt = "The sparkling Christmas tree animation with small white snowflakes falling in the black background."}
 snow = data.frame(x = sample(seq(1, max(cone$x)+1, by=.01), 100, replace = F),
                   y = sample(seq(1, max(cone$y)+1, by=.01), 100, replace = F)) %>% 
   group_by(x) %>% 

@@ -10,6 +10,7 @@ tags:
   - hugo
   - bash
 image: image.png
+image_alt: "Abstract painting of translucent rectangular panels in red, orange, yellow and pink receding diagonally across a white background."
 citation: true
 summary: Revamping a website and organizing content can be challenging. Here's how I restructured my blog posts into yearly subfolders using a Bash script, added Hugo aliases for seamless redirects, and simplified file slugs for cleaner URLs. This automation ensures better content organization and link integrity.
 seo: Discover how to automate organizing blog posts into yearly subfolders, add Hugo aliases, and simplify URLs using a Bash script. Enhance your website's content management.
@@ -90,7 +91,7 @@ Now, we need to talk about the slug.
 
 No, not slugs, but urls!
 
-<iframe src="https://giphy.com/embed/5pUwbYWSX35GygAKTY" width="480" height="240" frameBorder="0" class="giphy-embed" allowFullScreen>
+<iframe src="https://giphy.com/embed/5pUwbYWSX35GygAKTY" width="480" height="240" frameBorder="0" class="giphy-embed" title="GIPHY: Harry Potter GIF" allowFullScreen>
 </iframe>
 <p>
 <a href="https://giphy.com/gifs/harrypotter-5pUwbYWSX35GygAKTY">via GIPHY</a>
@@ -398,4 +399,4 @@ For one, this will *not* work for a multilingual site, it would need quite some 
 
 But I am all-in-all very happy with my new setup, and feel its a good first step towards a new and improved website!
 
-![](image.png)
+![Abstract painting of translucent rectangular panels in red, orange, yellow and pink receding diagonally across a white background.](image.png)

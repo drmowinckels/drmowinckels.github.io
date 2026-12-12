@@ -16,6 +16,7 @@ tags:
   - GitHub
 slug: fair-blog
 image: images/fair.png
+image_alt: "FAIR principles wheel in four coloured quadrants: Findable with a magnifying glass, Accessible with a person, Interoperable with gears and Reusable with recycling arrows."
 summary: Making your blog FAIR (Findable, Accessible, Interoperable, and Reusable) by archiving posts on Zenodo and adding DOIs. Learn how to use Hugo, GitHub actions, and the Zenodo API to ensure your content is preserved. Enhance your blog's visibility and reliability.
 seo: Make your blog FAIR by archiving posts on Zenodo and adding DOIs. Learn to use Hugo, GitHub actions, and the Zenodo API for content preservation.
 ---
@@ -55,7 +56,7 @@ The run-down of my approach is
 - **Hugo** website (hosted via **GitHub** pages), that allows me to write Markdown posts and creates an RSS feed.
 - Run GitHub action that registeres a new post to Zenodo using the Zenodo API, and also adds this DOI to the markdown frontmatter.
 
-![](images/pipeline.png)
+![Pipeline diagram: a Markdown logo linked to GitHub, which in turn feeds both Hugo and Zenodo.](images/pipeline.png)
 
 There are some reasons my approach ended up differently than Heidi's.
 Firstly, since I primarily use GitHub, it made sense staying there.

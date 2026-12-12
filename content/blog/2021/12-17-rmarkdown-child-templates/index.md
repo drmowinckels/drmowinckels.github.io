@@ -12,6 +12,7 @@ output:
     keep_md: yes
 always_allow_html: yes
 image: parent-and-child-md.png
+image_alt: "Grey paper-cut silhouette of a mother and a small child sitting together under an arch of leafy, fruit-laden branches."
 slug: "rmarkdown-child-templates"
 aliases:
   - '/blog/2021-12-17-rmarkdown-child-templates'

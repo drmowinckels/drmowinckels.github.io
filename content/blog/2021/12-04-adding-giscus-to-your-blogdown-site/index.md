@@ -11,6 +11,7 @@ output:
     keep_md: yes
 always_allow_html: yes
 image: jackson_popcorn.jpeg
+image_alt: "Meme of Michael Jackson eating popcorn in a cinema, captioned: I just came here to read the comments."
 slug: "adding-giscus-to-your-blogdown-site"
 aliases:
   - '/blog/2021-12-04-adding-giscus-to-your-blogdown-site'

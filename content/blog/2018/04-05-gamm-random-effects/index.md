@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, GAMM]
 image: 'index_files/figure-html/unnamed-chunk-10-1.png'
+image_alt: "Four facets of spaghetti plots for predictors x0 to x3, each overlaid with the fits of three GAMMs b, b2 and b3, which almost completely overlap."
 slug: "gamm-random-effects"
 aliases:
   - '/blog/2018-04-05-gamm-random-effects'
@@ -656,7 +657,7 @@ dat2 %>%
   facet_wrap(~Pred, scales="free")
 ```
 
-![](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
+![Four facets of spaghetti plots for predictors x0 to x3 with fitted lines and bands from models b, b2 and b3; the three fits lie almost on top of each other in every facet.](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
 
 The fit overlap is uncanny, but the confidence intervals have a marked difference. With my actual data, there is a little more difference than here, but it really is quite minute. 
 

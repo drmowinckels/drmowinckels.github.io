@@ -12,6 +12,7 @@ output:
     keep_md: yes
 always_allow_html: yes
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Blurry red and yellow bokeh circles on a black background with Happy New Year and Adios 2020! written in white script"
 slug: "new-year-s-wishes"
 aliases:
   - '/blog/2020-12-31-new-year-s-wishes'
@@ -49,7 +50,7 @@ pal <- c("#f90000", "#9a1010", "#f4eb1a", "#e1d921", "#e79516")
 scales::show_col(pal)
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![Five colour swatches from scales::show_col labelled with their hex codes: bright red, dark red, yellow, mustard yellow and orange.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 
 Next, I had in mind a simple image, with some blurred coloured circles in the background of some white text. 

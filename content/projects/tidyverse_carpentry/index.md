@@ -4,6 +4,7 @@ lead: "How to work efficiently with datasets in R using the Tidyverse, a Carpent
 title: "R and the Tidyverse for working with data"
 mark: carpentries
 image: "logo.png"
+image_alt: "tidyverse hex sticker: the word tidyverse in white on a dark background scattered with small multicoloured hexagons."
 date: 2022-06-17
 tags:
   - workshop

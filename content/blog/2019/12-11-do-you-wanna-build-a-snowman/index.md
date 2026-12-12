@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Animated snowman with top hat, red scarf and stick arms on a navy night sky with falling snow, with Merry Christmas! written diagonally in gold italic script."
 slug: "do-you-wanna-build-a-snowman"
 aliases:
   - '/blog/2019-12-11-do-you-wanna-build-a-snowman'
@@ -22,7 +23,7 @@ Last year I made a [Christmas tree ggplot](/blog/2018/christmas-tree-in-ggplot/)
 That was a lot of fun, and I decided I wanted to do something similar this year too.
 But this year we're going to build a snowman.
 
-![](https://pics.me.me/do-you-wanna-build-a-snowman-13927884.png)<!-- -->
+![Meme with the caption Do you wanna build a snowman, the song line from Disney's Frozen.](https://pics.me.me/do-you-wanna-build-a-snowman-13927884.png)<!-- -->
 
 ## Body 
 A snowman needs a body, so lets start with that! 
@@ -71,7 +72,7 @@ ggplot(snowman) +
   coord_fixed()
 ```
 
-![](index_files/figure-html/circles1-1.png)<!-- -->
+![ggplot of three nested circle outlines of different sizes, all touching at the bottom, instead of stacked on top of each other.](index_files/figure-html/circles1-1.png)<!-- -->
 
 So we have three circles, and while this is pretty, it's not what we wanted.
 We need the circles stacked on top of eachother, not within eachother.
@@ -91,7 +92,7 @@ ggplot(snowman) +
   coord_fixed()
 ```
 
-![](index_files/figure-html/circles2-1.png)<!-- -->
+![Three circle outlines stacked vertically, but upside down: the largest on top and the smallest at the bottom.](index_files/figure-html/circles2-1.png)<!-- -->
 
 Alright! Almost there. 
 The body is up-side-down. Easy fix though, just multiply the y-axis with `-1` to flip it. 
@@ -115,7 +116,7 @@ p <- ggplot(snowman) +
 p
 ```
 
-![](index_files/figure-html/body-1.png)<!-- -->
+![Three white circles stacked correctly as a snowman body: small head on top, medium middle and large bottom ball.](index_files/figure-html/body-1.png)<!-- -->
 
 Any snowman needs a face too. 
 We're making a data frame (a tibble is a type of data frame), with x and y coordinates for eyes and nose, and also make a column specifying the colour for those elemens.
@@ -143,7 +144,7 @@ p <- p +
 p
 ```
 
-![](index_files/figure-html/face-1.png)<!-- -->
+![The snowman body with two black dot eyes and a small orange triangle carrot nose added to the head.](index_files/figure-html/face-1.png)<!-- -->
 
 What is a face without a mouth?
 The arc of a mouth again is not the easiest to make, but again {ggforce} comes to the rescue with `geom_arc`. 
@@ -168,7 +169,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/mouth-1.png)<!-- -->
+![The snowman now also has a smiling black arc for a mouth.](index_files/figure-html/mouth-1.png)<!-- -->
 
 Next up in the body-department, are arms. 
 We cant have him not being able to wave to us!
@@ -210,7 +211,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/arms-1.png)<!-- -->
+![The snowman with two black stick arms with forked twig hands added to the middle ball.](index_files/figure-html/arms-1.png)<!-- -->
 
 He looks like a happy snowman! 
 
@@ -234,7 +235,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/buttons-1.png)<!-- -->
+![The snowman with three large black buttons down the middle ball.](index_files/figure-html/buttons-1.png)<!-- -->
 
 And what is a snowman without a hat?
 We give him a tophat, 'cause he's a gentleman (and tophats are not particularly hard to draw with a polygon). 
@@ -262,7 +263,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/tophat-1.png)<!-- -->
+![The snowman wearing a dark grey top hat tilted slightly on its head.](index_files/figure-html/tophat-1.png)<!-- -->
 
 He's looking quite fab, I must say.
 But it looks a little chilly, he needs a scarf, and we'll use lines for that. 
@@ -292,7 +293,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/scarf-1.png)<!-- -->
+![The snowman with a dark red scarf around its neck, one end hanging down the front.](index_files/figure-html/scarf-1.png)<!-- -->
 
 ## Ambience
 
@@ -361,7 +362,7 @@ p
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/snow-1.gif)<!-- -->
+![Animation of the finished snowman on a grey ggplot background, with a few pale snowflakes falling around it.](index_files/figure-html/snow-1.gif)<!-- -->
 
 SNOW! Falling snow AND a snowman!
 Can you feel my excitement?
@@ -407,7 +408,7 @@ p +
 ## Warning: Use of `snowman$y` is discouraged. Use `y` instead.
 ```
 
-![](index_files/figure-html/background-1.gif)<!-- -->
+![A plain rectangle with a gradient from dark navy at the top to lighter purple-blue at the bottom; the tiles cover the snowman entirely.](index_files/figure-html/background-1.gif)<!-- -->
 But oh no! The tiles are masking the rest of the plot!
 No worries, this was expected.
 Remember that ggplot layers are added in the sequence you provide them. 
@@ -487,7 +488,7 @@ p <- ggplot() +
 p
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.gif)<!-- -->
+![Animation of the complete snowman with hat, scarf, buttons and stick arms on a navy-to-purple gradient night sky, with snowflakes falling.](index_files/figure-html/unnamed-chunk-2-1.gif)<!-- -->
 
 Look at him! :) I'm quite happy with this guy. 
 Play around with it as you like, figure out what I did and how.
@@ -502,5 +503,5 @@ p +
             family="Times", fontface = "italic")
 ```
 
-![](index_files/figure-html/featured-1.gif)<!-- -->
+![Animated snowman with top hat, red scarf and stick arms on a navy night sky with falling snow, with Merry Christmas! written diagonally in gold italic script.](index_files/figure-html/featured-1.gif)<!-- -->
 

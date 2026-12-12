@@ -9,6 +9,7 @@ tags:
   - Continuous Integration
   - GitHub Actions
 image: gh-deploy.png
+image_alt: "GitHub Actions log of the Deploy to Netlify step, ending with Deploy is live and links to the deploy logs and draft URL."
 slug: "using-github-actions-to-build-your-hugo-website"
 aliases:
   - '/blog/2021-03-23-using-github-actions-to-build-your-hugo-website'
@@ -447,7 +448,7 @@ Don't be discouraged, you can do it!
 
 Once its done, you can have a look at the `Deploy to Netlify` click on the deploy URL and see how it looks.
 
-![](gh-deploy.png)
+![GitHub Actions log of the Deploy to Netlify step, ending with Deploy is live and links to the deploy logs and draft URL.](gh-deploy.png)
 
 
 Now you have a neat action building your site without increasing its size needlessly :) 

@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [Packages, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.gif' 
+image_alt: "Brain atlas with lateral and medial views of both hemispheres, regions coloured by made-up cortical thickness on a blue to red to gold scale, titled Age: 5."
 slug: "get-the-brain-animated"
 aliases:
   - '/blog/2018-10-01-get-the-brain-animated'
@@ -65,7 +66,7 @@ new_data %>%
   scale_fill_gradientn(colours=c("dodgerblue4","light blue","firebrick","goldenrod"))
 ```
 
-![](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
+![Stacked Desikan-Killany brain plot with each region filled by random cortical thickness from about 4 to 5 on a blue, light blue, red and gold gradient, with grey region outlines.](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
 
 ok, so that looks pretty decent. Notice that I've included some extra aestetics to make it look nice. I've added `colour` to provide definition between the cortical parcellations, and made sure the `size` of this line is thin. 
 
@@ -99,7 +100,7 @@ full_data %>%
   facet_wrap(~Age)
 ```
 
-![](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
+![Grid of brain plots faceted by age from 5 to 40, plus an extra NA facet that holds only the medial wall, which is missing from every age facet.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
 Hm, there is something a little off here. The medial wall is omitted from all facets, and is placed in it's own facet! 
 This is expected behaviour as of the new `ggseg` version. 
@@ -152,7 +153,7 @@ full_data %>%
   facet_wrap(~Age)
 ```
 
-![](index_files/figure-html/unnamed-chunk-7-1.png)<!-- -->
+![Grid of eight brain plots faceted by age from 5 to 40, each showing a different random pattern of thickness colours with the grey medial wall in place.](index_files/figure-html/unnamed-chunk-7-1.png)<!-- -->
 
 Even more crazy! But again, this is expected behaviour. You see, we have supplied an entire atlas of information to ggseg, which again tries to mege it with (in this case)  the dk atlas. That makes this odd behaviour.
 
@@ -165,7 +166,7 @@ ggseg(atlas=full_data, mapping=aes(fill=thickness), position="stacked", colour="
   facet_wrap(~Age)
 ```
 
-![](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
+![Same eight-facet grid by age from 5 to 40 when the data are passed as the atlas, each complete brain coloured by its own random thickness values.](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
 
 Right-o! Now we're cookin'! Now that we've established that our data is good for faceting, this means it is also good for animating.
 
@@ -193,7 +194,7 @@ t = ggseg(atlas=full_data,
 animate(t, fps = 10) 
 ```
 
-![](index_files/figure-html/featured-1.gif)
+![Animation cycling through ages 5 to 40, the title updating with each age while the thickness colours of every brain region change between frames.](index_files/figure-html/featured-1.gif)
 
 
  

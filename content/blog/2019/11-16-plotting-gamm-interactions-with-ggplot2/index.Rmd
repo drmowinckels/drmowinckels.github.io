@@ -7,6 +7,7 @@ output:
     keep_md: yes
 tags: [R, GAMM]
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Predicted price against carat faceted by the eight clarity levels, each with its own y-scale. I1 and VS1 rise plausibly, while other levels shoot up or plunge where there is no data."
 ---
 
 ```{r setup, include=F}
@@ -32,7 +33,7 @@ But the other variables might also have smaller effects that we should be accoun
 Let's start of by just making some plots, and get an idea of the data and how they interact with price.
 I'm going to gather the numeric variables I'm interested in into a long-format table, so that I can facet (make subplots) easily for the different variables.
 
-```{r}
+```{r, fig.alt = "Two-panel ggplot of smoothed price against carat and against table. Price rises steeply with carat to a peak near 2.2, dips, then rises again; the table smooth is wiggly with very wide confidence bands."}
 library(tidyverse)
 
 diamonds %>% 
@@ -51,7 +52,7 @@ It looks so strange, but we can play with it anyway.
 ## GAM interactions between numeric and factors
 Let's also have a look at some of the factors, and how they play into those two variables.
 
-```{r}
+```{r, fig.alt = "Grid of smoothed price curves against carat and table, faceted by clarity, color and cut, with one coloured line per factor level. A busy overview plot with a long legend."}
 diamonds %>% 
   gather(variable, value, carat, table) %>% 
   gather(factor_g , factor_v, cut, color, clarity) %>% 
@@ -78,7 +79,7 @@ broom::tidy(model1)
 Unsurprisingly, that turns out to be quite true, carat predicts price well. 
 Let's look at predicted price in a plot. 
 
-```{r}
+```{r, fig.alt = "Base R mgcv plot of the carat smooth with dashed confidence lines: steep rise up to about 2 carats, a dip near 3.3, then a rise with widening uncertainty."}
 plot(model1)
 ```
 
@@ -93,7 +94,7 @@ In this first case, we want a data frame with a column named `carat` that covers
 We can then use that ordered data and predict what the price would be (the fit) given the model we have created.
 We also want the confidence bands, so we make sure to tell the `predict` function that we want them too, by specifying the `se.fit` argument as `TRUE`.
 
-```{r}
+```{r, fig.alt = "ggplot of predicted price from model1 against carat with a ribbon, overlaid with ggplot's own gam smooth. The two curves nearly overlap, differing slightly above 2.5 carats."}
 tibble(
   carat = seq(from=min(diamonds$carat), 
               to=max(diamonds$carat), 
@@ -123,7 +124,7 @@ Let's hypothetically say a diamond with such an amazing quality that they decide
 We can just adjust the max value of the predicting data set and see what happens.
 
 
-```{r}
+```{r, fig.alt = "The same model1 and ggplot gam comparison with predictions extended from 0 to 6 carats; the model1 line continues flat past 5 carats with a very wide band."}
 tibble(
   carat = seq(from=0, 
               to=6, 
@@ -206,7 +207,7 @@ Pretty neat!
 
 Again, we will use `pred_data` to the `new_data` argument in `predict` so we can get predictions based on our model on this ideal data setup. 
 
-```{r}
+```{r, fig.alt = "Predicted price against carat faceted by clarity with a shared y-axis. The ggplot gam line is flat near zero, while IF, VVS1 and VVS2 predictions plunge to huge negative values at high carats."}
 pred_data <- pred_data %>% 
   predict(model2, 
           newdata = ., 
@@ -230,7 +231,7 @@ Well, the model is not well suited to the data, but it works for making the poin
 This looks weird because the predictions are odd based on the data and model, and the scaling is very different for the different types of clarities. 
 We'll let each subplot have a different y-scale, so that we can inspect the associations better.
 
-```{r "featured"}
+```{r "featured", fig.alt = "Predicted price against carat faceted by the eight clarity levels, each with its own y-scale. I1 and VS1 rise plausibly, while other levels shoot up or plunge where there is no data."}
 pred_data %>% 
   ggplot(aes(x=carat, y=fit, colour = clarity)) +
   geom_ribbon(aes(ymin=fit-se.fit, ymax=fit+se.fit),
@@ -278,7 +279,7 @@ We want one per main effect, and the interaction between them.
 I would then make three datassets, one for each, as we want them plotted as independent of the other two effects.
 To do that, the main effects need to have a dataset where the main effect you want to predict varies, the other at `0`, and specify to the `predict` function which model term to predict with.
 
-```{r}
+```{r, fig.alt = "ggplot of the predicted carat main effect from model3 with a grey ribbon: rises steeply to about 2.5 carats, dips near 3.3, peaks again near 4.4, then falls."}
 carat_pred <- tibble(
   carat = seq(from=min(diamonds$carat), 
               to=max(diamonds$carat), 
@@ -300,7 +301,7 @@ ggplot(carat_pred, aes(x=carat, y=fit)) +
 
 
 
-```{r}
+```{r, fig.alt = "ggplot of the predicted table main effect: roughly flat around 4000 from 43 to 80, then rising sharply to about 18000 at 95 with a widening ribbon."}
 table_pred <- tibble(
   carat = 0,
   table = seq(from=min(diamonds$table), 
@@ -346,7 +347,7 @@ dim(ct_int_pred)
 
 For a heat plot and contour, we use `geom_tile` and `geom_contour`.
 
-```{r}
+```{r, fig.alt = "Heat map of predicted price over carat (x) and table (y) in shades of blue with white contour lines; the darkest values are at high carat and high table, the lightest at high carat and low table."}
 ggplot(ct_int_pred, aes(x=carat, y=table)) + 
   geom_tile(aes(fill = fit)) +
   geom_contour(aes(z = fit), colour = "white")
@@ -365,7 +366,7 @@ So I hope it helps someone figure it out easier, so you can look at your results
 Since I mentioned you _could_ also plot the numeric-numeric interaction like the numeric-factor, with a line per interaction, I'll do that too.
 But these are quite difficult to parse out, which is why I opt for the heatplot (which is also not trivial to interpret, but in my opinion better).
 
-```{r}
+```{r, fig.alt = "Predicted price against carat with one line per table value, coloured from dark blue (low table) to light blue (high table). The lines fan out after 2 carats, low table upwards and high table downwards."}
 ct_int_pred %>%
   ggplot(aes(x=carat, y=fit)) +
   geom_line(aes(group=table, colour=table))

@@ -8,6 +8,7 @@ output:
     keep_md: yes
 tags: [R, GAMM]
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Predicted price against carat faceted by the eight clarity levels, each with its own y-scale. I1 and VS1 rise plausibly, while other levels shoot up or plunge where there is no data."
 slug: "plotting-gamm-interactions-with-ggplot2"
 aliases:
   - '/blog/2019-11-16-plotting-gamm-interactions-with-ggplot2'
@@ -70,7 +71,7 @@ diamonds %>%
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![Two-panel ggplot of smoothed price against carat and against table. Price rises steeply with carat to a peak near 2.2, dips, then rises again; the table smooth is wiggly with very wide confidence bands.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 `carat` quite obviously has a strong relationship with the price, with higher carats upping the price of the diamond.
 But it does not look to be linear, there seems to be a peak around 2.2 carat, with a flattening and then a slower increase again later, with higher uncertainty (look at the CI bands). 
@@ -100,7 +101,7 @@ diamonds %>%
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
+![Grid of smoothed price curves against carat and table, faceted by clarity, color and cut, with one coloured line per factor level. A busy overview plot with a long legend.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
 I'm not winning any awards with this plot, but it's a quick way to get a general idea of what the data looks like. 
 There's not much fun happening with `table` though there is this one cut that seems to behave _very_ oddly. 
@@ -155,7 +156,7 @@ Let's look at predicted price in a plot.
 plot(model1)
 ```
 
-![](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
+![Base R mgcv plot of the carat smooth with dashed confidence lines: steep rise up to about 2 carats, a dip near 3.3, then a rise with widening uncertainty.](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
 
 There's the smooth line.
 But let's be honest, it ain't pretty. 
@@ -190,7 +191,7 @@ tibble(
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
+![ggplot of predicted price from model1 against carat with a ribbon, overlaid with ggplot's own gam smooth. The two curves nearly overlap, differing slightly above 2.5 carats.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
 Despite the general formula being more or less the same, our gam and ggplots gam are slightly different. 
 This is because ggplot2 does a cubic spline with knot reductions, while we are using the default low rank isotropic smoothers (`bs='tp'`). 
@@ -226,7 +227,7 @@ tibble(
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/unnamed-chunk-6-1.png)<!-- -->
+![The same model1 and ggplot gam comparison with predictions extended from 0 to 6 carats; the model1 line continues flat past 5 carats with a very wide band.](index_files/figure-html/unnamed-chunk-6-1.png)<!-- -->
 
 I adjusted both the min and max and you can now see how the regression line based on our predicted data extends beyond the ggplot gam. 
 
@@ -362,7 +363,7 @@ pred_data %>%
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
+![Predicted price against carat faceted by clarity with a shared y-axis. The ggplot gam line is flat near zero, while IF, VVS1 and VVS2 predictions plunge to huge negative values at high carats.](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
 
 Ok, this still looks.... weird. 
 Well, the model is not well suited to the data, but it works for making the point of how to plot interactions.
@@ -384,7 +385,7 @@ pred_data %>%
 ## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![Predicted price against carat faceted by the eight clarity levels, each with its own y-scale. I1 and VS1 rise plausibly, while other levels shoot up or plunge where there is no data.](index_files/figure-html/featured-1.png)<!-- -->
 
 So now we can see each better and whats going on.
 The `I1` clarity is a straight up hill, and `VS1` is also looking meaningful.
@@ -458,7 +459,7 @@ ggplot(carat_pred, aes(x=carat, y=fit)) +
   geom_line()
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
+![ggplot of the predicted carat main effect from model3 with a grey ribbon: rises steeply to about 2.5 carats, dips near 3.3, peaks again near 4.4, then falls.](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
 
 
 
@@ -483,7 +484,7 @@ ggplot(table_pred, aes(x=table, y=fit)) +
   geom_line()
 ```
 
-![](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
+![ggplot of the predicted table main effect: roughly flat around 4000 from 43 to 80, then rising sharply to about 18000 at 95 with a widening ribbon.](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
 
 
 Very nice! We now have plottet both main effects, and they looks like the plots from `plot` just better.
@@ -523,7 +524,7 @@ ggplot(ct_int_pred, aes(x=carat, y=table)) +
   geom_contour(aes(z = fit), colour = "white")
 ```
 
-![](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
+![Heat map of predicted price over carat (x) and table (y) in shades of blue with white contour lines; the darkest values are at high carat and high table, the lightest at high carat and low table.](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
 
 And there you have it.
 Interactions and smooths and all. 
@@ -545,7 +546,7 @@ ct_int_pred %>%
   geom_line(aes(group=table, colour=table))
 ```
 
-![](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
+![Predicted price against carat with one line per table value, coloured from dark blue (low table) to light blue (high table). The lines fan out after 2 carats, low table upwards and high table downwards.](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
 
 It's mighty pretty though! 
 

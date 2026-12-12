@@ -6,6 +6,7 @@ date: '2023-09-26'
 tags:
   - R
 image: speak.jpeg
+image_alt: "posit::conf(2023) card reading I'm speaking at posit conf (2023), Hyatt Regency Chicago, above a white line drawing of the Chicago skyline."
 slug: "positconf-2023"
 aliases:
   - '/blog/2023-09-26-positconf-2023'
@@ -28,7 +29,7 @@ I have been pretty sequestered due to the pandemic and a domestic situation maki
 I have still not ever been sick with Covid.
 Posit::conf was my first large overseas adventure in 4 years, so I was both anxious and excited for going.
 
-![](speak.jpeg)
+![posit::conf(2023) card reading I'm speaking at posit conf (2023), Hyatt Regency Chicago, above a white line drawing of the Chicago skyline.](speak.jpeg)
 
 A part of that excitement was that I actually had a talk this year!
 I had a [lightning talk](https://posit.co/resources/videos/make-a-package-make-some-friends/) at RStudio::global in 2019, and this full 20minute talk was kind of an extension of that tale.

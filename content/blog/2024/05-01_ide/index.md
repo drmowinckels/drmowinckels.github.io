@@ -84,7 +84,7 @@ It was easy enough to navigate and had all the components I needed.
 Workspace, console, script editor, file browser, command history, and windows to view graphics, and more.
 I could re-arrange windows to how I'd like them (mostly), and I could customize the appearance to my liking, and since its open source there are also addins people make that can be very useful.
 
-![](rstudio.png)
+![RStudio with this post's index.md in the source pane, the R console top right showing a custom startup message, and the Files pane bottom right.](rstudio.png)
 
 RStudio is still my go-to IDE, and I use it for most of my R coding.
 In particular, it is completely unbeaten when it comes to working on an R-package.
@@ -121,7 +121,7 @@ The file browser is excellent, and it's git integration is one of the main reaso
 It highlights what is changed, if its edited, deleted, added, conflicting etc.
 Its so excellent and intuitive.
 
-![](vscode.png)
+![VS Code with this post's index.md in the editor, the file explorer on the left and a terminal below printing a FreeSurfer environment setup message.](vscode.png)
 
 -   A script editor
 -   A console

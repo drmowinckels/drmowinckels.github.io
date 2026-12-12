@@ -9,6 +9,7 @@ tags:
   - neuroimaging
   - ggseg
 image: 'index_files/figure-html/featured-1.png' 
+image_alt: "Desikan-Killiany cortical atlas in a two by two grid of lateral and medial brain views, each region filled in a distinct colour."
 slug: "new-ggseg-with-geom"
 aliases:
   - '/blog/2021-03-14-new-ggseg-with-geom'

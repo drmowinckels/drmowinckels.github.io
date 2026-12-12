@@ -13,6 +13,7 @@ output:
     keep_md: yes
 always_allow_html: yes
 image: "index_files/figure-html/featured-1.png"
+image_alt: "Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change."
 slug: "the-linear-regression-family-in-r"
 aliases:
   - '/blog/2020-06-24-the-linear-regression-family-in-r'
@@ -46,7 +47,7 @@ This can be hard, I have almost daily discussions with co-workers regarding this
 
 I am no genious here, I got the inspiration for this post from this amazing sheet made by [Jonas Kristoffer Lindeløv](https://lindeloev.github.io/tests-as-linear/)
 
-<iframe src="https://lindeloev.github.io/tests-as-linear/linear_tests_cheat_sheet.pdf" width ="100%" height="800px"></iframe>
+<iframe src="https://lindeloev.github.io/tests-as-linear/linear_tests_cheat_sheet.pdf" width ="100%" height="800px" title="PDF: Common statistical tests are linear models, cheat sheet by Jonas Kristoffer Lindeløv"></iframe>
 
 
 ## R model syntax
@@ -1149,5 +1150,5 @@ eData %>%
        ) 
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change.](index_files/figure-html/featured-1.png)<!-- -->
 

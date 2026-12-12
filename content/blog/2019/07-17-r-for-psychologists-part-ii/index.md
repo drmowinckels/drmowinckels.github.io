@@ -12,6 +12,7 @@ categories:
 tags: 
   - R
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Spaghetti plots of confid, depress and fost over three time points, with faint grey participant lines and a regression line coloured differently per panel: red, green and blue."
 slug: "r-for-psychologists-part-ii"
 aliases:
   - '/blog/2019-07-17-r-for-psychologists-part-ii'
@@ -101,7 +102,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
+![Scatter plot of depression score against time point 1 to 3, with jittered points and a blue linear regression line with grey confidence band sloping gently downwards.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
 Alrighty, we have the individual data points for depression (y-axis) at each timepoint (x-axis) for all individuals as the scatter plot, and a regression-line fitted to that data. 
 To reiterate what the code is doing: _"Take `eData_tall`, plot with time on the x-axis, depress on the y-axis, create a scatter plot with a little bit of random noise, and add a regression line using a linear model."_
@@ -1031,7 +1032,7 @@ eData_tall %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
+![Histograms of value faceted by variable: confid, depress, DepTgp, DepTGp, fost and mah_. DepTgp and DepTGp appear as separate panels because of a naming inconsistency.](index_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
 
 Look at that, suddenly we have a histogram for each of the variables! 
 What we did there was _"Take the data in `eData_tall` and plot `value` on the x-axis, make histograms of that, and create different facets (panels) using the information in `colName`"_.
@@ -1065,7 +1066,7 @@ eData_tall %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
+![The same faceted histograms after fixing the naming, now with five panels: confid, depress, DepTgp, fost and mah_.](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
 
 
 We can build more on that, because we also have the `time` variable, we can create a facet grid with histograms for each variable at each timepoint very easily
@@ -1082,7 +1083,7 @@ eData_tall %>%
 ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 ```
 
-![](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
+![Grid of histograms with variables in rows and time points 1, 2 and 3 in columns; mah_ only has data at time point 1.](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
 
 I think that's pretty neat. 
 We can do that because the data is in long format, and everything is contained in just some few columns, and ggplot can therefore make some nice plots out of, rather than having to tell it about the 5 different columns the data would otherwise be in (one for each variable).
@@ -1103,7 +1104,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
+![Jittered scatter plots of value against time with linear regression lines, one panel per variable. confid rises, depress and fost fall, DepTgp sits at 0 and 1, and mah_ has data only at time 1.](index_files/figure-html/unnamed-chunk-12-1.png)<!-- -->
 
 That's looking much as expected!
 And we can see that `mah_` only has observations at _one_ timepoint, so you would not be able to fit a regression line with that.
@@ -1125,7 +1126,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
+![The same faceted scatter plots with regression lines, with mah_ filtered out, leaving confid, depress, DepTgp and fost.](index_files/figure-html/unnamed-chunk-13-1.png)<!-- -->
 
 Now, we added a `filter` before we did `ggplot`. 
 Here we are going *"Take `eData_tall` and filter away any rows where the value in `colName` is `mah_`, then make this ggplot".*
@@ -1149,7 +1150,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
+![Faceted scatter plots with regression lines for confid, depress and fost only: confid increases over time while depress and fost decrease.](index_files/figure-html/unnamed-chunk-14-1.png)<!-- -->
 
 The `filter` now looks a little different than before.
 Rather than a `!=` (not equal to), we are using `%in%` and negating that (`!`) in front of the statement.
@@ -1177,7 +1178,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
+![The three-panel scatter plots with lines connecting each participant added, but the lines do not meet the jittered points, so they look misaligned.](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
 
 That is looking very odd. 
 The points and the lines are not connecting.
@@ -1202,7 +1203,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
+![The three-panel plot with unjittered points at exactly time 1, 2 and 3, now connected by a line per participant, with the regression line on top.](index_files/figure-html/unnamed-chunk-16-1.png)<!-- -->
 
 The dots and lines are connecting, good. 
 Overplotting in this case is actally not too bad, in many cases like this, I'd leave it be.
@@ -1226,7 +1227,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
+![The three-panel spaghetti plot with points and participant lines dodged sideways together, so overlapping points separate but stay connected.](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
 
 See, now there is a little more space between the points so you can see them all, but everything still connects correctly. 
 The lines and points are a little too domineering , so let's reduve their opacity/transparency, byt reducing the àlpha` setting for those two geoms.
@@ -1247,7 +1248,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
+![The dodged spaghetti plot with semi-transparent grey points and lines, making the blue regression line and its band stand out.](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
 
 When we adjust the `alpa`, we can also see that there still is some overplotting. 
 This is because we cannot create noise in the y-axis, that would be akin to data-manipulation, we should not enter noise in the obsvered measurements.
@@ -1271,7 +1272,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/unnamed-chunk-19-1.png)<!-- -->
+![The same spaghetti plot with the regression line and confidence band coloured forest green in all three panels.](index_files/figure-html/unnamed-chunk-19-1.png)<!-- -->
 
 In this case, altering the colour is very easy, because we set the colour (line)  and fill (CI band)  to be a single value (not within aes). 
 By setting the colour like this, all panels get the same.
@@ -1294,7 +1295,7 @@ eData_tall %>%
 ## `geom_smooth()` using formula 'y ~ x'
 ```
 
-![](index_files/figure-html/featured-1.png)<!-- -->
+![Spaghetti plots of confid, depress and fost over three time points, with faint grey participant lines and a regression line coloured differently per panel: red, green and blue.](index_files/figure-html/featured-1.png)<!-- -->
 
 that is pretty neat, right?
 

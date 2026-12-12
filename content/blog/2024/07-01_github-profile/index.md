@@ -235,7 +235,7 @@ data.frame(
 
 
 
-![](github_profile.png)
+![GitHub profile page whose README shows a bio, a GitHub stats card, tables of skill icons, IDE badges, a timeline of published blog posts and streaming service badges.](github_profile.png)
 
 ## Conclusion
 

@@ -15,6 +15,7 @@ tags:
   - vscode
 slug: "positron"
 image: images/positron-logo.png
+image_alt: "Positron logo: a white rounded letter P with a dot at its base on a blue rounded square."
 summary: Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it's a promising tool for data scientists.
 seo: Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio. Learn how to customize Positron and make it work for your projects.
 ---
@@ -72,7 +73,7 @@ There are a lot of similarities to RStudio, in that its divided into various qua
 But it is arranged differently than RStudio, which makes sense since it is, afterall, something else.
 The default setup is as follows:
 
-![](images/positron-02.svg)
+![Annotated Positron welcome screen labelling the activity bar icons (explorer, search, source control, debugger, extensions, profile, settings), the search bar, editor, console panel, session and variables panes.](images/positron-02.svg)
 
 Anyone who has used VScode will notice how similar it is, but with a couple of changes.
 Now we also have an environment pane, and plots pane etc, things that make it easier to work with data and visualization.
@@ -82,7 +83,7 @@ Since it's made for polyglots and data science in general, it's super nice for i
 
 Let us have a look at what it looks like when you have a file and project open, and have run some code.
 
-![](images/positron-use.png)
+![Positron with an R Markdown file open, ggseg plot code run in the console below, the variables pane listing a brain atlas object and the plots pane showing the brain atlas plot.](images/positron-use.png)
 
 As you can see, we have everything we want to see all in one place.
 And you don't have to stick with this setup, you can customise as you want, and add as many quadrants as you want!
@@ -187,7 +188,7 @@ I usually have my hugo server running, and want to see the rendered website, not
 You can also access the command palette from the bottom left corner, where you have the option to edit keystrokes directly.
 You can search terms and edit as you like.
 
-![](images/cmd-palette-1.png) ![](images/cmd-palette-2.png)
+![Positron gear menu opened from the bottom left corner, listing Command Palette, Profiles, Settings, Extensions, Keyboard Shortcuts and Themes.](images/cmd-palette-1.png) ![Positron command palette with an alphabetical list of commands and their keyboard shortcuts.](images/cmd-palette-2.png)
 
 Be aware though!
 One of VScode's (and therefore Positron's) gotcha's is its many keybindings.
@@ -199,7 +200,7 @@ Now, the last thing I will mention is the profiles.
 For those of us with _opinions_ and very idiosyncratic ways of working, this is a great feature.
 You can create different profiles for different projects, and have different settings for each.
 
-![](images/positron-profile.png)
+![Positron gear menu with the Profile submenu expanded, offering Default, Teaching and working profiles, with working checked.](images/positron-profile.png)
 
 Why do I love profiles so much, I can just customize RStudio to exactly what I want?
 True, but when I need to switch to the default setup when teaching, I need to _redo all my settings for one day_ and re-apply them later.

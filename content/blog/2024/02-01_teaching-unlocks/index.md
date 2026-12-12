@@ -65,7 +65,7 @@ Basically what we experiences was that this qmd text
 
 produced a slide looking like this:
 
-![](images/reveal_superimposed.png)
+![Rendered revealjs slide where the large heading some header is drawn on top of a repeated bullet list of Greek dishes, the two overlapping.](images/reveal_superimposed.png)
 
 In the stress and responsibility of hosting a workshop, I could not get my head calm enough to see what was happening. 
 But my learners payed more attention to what I was saying than myself, and one noted that level three headings (`###`) do not toggle new slides.
@@ -168,7 +168,7 @@ One of the paths was there, but completely empty, and therefore unnecessary.
 And then, I discover the most fun part.
 Exploring the R libraries and packages installed, I discovered that the packages I had access to in these various site folders, had been compiled across 11(!) different R versions!
 
-![](images/built-barchart.png )
+![Bar chart of package counts by the R version they were built under, eleven versions from 4.0.1 to 4.3.2, with most built under 4.3.0 and 4.3.1.](images/built-barchart.png )
 
 I mean, sure, they're all same major version (R forces clean library at major releases), and its totally possible to have it like this.
 But it is also a bit of a mess, and I'm not sure how it happened.

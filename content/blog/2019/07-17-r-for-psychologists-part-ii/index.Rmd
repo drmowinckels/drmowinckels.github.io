@@ -6,8 +6,10 @@ date: '2019-07-17'
 output:
   html_document:
     keep_md: yes
-tags: [R, R for psychologists]
+tags: 
+  - R
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Spaghetti plots of confid, depress and fost over three time points, with faint grey participant lines and a regression line coloured differently per panel: red, green and blue."
 ---
 
 ```{r setup, include=F}
@@ -96,7 +98,7 @@ There are no quick-fix solutions, but I believe R makes the fixes faster, as the
 
 Anyway, let's get into it. Lets have a look at the plot from last time, at the end of our script.
 
-```{r}
+```{r fig.alt = "Scatter plot of depression score against time point 1 to 3, with jittered points and a blue linear regression line with grey confidence band sloping gently downwards."}
 # plot the regression
 eData_tall %>% 
   ggplot(aes(x=time, y=depress)) +
@@ -167,7 +169,7 @@ eData_tall <- eData %>%
 
 Because the data are in such a long format now, such that even different types of observations are in one column (`value`), made distinct by the information in the `colName` variable, we can actually plot them all in one `ggplot` command!
 
-```{r}
+```{r fig.alt = "Histograms of value faceted by variable: confid, depress, DepTgp, DepTGp, fost and mah_. DepTgp and DepTGp appear as separate panels because of a naming inconsistency."}
 eData_tall %>% 
   ggplot(aes(x=value)) +
   geom_histogram() + 
@@ -188,7 +190,7 @@ eData_tall <- eData %>%
 ```
 I've added another line to our `mutate` function, saying to replace any instance of "Gp", and "gp" and to make sure to do this as case sensitive.
 Let's see if our plot looks better now:
-```{r}
+```{r fig.alt = "The same faceted histograms after fixing the naming, now with five panels: confid, depress, DepTgp, fost and mah_."}
 eData_tall %>% 
   ggplot(aes(x=value)) +
   geom_histogram() + 
@@ -198,7 +200,7 @@ eData_tall %>%
 
 We can build more on that, because we also have the `time` variable, we can create a facet grid with histograms for each variable at each timepoint very easily
 
-```{r}
+```{r fig.alt = "Grid of histograms with variables in rows and time points 1, 2 and 3 in columns; mah_ only has data at time point 1."}
 eData_tall %>% 
   ggplot(aes(x=value)) +
   geom_histogram() + 
@@ -211,7 +213,7 @@ Distribution plots might not be the most interesting though, let's look at a plo
 
 The basic's are pretty much the same as above:
 
-```{r}
+```{r fig.alt = "Jittered scatter plots of value against time with linear regression lines, one panel per variable. confid rises, depress and fost fall, DepTgp sits at 0 and 1, and mah_ has data only at time 1."}
 eData_tall %>% 
   ggplot(aes(x=time, y=value)) +
   geom_jitter() +
@@ -225,7 +227,7 @@ It's no matter for us now.
 Since we are interested to have a look across time, we might as well omit `mah_` from the plot.
 We want the data to remain in the main data, but just not to plot it.
 
-```{r}
+```{r fig.alt = "The same faceted scatter plots with regression lines, with mah_ filtered out, leaving confid, depress, DepTgp and fost."}
 eData_tall %>% 
   filter( colName != "mah_") %>% 
   ggplot(aes(x=time, y=value)) +
@@ -242,7 +244,7 @@ In R, we would call that variable a logical, i.e. it is a variable indicating if
 A standard regression makes no sense in this case. 
 Let's also filter away these, as they are not interesting here, just like we did with `mah_`.
 
-```{r}
+```{r fig.alt = "Faceted scatter plots with regression lines for confid, depress and fost only: confid increases over time while depress and fost decrease."}
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
   ggplot(aes(x=time, y=value)) +
@@ -262,7 +264,7 @@ Let us also add some spaghetti in the background.
 By that I mean,let's connect the subject data points with lines, so we can see the individual trends in the background of the refression. 
 This should also give us an idea whether there are datapoints that behave oddly over time.
 
-```{r}
+```{r fig.alt = "The three-panel scatter plots with lines connecting each participant added, but the lines do not meet the jittered points, so they look misaligned."}
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
   ggplot(aes(x=time, y=value)) +
@@ -280,7 +282,7 @@ But this happens independently from `geom_line`, so the dots and lines dont know
 We can fix that,and I'll break the process down, hopefully to make it understandable.
 First, let's replace `geom_jitter` with `geom_point` and see what happens.
 
-```{r}
+```{r fig.alt = "The three-panel plot with unjittered points at exactly time 1, 2 and 3, now connected by a line per participant, with the regression line on top."}
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
   ggplot(aes(x=time, y=value)) +
@@ -297,7 +299,7 @@ But, I mostly have data with many more points, and so I need to find a way to re
 We will be using the `ggplot2`'s function `position_dodge` to introduce noise to both the lines and the points. 
 We will also need to make sure both the lines and the dots have the correct group setting, letting ggplot know that lines and dots are grouped by `id`, meaning that data with the same values in `id` belong together.
 
-```{r}
+```{r fig.alt = "The three-panel spaghetti plot with points and participant lines dodged sideways together, so overlapping points separate but stay connected."}
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
   ggplot(aes(x=time, y=value)) +
@@ -310,7 +312,7 @@ eData_tall %>%
 See, now there is a little more space between the points so you can see them all, but everything still connects correctly. 
 The lines and points are a little too domineering , so let's reduve their opacity/transparency, byt reducing the àlpha` setting for those two geoms.
 
-```{r}
+```{r fig.alt = "The dodged spaghetti plot with semi-transparent grey points and lines, making the blue regression line and its band stand out."}
 dodge <- position_dodge(width = .5)
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
@@ -327,7 +329,7 @@ But the alpa helps us see that, and now the regression line is a little more obi
 
 The last thing for today, is changing the regression lines and CI band colour, to make it "pop" more.
 
-```{r}
+```{r fig.alt = "The same spaghetti plot with the regression line and confidence band coloured forest green in all three panels."}
 dodge <- position_dodge(width = .5)
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 
@@ -342,7 +344,7 @@ In this case, altering the colour is very easy, because we set the colour (line)
 By setting the colour like this, all panels get the same.
 We could also use the `colName` variable to give each panel it's own colour.
 
-```{r "featured"}
+```{r "featured", fig.alt = "Spaghetti plots of confid, depress and fost over three time points, with faint grey participant lines and a regression line coloured differently per panel: red, green and blue."}
 dodge <- position_dodge(width = .5)
 eData_tall %>% 
   filter( ! colName %in% c("mah_", "DepTgp")) %>% 

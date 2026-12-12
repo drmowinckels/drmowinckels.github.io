@@ -43,7 +43,7 @@ The first thing one needs to do, is to actually get access to the LinkedIn API.
 The API is available through the [LinkedIn developers portal](https://developer.linkedin.com/).
 Here, you should be able to log in with your LinkedIn credentials, or already be logged in if you are logged in to LinkedIn already.
 
-![](images/li_dev.png)
+![LinkedIn Developers portal menu with Products, Docs and tools, Resources, Legal and My apps.](images/li_dev.png)
 
 There's a lot of information you can access from this page, like docs etc. 
 
@@ -52,13 +52,13 @@ There's a lot of information you can access from this page, like docs etc.
 Next step is to "Create an app", which is what is going to make it possible for you to authenticate your self towards the API.
 Unlike other API's we've dealth with before, this API requires a somewhat more complex authentication process.
 
-![](images/li_app_create.png)
+![LinkedIn Developers My apps page with a Create app button.](images/li_app_create.png)
 
 When creating an app, there are quite some things that need to be specified. 
 I've made an app so many times to get things right!
 So let's walk through it!
 
-![](images/li_app_setup.png)
+![LinkedIn Create an app form with fields for app name, LinkedIn Company Page, privacy policy URL and an app logo upload.](images/li_app_setup.png)
 
 **App name**: simple enough, it needs a name. This can be anything you want.
 
@@ -74,20 +74,20 @@ Once that was made, I could associate that page with my app, and things seemed t
 
 **App logo** self explanatory, I think. I'm mostly surprised its required!
 
-![](images/li_app_settings.png)
+![Settings tab of the drmowinckels-gha LinkedIn app, showing the verified Dr. Mowinckel's company page, app name, privacy policy URL and an M logo.](images/li_app_settings.png)
 
 Once those settings are done, you will have an app you can use to access the LinkedIn API through. 
 You will get information about your "Client" inside the App page, which will look like something as the above.
 
 But wait, there are still things that need to be set before we can actually use it.
 
-![](images/li_app_auth.png)
+![Auth tab of the LinkedIn app showing the client ID, a hidden client secret, a two-month access token lifetime and a localhost redirect URL.](images/li_app_auth.png)
 
 In the auth tab, the only thing that really needs setting is a redirect URL.
 You need this if you want to use an interactive authentication process to get a token.
 I thought that sounded neat, and since Steffi had code for it, I followed her [instructions in her code](https://github.com/ropensci-org/promoutils/blob/main/R/linkedin.R#L151) to set redirect url to local host.
 
-![](images/li_app_products.png)
+![Products tab of the LinkedIn app listing Share on LinkedIn and Sign In with LinkedIn using OpenID Connect.](images/li_app_products.png)
 
 In the "Products" tab, you will find various services you can add to your app.
 **These are very important**.
@@ -195,8 +195,8 @@ The process will open a browser window that you can open to log into LinkedIn wi
 t <- li_oauth()
 ```
 
-![](images/li_oauth_login.png)
-![](images/li_oauth_access.png)
+![LinkedIn Welcome Back sign-in page with email and password fields, opened by the OAuth flow.](images/li_oauth_login.png)
+![LinkedIn consent screen asking to allow drmowinckels-gha to create, modify and delete posts, comments and reactions on your behalf.](images/li_oauth_access.png)
 
 And at the end of it all, I got a token!
 
@@ -230,7 +230,7 @@ Then I read on StackOverflow and somewhere in the docs, that refresh tokens can 
 So I went to add that, only to realise you cannot have community management and share on linkedin on the same app.
 So I made a new app, so I could give it a go.
 
-![](images/li_app_products_community.png)
+![Community Management API product in the LinkedIn app, marked Access denied.](images/li_app_products_community.png)
 
 It was denied because I am, in fact, not a community :P
 To get this product you need to have a legally registered entity, and since I don't have that, I had no success.
@@ -246,7 +246,7 @@ I also noticed I could only get a single "scope", which dictates what type of pe
 While both Steffi and Jon listed a whole bunch (`r_basicprofile`, `r_emailaddress`, `r_liteprofile`, `r_member_social`, `r_organization_social`, `w_member_social`, `w_organization_social`), I had a single one
 `w_member_social`.
 
-![](images/li_token_scope.png)
+![Token scope checkbox for w_member_social, which allows creating, modifying and deleting posts, comments and reactions.](images/li_token_scope.png)
 
 It was eady enough to understand that the `organization` ones where not for me, but that still left things like `r_basicprofile`, `r_emailaddress`, `r_liteprofile`, `r_member_social`, I'm sure those are nexessary for something?
 I set it aside for now, to continue testing things (that was, in hind-sight, not a great idea).

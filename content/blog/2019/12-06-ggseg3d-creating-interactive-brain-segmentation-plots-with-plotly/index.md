@@ -9,6 +9,7 @@ output:
 allow_html: true
 tags: [Packages, neuroimaging, plots, R]
 image: "ggseg3d_still.png"
+image_alt: "3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region."
 slug: "ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly"
 aliases:
   - '/blog/2019-12-06-ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly'
@@ -47,7 +48,7 @@ And off the bat, it should be fairly easy to use, or atleast make the first plot
 library(ggseg3d)
 ggseg3d()
 ```
-<!--html_preserve--><iframe src="ggseg_1_widget.html" width="100%" height="500px"></iframe><!--/html_preserve-->
+<!--html_preserve--><iframe src="ggseg_1_widget.html" width="100%" height="500px" title="Interactive 3D plotly brain plot of the right hemisphere with the Desikan-Killiany atlas regions in distinct colours"></iframe><!--/html_preserve-->
 
 
 It plots the right hemisphere of the `dkt_3d` dataset, which is the Desikan-Killany atlas, a Freesurfer default. 
@@ -90,5 +91,5 @@ show.legend
 Logical. Toggle legend if colour is numeric.
 ```
 
-![](ggseg3d_still.png)
+![3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region.](ggseg3d_still.png)
 

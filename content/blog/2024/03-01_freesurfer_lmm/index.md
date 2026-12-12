@@ -4,6 +4,7 @@ title: Setting up a Freesurfer LMM through R
 author: "Athanasia M. Mowinckel"
 date: '2024-03-01'
 image: 'index_files/figure-html/featured-1.png'
+image_alt: "Tile plot of the qdec file content, one row per car and one column per variable, with dummy-coded cylinder and gear columns in two colours and standardised continuous columns on a gradient."
 tags:
   - R
   - Freesurfer

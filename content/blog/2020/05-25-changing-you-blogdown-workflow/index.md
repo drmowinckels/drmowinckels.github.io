@@ -13,6 +13,7 @@ output:
     keep_md: yes
 draft: false
 image: "lucille_sassy.gif"
+image_alt: "Black-and-white clip of Lucille Ball in I Love Lucy, standing with hands on hips and a sassy expression."
 slug: "changing-you-blogdown-workflow"
 aliases:
   - '/blog/2020-05-25-changing-you-blogdown-workflow'
@@ -40,7 +41,7 @@ So let's get to it!
 
 ## 1. alter my workflow from knitting `.html` to knitting `.md` 
 
-![](https://media.giphy.com/media/3o7TKtZ6eYyq506j04/giphy.gif)<!-- -->
+![Reaction GIF introducing the first big change: switching from knitting html to knitting md.](https://media.giphy.com/media/3o7TKtZ6eYyq506j04/giphy.gif)<!-- -->
 
 This was a major change to how I work. 
 After discussions with [Maëlle Salmon](https://twitter.com/ma_salmon) and [Steph Locke](https://twitter.com/TheStephLocke) about the caveats of blogdown rendering directly from `.Rmd` to `.html`, I decided to follow their advice and change the way I make content for my webpage. 
@@ -263,7 +264,7 @@ In my `config.toml` I added:
 
 and presto! site was also rendering html content and widgets!
 
-![](https://media.giphy.com/media/l8XYZYdlOHSrS/giphy.gif)<!-- -->
+![Celebratory reaction GIF: the site finally renders html content and widgets.](https://media.giphy.com/media/l8XYZYdlOHSrS/giphy.gif)<!-- -->
 
 ## 2. locate theme changes breaking the webpage  
  
@@ -328,6 +329,6 @@ If you encounter it, I hope this pops up for you and you get it solved!
 Then finally, the webpage was up and running again.
 On a newer hugo, with an updated theme, and new theme tweaks I'm really fond of.
 
-![](lucille_sassy.gif)<!-- -->
+![Black-and-white clip of Lucille Ball in I Love Lucy, standing with hands on hips and a sassy expression.](lucille_sassy.gif)<!-- -->
 
 In the future, perhaps we don't need to do a lot of this cumbersome stuff, if [hugodown](https://github.com/r-lib/hugodown) gets developed and matures. I have high hopes for this package!

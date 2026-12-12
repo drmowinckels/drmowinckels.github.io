@@ -14,6 +14,7 @@ tags:
   - iterating
 slug: lapply-files
 image: index.markdown_strict_files/figure-markdown_strict/featured-1.png
+image_alt: "Density curves of reaction times for five data files, all peaking around 1000 ms with long right tails; data_04 peaks slightly later and data_05 is flatter."
 summary: Learn how to use apply-functions in R to read multiple files efficiently. This guide covers the basics of using sapply and lapply to iterate over files quickly, eliminating the need for loops.
 seo: Efficiently read multiple files in R using sapply and lapply. Eliminate loops and streamline your data importing process.
 ---
