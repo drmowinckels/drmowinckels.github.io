@@ -1,0 +1,87 @@
+name: Content checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: Frontmatter and data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+      - name: The checker's own tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check frontmatter, source sync and data files
+        run: python3 scripts/check_content.py source
+
+  quarto-filters:
+    name: Quarto filters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Root links stay root links
+        run: |
+          set -euo pipefail
+          fixture=tests/quarto/content/blog/2026/root-links
+          quarto render "$fixture/index.qmd" --quiet
+          out=$(cat "$fixture/index.md")
+          echo "$out"
+          for expected in "[root link](/blog/2025/visible/)" \
+                          "[with an anchor](/blog/2025/visible/#top)" \
+                          "[sibling](../neighbour/)" \
+                          "[cousin](../../2025/other/)"; do
+            if ! grep -qF "$expected" <<<"$out"; then
+              echo "::error file=root-links.lua::expected $expected in the rendered fixture"
+              exit 1
+            fi
+          done
+
+  built:
+    name: Built site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find pinned theme commit
+        id: theme
+        run: echo "sha=$(git rev-parse HEAD:themes/hugo-deco)" >> "$GITHUB_OUTPUT"
+      - name: Checkout theme
+        uses: actions/checkout@v7
+        with:
+          repository: drmowinckels/hugo-deco
+          ref: ${{ steps.theme.outputs.sha }}
+          path: themes/hugo-deco
+          ssh-key: ${{ secrets.HUGO_DECO_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Read the site's Hugo version
+        id: hugo
+        run: echo "version=$(grep hugo.version .Rprofile | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ steps.hugo.outputs.version }}
+          extended: true
+      - name: Build, failing on any warning
+        run: |
+          hugo version
+          hugo -e production --panicOnWarning --printPathWarnings --printI18nWarnings \
+            --destination "$RUNNER_TEMP/public"
+      - name: Images carry alt text, embeds carry titles
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 scripts/check_content.py built "$RUNNER_TEMP/public"
+      - name: Internal links and anchors resolve
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --include-fragments --no-progress
+            --root-dir ${{ runner.temp }}/public
+            '${{ runner.temp }}/public/**/*.html'
+          fail: true

@@ -1,0 +1,156 @@
+import json
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import check_content as checker  # noqa: E402
+
+GOOD_POST = """\
+---
+title: A post
+date: '2025-01-01'
+author: Someone
+tags: [R]
+slug: a-post
+summary: What it is about.
+seo: What it is about, for search.
+image: featured.png
+image_alt: A bar chart.
+---
+
+Body.
+"""
+
+GOOD_DATA = {
+    "packages.json": [
+        {"name": "p", "title": "P", "description": "d", "on_cran": True, "source": None, "docs": "https://x.org"}
+    ],
+    "publications.json": [{"title": "T", "year": 2020, "venue": "V", "url": "https://doi.org/x", "authors": ["A"]}],
+    "talks.json": [{"title": "T", "date": "2020-01-01", "url": "https://x.org"}],
+}
+
+
+class Site:
+    def __init__(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.dir.name)
+        for name, records in GOOD_DATA.items():
+            self.write(f"data/{name}", json.dumps(records))
+
+    def write(self, rel, text):
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text) if isinstance(text, bytes) else path.write_text(text)
+        return path
+
+    def post(self, text=GOOD_POST, rel="content/blog/2025/a-post"):
+        self.write(f"{rel}/featured.png", b"png")
+        return self.write(f"{rel}/index.md", text)
+
+    def check_source(self):
+        checker.ROOT, checker.CONTENT, checker.DATA = self.root, self.root / "content", self.root / "data"
+        checker.problems.clear()
+        checker.check_source()
+        return [message for _, message in checker.problems]
+
+
+def check_built(html):
+    with tempfile.TemporaryDirectory() as public:
+        Path(public, "index.html").write_text(html)
+        checker.problems.clear()
+        checker.check_built(Path(public))
+        return [message for _, message in checker.problems]
+
+
+class SourceChecks(unittest.TestCase):
+    def setUp(self):
+        self.site = Site()
+        self.addCleanup(self.site.dir.cleanup)
+
+    def test_a_complete_post_passes(self):
+        self.site.post()
+        self.assertEqual(self.site.check_source(), [])
+
+    def test_a_missing_required_key_is_named(self):
+        self.site.post(GOOD_POST.replace("seo: What it is about, for search.\n", ""))
+        self.assertEqual(self.site.check_source(), ["frontmatter is missing seo"])
+
+    def test_a_misspelt_key_is_caught(self):
+        self.site.post(GOOD_POST.replace("summary:", "ssummary:"))
+        problems = self.site.check_source()
+        self.assertIn("frontmatter is missing summary", problems)
+        self.assertTrue(any("'ssummary'" in p for p in problems))
+
+    def test_an_image_needs_alt_text_and_a_file(self):
+        self.site.post(GOOD_POST.replace("image: featured.png\nimage_alt: A bar chart.\n", "image: gone.png\n"))
+        problems = self.site.check_source()
+        self.assertIn("image 'gone.png' does not exist", problems)
+        self.assertIn("has an image but no image_alt describing it", problems)
+
+    def test_a_bad_date_is_caught(self):
+        self.site.post(GOOD_POST.replace("'2025-01-01'", "'first of May'"))
+        self.assertEqual(self.site.check_source(), ["date 'first of May' is not an ISO date"])
+
+    def test_frontmatter_must_match_its_source(self):
+        self.site.post()
+        self.site.write("content/blog/2025/a-post/index.qmd", GOOD_POST.replace("slug: a-post", "slug: old-slug"))
+        self.assertEqual(self.site.check_source(), ["slug differs from index.qmd; re-render, or copy it across"])
+
+    def test_folded_and_single_line_text_count_as_the_same(self):
+        self.site.post()
+        folded = GOOD_POST.replace("summary: What it is about.", "summary: >-\n  What it\n  is about.")
+        self.site.write("content/blog/2025/a-post/index.Rmd", folded)
+        self.assertEqual(self.site.check_source(), [])
+
+    def test_two_pages_cannot_claim_one_alias(self):
+        with_alias = GOOD_POST.replace("slug: a-post\n", "slug: a-post\naliases: [/old/]\n")
+        self.site.post(with_alias)
+        self.site.post(with_alias.replace("a-post", "b-post"), rel="content/blog/2025/b-post")
+        problems = self.site.check_source()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("alias '/old/' is also claimed by", problems[0])
+
+    def test_data_records_are_checked(self):
+        self.site.post()
+        self.site.write("data/talks.json", json.dumps([{"title": "T", "date": "2020", "url": "not a url"}]))
+        self.assertEqual(self.site.check_source(), ["record 0 (T): url is not an http(s) URL: 'not a url'"])
+
+    def test_optional_package_urls_may_be_null_but_not_junk(self):
+        self.site.post()
+        record = dict(GOOD_DATA["packages.json"][0], docs="ftp://x")
+        self.site.write("data/packages.json", json.dumps([record]))
+        self.assertEqual(self.site.check_source(), ["record 0 (P): docs is not an http(s) URL: 'ftp://x'"])
+
+
+class BuiltChecks(unittest.TestCase):
+    def page(self, body):
+        return textwrap.dedent(f"<html><body><img src='logo.png' alt=''><main><div class='prose'>{body}</div></main></body></html>")
+
+    def test_body_images_need_alt_text(self):
+        problems = check_built(self.page("<p><img src='a.png'><img src='b.png' alt='  '><img src='c.png' alt='A cat'></p>"))
+        self.assertEqual(len(problems), 2)
+        self.assertIn("a.png", problems[0])
+        self.assertIn("b.png", problems[1])
+
+    def test_images_outside_the_post_body_are_the_themes_business(self):
+        self.assertEqual(check_built(self.page("<p>No images.</p>")), [])
+
+    def test_hidden_and_presentational_images_are_skipped(self):
+        body = "<span aria-hidden='true'><img src='a.png'></span><img src='b.png' role='presentation'>"
+        self.assertEqual(check_built(self.page(body)), [])
+
+    def test_iframes_need_a_title(self):
+        problems = check_built(self.page("<iframe src='w.html'></iframe><iframe src='v.html' title='A video'></iframe>"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("iframe w.html has no title", problems[0])
+
+    def test_self_closing_tags_do_not_swallow_the_rest_of_the_page(self):
+        body = "<br/><img src='a.png' alt='ok'/></div><div><img src='outside.png'>"
+        self.assertEqual(check_built(self.page(body)), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
