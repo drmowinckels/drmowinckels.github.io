@@ -64,7 +64,7 @@ DATA_SCHEMAS = {
     "talks.json": {"title": str, "date": str, "url": "url"},
 }
 
-FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n", re.S)
+FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
 
 problems = []
 
@@ -123,7 +123,7 @@ def check_post(path, fm):
     check_image(path, fm)
 
 
-SYNCED_KEYS = ("title", "date", "slug", "tags", "summary", "seo", "image", "image_alt")
+SYNCED_KEYS = ("title", "date", "slug", "tags", "categories", "summary", "seo", "image", "image_alt")
 
 
 def normalised(value):
@@ -146,7 +146,9 @@ def check_sync(path, fm):
         if source is None:
             continue
         for key in SYNCED_KEYS:
-            if key in source and normalised(source[key]) != normalised(fm.get(key)):
+            if key not in source and key in fm:
+                problem(path, f"{key} is missing from {name}, so re-rendering it would drop it")
+            elif key in source and normalised(source[key]) != normalised(fm.get(key)):
                 problem(path, f"{key} differs from {name}; re-render, or copy it across")
 
 
@@ -163,7 +165,8 @@ def check_source():
             check_sync(path, fm)
         elif path.is_relative_to(CONTENT / "projects"):
             check_image(path, fm)
-        for alias in fm.get("aliases") or []:
+        aliases_here = fm.get("aliases") or []
+        for alias in [aliases_here] if isinstance(aliases_here, str) else aliases_here:
             key = "/" + str(alias).strip("/") + "/"
             if key in aliases:
                 problem(path, f"alias {alias!r} is also claimed by {aliases[key]}")
@@ -180,6 +183,9 @@ def check_source():
             problem(path, "should be a non-empty list of records")
             continue
         for i, record in enumerate(records):
+            if not isinstance(record, dict):
+                problem(path, f"record {i} is not an object: {record!r}")
+                continue
             label = f"record {i} ({record.get('title') or record.get('name') or '?'})"
             for field, kind in schema.items():
                 value = record.get(field)
@@ -188,7 +194,11 @@ def check_source():
                 if kind in ("url", "url?"):
                     if not (isinstance(value, str) and re.match(r"https?://\S+$", value)):
                         problem(path, f"{label}: {field} is not an http(s) URL: {value!r}")
-                elif not isinstance(value, kind) or (kind is str and not value.strip()):
+                elif (
+                    not isinstance(value, kind)
+                    or (kind is int and isinstance(value, bool))
+                    or (kind is str and not value.strip())
+                ):
                     problem(path, f"{label}: {field} should be a non-empty {kind.__name__}, got {value!r}")
 
 
@@ -211,11 +221,6 @@ class BodyImages(HTMLParser):
         if tag not in self.VOID:
             classes = (attrs.get("class") or "").split()
             self.stack.append((tag, in_prose or "prose" in classes, hidden))
-
-    def handle_startendtag(self, tag, attrs):
-        stack, self.VOID = self.VOID, self.VOID | {tag}
-        self.handle_starttag(tag, attrs)
-        self.VOID = stack
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):

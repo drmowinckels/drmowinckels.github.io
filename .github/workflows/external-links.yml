@@ -61,3 +61,12 @@ jobs:
           title: Broken external links
           content-filepath: ${{ runner.temp }}/links.md
           labels: links
+      - name: Close the report once every link works
+        if: steps.lychee.outputs.exit_code == 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label links --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "Every external link resolved on $(date -u +%F)."
+          fi

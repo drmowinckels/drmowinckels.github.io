@@ -38,7 +38,8 @@ jobs:
           for expected in "[root link](/blog/2025/visible/)" \
                           "[with an anchor](/blog/2025/visible/#top)" \
                           "[sibling](../neighbour/)" \
-                          "[cousin](../../2025/other/)"; do
+                          "[cousin](../../2025/other/)" \
+                          "[home](/)"; do
             if ! grep -qF "$expected" <<<"$out"; then
               echo "::error file=root-links.lua::expected $expected in the rendered fixture"
               exit 1
@@ -68,10 +69,12 @@ jobs:
         with:
           hugo-version: ${{ steps.hugo.outputs.version }}
           extended: true
+      # canonifyURLs makes every internal link absolute against baseURL, which
+      # an offline link check skips; a root baseURL keeps them checkable.
       - name: Build, failing on any warning
         run: |
           hugo version
-          hugo -e production --panicOnWarning --printPathWarnings --printI18nWarnings \
+          hugo -e production --baseURL / --panicOnWarning --printPathWarnings --printI18nWarnings \
             --destination "$RUNNER_TEMP/public"
       - name: Images carry alt text, embeds carry titles
         run: |

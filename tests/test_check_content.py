@@ -99,6 +99,11 @@ class SourceChecks(unittest.TestCase):
         self.site.write("content/blog/2025/a-post/index.qmd", GOOD_POST.replace("slug: a-post", "slug: old-slug"))
         self.assertEqual(self.site.check_source(), ["slug differs from index.qmd; re-render, or copy it across"])
 
+    def test_a_key_the_source_lacks_would_be_lost_on_re_render(self):
+        self.site.post()
+        self.site.write("content/blog/2025/a-post/index.Rmd", GOOD_POST.replace("slug: a-post\n", ""))
+        self.assertEqual(self.site.check_source(), ["slug is missing from index.Rmd, so re-rendering it would drop it"])
+
     def test_folded_and_single_line_text_count_as_the_same(self):
         self.site.post()
         folded = GOOD_POST.replace("summary: What it is about.", "summary: >-\n  What it\n  is about.")
@@ -117,6 +122,42 @@ class SourceChecks(unittest.TestCase):
         self.site.post()
         self.site.write("data/talks.json", json.dumps([{"title": "T", "date": "2020", "url": "not a url"}]))
         self.assertEqual(self.site.check_source(), ["record 0 (T): url is not an http(s) URL: 'not a url'"])
+
+    def test_tags_must_be_a_list_of_words(self):
+        self.site.post(GOOD_POST.replace("tags: [R]", "tags: R"))
+        self.assertEqual(self.site.check_source(), ["tags must be a list of non-empty strings"])
+
+    def test_project_pages_need_alt_text_for_their_image(self):
+        self.site.post()
+        self.site.write("content/projects/p/logo.png", b"png")
+        self.site.write("content/projects/p/index.md", "---\ntitle: P\nimage: logo.png\n---\n")
+        self.assertEqual(self.site.check_source(), ["has an image but no image_alt describing it"])
+
+    def test_a_single_string_alias_counts_as_one_alias(self):
+        self.site.post(GOOD_POST.replace("slug: a-post\n", "slug: a-post\naliases: /old/\n"))
+        self.assertEqual(self.site.check_source(), [])
+
+    def test_frontmatter_in_any_line_ending_or_at_end_of_file_is_read(self):
+        self.site.post()
+        self.site.write("content/blog/_index.md", "---\r\ntitle: Blog\r\n---\r\n")
+        self.site.write("content/about/_index.md", "---\ntitle: About\n---")
+        self.site.write("content/talks/_index.md", "---\n---\n")
+        self.assertEqual(self.site.check_source(), [])
+
+    def test_a_data_file_must_hold_records(self):
+        self.site.post()
+        self.site.write("data/talks.json", "[]")
+        self.site.write("data/publications.json", json.dumps([["not", "a", "record"]]))
+        self.assertCountEqual(
+            self.site.check_source(),
+            ["should be a non-empty list of records", "record 0 is not an object: ['not', 'a', 'record']"],
+        )
+
+    def test_a_year_is_a_number_not_a_flag(self):
+        self.site.post()
+        record = dict(GOOD_DATA["publications.json"][0], year=True)
+        self.site.write("data/publications.json", json.dumps([record]))
+        self.assertEqual(self.site.check_source(), ["record 0 (T): year should be a non-empty int, got True"])
 
     def test_optional_package_urls_may_be_null_but_not_junk(self):
         self.site.post()
@@ -139,7 +180,10 @@ class BuiltChecks(unittest.TestCase):
         self.assertEqual(check_built(self.page("<p>No images.</p>")), [])
 
     def test_hidden_and_presentational_images_are_skipped(self):
-        body = "<span aria-hidden='true'><img src='a.png'></span><img src='b.png' role='presentation'>"
+        body = (
+            "<span aria-hidden='true'><img src='a.png'><iframe src='w.html'></iframe></span>"
+            "<img src='b.png' role='presentation'>"
+        )
         self.assertEqual(check_built(self.page(body)), [])
 
     def test_iframes_need_a_title(self):
