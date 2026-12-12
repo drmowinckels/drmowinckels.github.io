@@ -79,7 +79,7 @@ My mentee, Caro Pradier, was an inspiration to work with, and it was an honor to
 I hosted and helped in a {targets} workshop with Joel Nitta, who I know through rOpenSci.
 We also co-wrote a blogpost for rOpenSci on the experience of doing that workshop, which you can read [on rOpenSci's blog](https://ropensci.org/blog/2023/07/20/teaching-targets-with-penguins/).
 
-![Hex logo of the targets R package.](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR12dh6m3EjuL5Z9a5TL3PHvFij_lNR-Xxhbbs6ZnmE2A&s)
+![rOpenSci logo: a turquoise low-poly shape beside the word rOpenSci.](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR12dh6m3EjuL5Z9a5TL3PHvFij_lNR-Xxhbbs6ZnmE2A&s)
 
 And, I hosted one of their [Social Coworking sessions](https://ropensci.org/events/coworking-2023-10/), which was a lot of fun.
 I got to geek and connect with other R users and developers about the {cli} package.
