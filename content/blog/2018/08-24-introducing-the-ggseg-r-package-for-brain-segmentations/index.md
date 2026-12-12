@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273427
 title: Introducing the ggseg R-package for brain segmentations
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2018-08-30'
 output:
   html_document:
     keep_md: yes
-tags: [Plots, Packages, Neuroimaging, R]
+tags: [plots, Packages, neuroimaging, R]
 image: 'index_files/figure-html/featured-1.png'
 slug: "introducing-the-ggseg-r-package-for-brain-segmentations"
 aliases:
@@ -38,7 +38,7 @@ So, after some laborious manual work in tracing the segments from the atlases in
 Now, this is the first time we are writing any type of package, or functions like this. I'm sure we can improve the code quite a lot, and we are _very_ happy to receive any pull requests for improvements and to learn more.
 But for now, the functions work well, and we'd like to introduce it to you.
 
-This package is developed as part of our work in our lab [The Center for Lifespan Changes in Brain and Cognition](www.oslobrains.no), and is thus released on our lab-github. 
+This package is developed as part of our work in our lab [The Center for Lifespan Changes in Brain and Cognition](https://www.oslobrains.no), and is thus released on our lab-github. 
 It is not a CRAN-package, but if we get some more assistance/experience we will considering releasing it on CRAN at some point.
 
 So, you can install this using devtools, and we recommend building the vignette also. 

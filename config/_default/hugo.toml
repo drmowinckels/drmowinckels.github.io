@@ -1,9 +1,9 @@
 baseURL  = "./"
-theme    = "hugo-igloo"
+theme    = "hugo-deco"
 title    = "Dr. Mowinckel's"
 
-buildDrafts     = true    
-buildFuture     = true   
+buildDrafts     = false
+buildFuture     = false
 
 canonifyurls    = true    
 enableRobotsTXT = true
@@ -24,34 +24,38 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
         wrapStandAloneImageWithinParagraph = false
 
 [params]
-    themeStyle    = "light"                 # Choose "light" or "dark"
     dateFormat    = "Jan 2, 2006"
-    #customCSS     = ["/css/syntax.css", "/css/custom-style.css"]   # Include custom css files placed under assets/
     subtitle       = "&#8212; all things R and neuroimaging &#8212;"
-    clicky = "101481527"
+    author         = "Athanasia M. Mowinckel"
+    description    = "Athanasia Mo Mowinckel's blog, talks and R packages: all things R and neuroimaging."
 
-    [params.footerSection]
-        content = ""
-        height  = "500px"
+    # The nav carries the mark alone. The name and the strapline are already
+    # the front band's job, and the site title stays in the markup either way
+    # so the link home keeps its accessible name.
+    navBrand = "mark"
 
-    [params.aesthetics]
-        # Path to icon files from the assets/ directory
-        favicon  = "/img/fav.ico.png"
-        logo     = "/img/logo.png"
-        height   = "100px"
-        customSass = ["custom.scss"]
+    # hugo-deco brand lockup. Paths resolve through the asset pipeline from
+    # assets/, and the dark variants are swapped by the theme's dark mode.
+    logo         = "/img/mark_light.svg"
+    logoDark     = "/img/mark_dark.svg"
+    wordmark     = "/img/wordmark_light.svg"
+    wordmarkDark = "/img/wordmark_dark.svg"
+    lockup       = "/img/lockup_light.svg"
+    lockupDark   = "/img/lockup_dark.svg"
+    favicon      = "/img/mark_small_light.svg"
+    ogImage      = "/img/og_light.png"
 
-        # All possible themes can
-        # be found at: https://highlightjs.org/examples
-        highightStyle  = "night-owl"
-
-        # Or set your own custom colours
-        primary   = "#198c8c"
-        secondary = "#993299"
-        inverse   = "#843c83"
-        muted     = "#b7dbdb"
-
-        thumbShape = "hexagon"
+    # The portrait plate renders these; the icon set is
+    # themes/hugo-deco/assets/icons/social-media.
+    [params.social]
+      bluesky       = "https://bsky.app/profile/drmowinckels.io"
+      github        = "https://github.com/drmowinckels"
+      mastodon      = "https://fosstodon.org/@Drmowinckels"
+      linkedin      = "https://www.linkedin.com/in/drmowinckels/"
+      stackoverflow = "https://stackoverflow.com/users/8003165/athanasia-mowinckel"
+      orcid         = "https://orcid.org/0000-0002-5756-0223"
+      researchgate  = "https://www.researchgate.net/profile/Athanasia_Mowinckel"
+      rss           = "/index.xml"
 
     [params.analytics]
     [params.analytics.plausible]
@@ -82,14 +86,92 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
    url     = "/blog"
    weight  = 2
 [[menu.main]]
+   name       = "Work"
+   identifier = "work"
+   weight     = 3
+[[menu.main]]
    name    = "Talks"
    url     = "/talks"
-   weight  = 3
+   parent  = "work"
+   weight  = 1
 [[menu.main]]
    name    = "Projects"
    url     = "/projects"
+   parent  = "work"
+   weight  = 2
+[[menu.main]]
+   name    = "R packages"
+   url     = "/r-paks"
+   parent  = "work"
+   weight  = 3
+[[menu.main]]
+   name    = "Design"
+   url     = "/design"
+   parent  = "work"
    weight  = 4
 
+
+# Talks is built from data/talks.json and has no pages, so the home page's
+# rooms are listed rather than found, and Talks counts the data file.
+[[menu.rooms]]
+   name    = "Blog"
+   url     = "/blog/"
+   weight  = 2
+[[menu.rooms]]
+   name    = "Talks"
+   url     = "/talks/"
+   weight  = 3
+   [menu.rooms.params]
+     data  = "talks"
+[[menu.rooms]]
+   name    = "Projects"
+   url     = "/projects/"
+   weight  = 4
+[[menu.rooms]]
+   name    = "R packages"
+   url     = "/r-paks/"
+   weight  = 5
+[[menu.rooms]]
+   name    = "Design"
+   url     = "/design/"
+   weight  = 6
+
+[[menu.footer]]
+   name    = "About"
+   url     = "/about"
+   weight  = 1
+[[menu.footer]]
+   name    = "Blog"
+   url     = "/blog"
+   weight  = 2
+[[menu.footer]]
+   name       = "Work"
+   identifier = "work"
+   weight     = 3
+[[menu.footer]]
+   name    = "Talks"
+   url     = "/talks"
+   parent  = "work"
+   weight  = 1
+[[menu.footer]]
+   name    = "Projects"
+   url     = "/projects"
+   parent  = "work"
+   weight  = 2
+[[menu.footer]]
+   name    = "R packages"
+   url     = "/r-paks"
+   parent  = "work"
+   weight  = 3
+[[menu.footer]]
+   name    = "Design"
+   url     = "/design"
+   parent  = "work"
+   weight  = 4
+[[menu.footer]]
+   name    = "Newsletter"
+   url     = "/newsletter"
+   weight  = 4
 
 # We only use tag as a taxonomies
 # You can add more by yourself
@@ -98,3 +180,19 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
   category = "categories"
 
 
+
+# The htmlwidget outputs in blog bundles are plotly widgets embedded via
+# iframe, not pages. Dropping text/html from contentTypes makes Hugo treat
+# them as page resources and publish them verbatim.
+[contentTypes]
+  [contentTypes."text/markdown"]
+  [contentTypes."text/asciidoc"]
+  [contentTypes."text/org"]
+  [contentTypes."text/pandoc"]
+  [contentTypes."text/rst"]
+
+# Back matter belongs to writing: content/blog/_index.md turns both back on.
+[[cascade]]
+  [cascade.params]
+    citation = false
+    comments = false

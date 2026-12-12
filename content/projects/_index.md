@@ -1,8 +1,8 @@
 ---
-title: "Projects"
-subtitle: "I have several topics related to R and Neuroscience that I am available to do."
-weight: 4
-type: blog
-home: true
+title: Projects
+lead: Tools and apps I build, and workshops I teach in R and neuroscience. Get in touch if you would like one for your group.
+cascade:
+  - target:
+      kind: page
+    readingTime: false
 ---
-

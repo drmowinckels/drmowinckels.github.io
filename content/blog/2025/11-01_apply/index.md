@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.17501184
 title: 'Mastering Apply: From Matrices to Multidimensional Neuroimaging Data'
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-11-01'
 format:
   hugo-md:
@@ -28,7 +28,7 @@ seo: Master apply() in R for multidimensional data analysis.
 ---
 
 
-In my [first apply post](lets-get-applying), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
+In my [first apply post](/blog/2022/lets-get-applying/), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
 Here's the thing: `apply()` is actually quite different from `sapply()` and `mapply()`.
 While those work on lists and vectors, `apply()` is designed specifically for matrices and arrays.
 
@@ -766,7 +766,7 @@ image(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" width="720" />
+<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" alt="Viridis heatmap of the group average fMRI signal for axial slice z=20 at timepoint 50, showing a brain outline with the brightest values along the frontal edge" width="720" />
 
 This gives you a 4D array representing the average response across all participants.
 This is your group template - what the "average brain" is doing during this task.

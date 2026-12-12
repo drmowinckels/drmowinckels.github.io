@@ -1,6 +1,6 @@
 ---
 title: "Mastering Apply: From Matrices to Multidimensional Neuroimaging Data"
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-11-01'
 format: 
   hugo-md:
@@ -38,7 +38,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-In my [first apply post](lets-get-applying), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
+In my [first apply post](/blog/2022/lets-get-applying/), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
 Here's the thing: `apply()` is actually quite different from `sapply()` and `mapply()`.
 While those work on lists and vectors, `apply()` is designed specifically for matrices and arrays.
 
@@ -637,6 +637,7 @@ For group-level analysis, you might want the average across all subjects:
 
 ```{r}
 #| label: group-average
+#| fig-alt: "Viridis heatmap of the group average fMRI signal for axial slice z=20 at timepoint 50, showing a brain outline with the brightest values along the frontal edge"
 #| cache: true
 
 # Group-level average: mean across all subjects

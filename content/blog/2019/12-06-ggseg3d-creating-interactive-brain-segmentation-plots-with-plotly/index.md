@@ -1,13 +1,13 @@
 ---
 doi: 10.5281/zenodo.13273496
 title: ggseg3d - creating interactive brain segmentation plots with plotly
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2019-12-06'
 output:
   html_document:
     keep_md: yes
 allow_html: true
-tags: [Packages, Neuroimaging, Plots, R]
+tags: [Packages, neuroimaging, plots, R]
 image: "ggseg3d_still.png"
 slug: "ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly"
 aliases:
@@ -19,7 +19,7 @@ seo: Create interactive 3D brain atlas plots in R with ggseg3d. Learn visualizin
 
 
 Looking through my blogposts, I realised I've never written about my colleague Didac and my package for 3d mesh plots of brain atlases using plotly.
-I've already showed some functionality from out {ggseg}-package, [in the introductory blogpost](blog/introducing-the-ggseg-r-package-for-brain-segmentations/) and [follow-up on animating it](blog/get-the-brain-animated/). 
+I've already showed some functionality from out {ggseg}-package, [in the introductory blogpost](/blog/2018/introducing-the-ggseg-r-package-for-brain-segmentations/) and [follow-up on animating it](/blog/2018/get-the-brain-animated/). 
 
 I guess it's extra timely to do it now, as we recently split the mesh-plot function off the main {ggseg}-package and into it's own package, and also did some re-writing of core-functionality of the package. 
 Like the {ggseg}-package, {ggseg3d} is made to plot brain atlas data. 
@@ -31,7 +31,7 @@ I had little to no experience with plotly, or with mesh-plots, so it was a real 
 But I'm happy I stuck with it, and managed to make a tool that I now am really proud of. 
 There are still lots of things to improve, but I believe the core-funcitonality is in place now, and everything else is a bonus!
 
-# Get 3d-plotting
+## Get 3d-plotting
 
 {ggseg3d} can be installed from our works github account, using remotes
 

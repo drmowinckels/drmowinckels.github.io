@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273512
 title: New {ggseg} with Geom!
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2021-03-14'
 categories: []
 tags:
   - R
-  - Neuroimaging
+  - neuroimaging
   - ggseg
 image: 'index_files/figure-html/featured-1.png' 
 slug: "new-ggseg-with-geom"
@@ -49,7 +49,7 @@ ggseg(atlas = dk,
       position = "dispersed")
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-1-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-1-1.png" alt="Desikan-Killiany atlas drawn with ggseg() in the default dispersed position, four brain views in a single row labelled by hemisphere" width="672" />
 
 "dispersed" is the default position of any brain atlas we have for ggseg. 
 Where the brain slices are ordered neatly in a single row. 
@@ -65,7 +65,7 @@ ggseg(atlas = dk,
       position = "stacked")
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" alt="Desikan-Killiany atlas drawn with ggseg() in the stacked position, lateral and medial views in a two by two grid with hemispheres as rows" width="672" />
 
 Any other re-ordering of slice positions just don't work, because the internal logic of doing that is just not there.
 And it's too much to get it in there. 
@@ -80,7 +80,7 @@ ggplot() +
   geom_brain(atlas = dk, show.legend = FALSE)
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-3-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-3-1.png" alt="Desikan-Killiany atlas drawn with geom_brain(), four views in a single row with regions filled automatically and numeric axes" width="672" />
 
 We can see here that there are several things that have changed. 
 For instance, I did not specify the fill colour by regions, but it happened automatically!
@@ -110,7 +110,7 @@ ggplot() +
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-4-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-4-1.png" alt="Desikan-Killiany atlas positioned with position_brain(hemi ~ side), hemispheres in rows and lateral and medial sides in columns" width="672" />
 
 See what's happened? By using the formula, we could now position the slices so that the hemispheres are in each row, and the lateral/medial side are in the columns.
 We could easily switch that up, though, so that the sides are in rows and hemisphere in columns
@@ -125,7 +125,7 @@ ggplot() +
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-5-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-5-1.png" alt="Desikan-Killiany atlas positioned with position_brain(side ~ hemi), sides in rows and hemispheres in columns" width="672" />
 
 We could even alter their order in the default single row if we wanted.
 
@@ -139,7 +139,7 @@ ggplot() +
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-6-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-6-1.png" alt="Desikan-Killiany atlas positioned with position_brain(. ~ side + hemi), four views in a single row reordered by side then hemisphere" width="672" />
 
 or get them stacked in one single column.
 
@@ -153,7 +153,7 @@ ggplot() +
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-7-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-7-1.png" alt="Desikan-Killiany atlas positioned with position_brain(side + hemi ~ .), four views stacked in a single column" width="672" />
 
 As you can see, the flexibility here is just so much more, so people can get their plots into the shape they are after. 
 I'm pretty happy about that!
@@ -172,5 +172,5 @@ plot(dk,
   theme_brain2()
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" alt="Desikan-Killiany cortical atlas plotted with the atlas plot method and theme_brain2, two by two grid of lateral and medial views in distinct region colours" width="672" />
 

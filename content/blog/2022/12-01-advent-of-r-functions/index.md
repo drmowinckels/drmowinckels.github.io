@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273527
 title: Advent of R Functions
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2022-12-01'
 categories: []
 tags:
@@ -1145,19 +1145,19 @@ ggbar <- function(data, grouping){
 ggbar(penguins, sex)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-1.png" alt="Bar chart of penguin counts by sex with percentage labels: about 48 percent female, 49 percent male and 3 percent missing" width="672" />
 
 ```r
 ggbar(penguins, species)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-2.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-2.png" alt="Bar chart of penguin counts by species with percentage labels: Adelie 44 percent, Chinstrap 20 percent, Gentoo 36 percent" width="672" />
 
 ```r
 ggbar(penguins, island)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-3.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-3.png" alt="Bar chart of penguin counts by island with percentage labels: Biscoe 49 percent, Dream 36 percent, Torgersen 15 percent" width="672" />
 
 I like this a lot. It saves me a lot of copy and paste and makes everything look neat.
 
@@ -1192,13 +1192,13 @@ ggbar_wrap <- function(data, wrap, grouping){
 ggbar_wrap(penguins, species, sex)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-1.png" alt="Three bar charts side by side, one per penguin species, each showing counts by sex with percentage labels" width="672" />
 
 ```r
 ggbar_wrap(penguins, species, island)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-2.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-2.png" alt="Three bar charts side by side, one per penguin species, each showing counts by island; Chinstrap only on Dream and Gentoo only on Biscoe" width="672" />
 
 Now we can create lots of different constellations of plots!
 

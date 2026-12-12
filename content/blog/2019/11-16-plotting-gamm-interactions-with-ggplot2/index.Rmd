@@ -1,11 +1,11 @@
 ---
 title: Plotting GAMM interactions with ggplot2
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2019-11-16'
 output:
   html_document:
     keep_md: yes
-tags: [R, GAMM] 
+tags: [R, GAMM]
 image: 'index_files/figure-html/featured-1.png'
 ---
 
@@ -178,7 +178,7 @@ They map perfectly on the factor levels of the clarity variable row-by-row.
 
 Let's have a look at them plotted.
 
-```{r, out.width='30%'}
+```{r, out.width='30%', fig.alt=c("Base R mgcv plot of the carat smooth for the reference clarity level, flat at zero across carat", "Base R mgcv plot of the carat smooth for clarity SI2, flat at zero across carat", "Base R mgcv plot of the carat smooth for clarity SI1, essentially flat at zero across carat", "Base R mgcv plot of the carat smooth for clarity VS2, essentially flat at zero across carat", "Base R mgcv plot of the carat smooth for clarity VS1, flat at zero across carat", "Base R mgcv plot of the carat smooth for clarity VVS2, flat until about 3 carats then dropping steeply with wide confidence bands", "Base R mgcv plot of the carat smooth for clarity VVS1, flat until about 3 carats then declining slightly", "Base R mgcv plot of the carat smooth for clarity IF, flat until about 3 carats then declining with widening confidence bands")}
 plot(model2)
 ```
 
@@ -264,7 +264,7 @@ Since all out terms are smooths, we don't need to bind the table with another ti
 
 So let's get to plotting!
 
-```{r, out.width='30%'}
+```{r, out.width='30%', fig.alt=c("Base R mgcv plot of the carat smooth, rising steeply up to 2 carats then wavering at a high level", "Base R mgcv plot of the table smooth, flat until about 80 then rising sharply with very wide confidence bands", "Base R mgcv contour plot of the carat by table tensor interaction, with hard-to-read contour lines and standard error contours")}
 plot(model3)
 ```
 

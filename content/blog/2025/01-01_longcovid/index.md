@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.14584763
 title: The difficult year
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-01-01'
 categories: []
 tags:

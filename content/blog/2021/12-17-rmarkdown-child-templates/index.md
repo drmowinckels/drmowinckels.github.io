@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273520
 title: Rmarkdown Child Templates
-author: Athanasia M. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2021-12-17'
 categories: []
 tags:
@@ -91,7 +91,7 @@ penguins %>%
 
     ## Warning: Removed 2 rows containing missing values (geom_point).
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" alt="Scatter plot of penguin bill depth against bill length, showing distinct clusters of points" width="672" />
 
 ``` r
 library(tidyr)

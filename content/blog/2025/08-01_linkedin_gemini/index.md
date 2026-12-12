@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: Automate LinkedIn Carousels with R and Gemini
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-08-01'
 categories: []
 execute:
@@ -80,7 +80,7 @@ curl 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:g
 ```
 
 To use this in R, we can use the `httr2` package to make the API call.
-As mentioned in my [previous post](./blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
+As mentioned in my [previous post](/blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
 We will use that here to create a test call to the API.
 
 ``` r

@@ -2,14 +2,14 @@
 doi: 10.5281/zenodo.13274237
 doi2: 10.5281/zenodo.13273843
 title: Too much git cleaning
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-04-01'
 image: 'confused-kitten.png'
 tags:
   - git
   - fail
-  - rstudio
-  - r
+  - RStudio
+  - R
 slug: "git-clean-woes"
 aliases:
   - '/blog/2024/2024/git-clean-woes/'

@@ -1,11 +1,11 @@
 ---
 title: R for psychologists - just dive into it!
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2018-11-09'
 output:
   html_document:
     keep_md: yes
-tags: [R for psychologists,  R]
+tags: [R for psychologists, R]
 image: 'index_files/figure-html/featured-1.png'
 ---
 
@@ -18,7 +18,7 @@ Now, R, on the other hand, requires you to be proficient in it in a different wa
 
 So, this will be the first in my series of R for psychologists. We dive straight into it, I'll assume you have [installed both R and RStudio](https://courses.edx.org/courses/UTAustinX/UT.7.01x/3T2014/56c5437b88fa43cf828bff5371c6a924/), and are capable of opening RStudio. We will start with reading in SPSS data, looking at the data, do some simple plots, and then a simple linear model. 
 
-# RStudio - the quick tour.
+## RStudio - the quick tour.
 RStudio will look completely different than SPSS, and it will take you some time to get comfortable with that. Firstly, you do not have to have any data open to have RStudio open, when you open RStudio you have a completely blank slate. No data, no fancy stuff, just a program ready to do your bidding.
 
 The first thing we will do is make a `Project` that will be where we put all the stuff we will be working on during this series. At the top right of Rstudio, there is a blue icon with the text `Project: (None)` next to it, click it and choose New Project - New directory - New Package, and choose what to call your project and where to put it. Let's say for simplicity to call it "R_start" and place it on your Desktop. 
@@ -42,7 +42,7 @@ download.file("http://spss.allenandunwin.com.s3-website-ap-southeast-2.amazonaws
 
 You will now see, in the Files pane in the bottom right, that a file named `experim.zip` is there. For us to use the data you need to unzip/extract the file. Once you have done so, a file called `experim.sav` will be in there too. This will be our data for now.
 
-# Open SPSS data in R
+## Open SPSS data in R
 R has about a gazillion handy tools to open data from different sources. 
 My personal favourite, working with data from so many sources, is using the [rio](https://github.com/leeper/rio) package, which opens more or less any file you give it.
 
@@ -118,7 +118,7 @@ This now works much like an SPSS syntax. You can run it all, either by selecting
 
 Notice there are also some lines in there that have a `#` in front. These are comment lines, they will not be "run"  in the console, they are just there for our safe keeping.
 
-# The elusive, and brilliant, pipe
+## The elusive, and brilliant, pipe
 If you have heard of tidyverse before, you have heard of the pipe. And you likely are wondering what that is all about. A pipe is brilliant, though can be a little odd to understand if you have never encountered something like it before. 
 
 A pipe, in tidyverse it is the sign `%>%`, is something we use to help us do many operations on the same data/object, without having to stop and store things in between. 
@@ -159,7 +159,7 @@ eData %>%
 
 Again, we are saying _"Take `eData`, group it by the unique values in variable `sex` and tally them (i.e. count them)"_. We have 15 of each, nice. 
 
-# A simple plot
+## A simple plot
 It's always a good idea to have a look at what your data looks like. Theres a column calles `depress1`, which is depression at baseline, this is after all data from a depression intervention experiment.
 
 Lets have a look at its distribution:
@@ -192,7 +192,7 @@ eData %>%
   facet_wrap(~sex)
 ```
 
-# The tall data format
+## The tall data format
 If you notice, there are actually three variables with `depress` in them. This was measures three times!
 R prefers data to be, long or tall, in contrast to SPSS which likes it wide. Wide means that each person has one row, and all data collected on them is in distinct variables/columns. Long, or tall, means that R would rather you had one variable **per parameter** and several rows per person. In this case, R would prefer each person has three rows, and one variable for depression.
 We can do this quite simple, like so:
@@ -263,7 +263,7 @@ eData_tall %>%
 ```
 Weee! Now we have 30 distinct colours, and there is no colourbar, but a categorical legend. 
 
-# Plot some regression lines!
+## Plot some regression lines!
 We usually want to understand the trend in the data, right? So, let's add a linear regression line, and some confidence intervals around this line. Sounds complicated you say? Nay! we only need to alter the `depress` variable into something numeric, which I'm going to cheat a bit here. I'm doing to remove all alphabetic characters from the variable, and then change it to an integer.
 
 ```{r}
@@ -276,7 +276,7 @@ eData_tall %>%
 
 nice! So, again, we are saying _"Take `eData_tall`, change the time variable by removing all alphabetic characters and make it into an integer. Plot this with time on the x-axis, depress on the y-axis, create a scatter plot with a little bit of random noise, and add a regression line using a linear model."_
 
-# Doing a simple linear model
+## Doing a simple linear model
 There is a little bit of a decrease with time there! Let's actually run the linear model, to see what it's coefficients are.
 
 ```{r}

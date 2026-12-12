@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: A year with Visible Long-Covid Tracking
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2025-05-01"
 categories: []
 tags:
@@ -35,7 +35,7 @@ seo: >-
   strategies.
 ---
 
-[I have previously](./blog/2025/the-difficult-year) written about having been sick with long covid for a year.
+[I have previously](/blog/2025/the-difficult-year/) written about having been sick with long covid for a year.
 It's not a picnic, and recovery is a slow and tedious process of extremely slowly trying to increase what I can manage to do within a single day.
 
 Pretty early on, I started tracking my symptoms and experiences.
@@ -289,7 +289,7 @@ visible |>
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/measurements-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/measurements-1.png" alt="Three panels of daily HR variability, resting HR and stability score from the Visible app, April 2024 to April 2025, with smoothed trends: HRV dips in autumn then recovers, resting HR rises in autumn then eases, stability dips around October then improves" width="768" />
 
 From this, it kind of looks like I was progressively getting worse (lower HRV, higher resting heart rate, and lower stability score) until about July/August, then started improving.
 One thing you can notice, is that in the beginning I was getting some "5" (best score) for my morning stability, but I have not had them since.
@@ -380,7 +380,7 @@ visible |>
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/activities-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/activities-1.png" alt="Four panels of daily activity ratings over a year: emotionally stressful stays low, mentally demanding hovers around 1, physically active slowly rises, socially demanding peaks around December" width="768" />
 
 As you can see, my general activity level is pretty low.
 And that is a consequence of what I am going through, and also something I _strive_ to keep low.
@@ -419,7 +419,7 @@ visible |>
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/symptoms-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/symptoms-1.png" alt="Grid of 25 daily symptom ratings over a year; most stay near zero, while allergies, constipation, joint pain, muscle weakness and nerve pain drop off early, and fatigue stays elevated throughout" width="768" />
 
 In general, things are quite flat here too.
 Again, thats a good sign.
@@ -487,7 +487,7 @@ visible |>
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/funcap-cats-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/funcap-cats-1.png" alt="Eight panels of monthly Funcap27 functional capacity by category over a year, with wide confidence bands; home and walking trend upward, light sensitivity declines, hygiene stays highest" width="768" />
 
 As expected, the improvements are not so visible here.
 I think there are several reasons for that though:
@@ -531,7 +531,7 @@ visible |>
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/funcap-all-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/funcap-all-1.png" alt="Grid of all 27 Funcap27 questions plotted monthly over a year, showing which specific daily tasks improved, such as stepping outside and short walks, and which stayed at zero, such as working a full day or using public transport" width="768" />
 
 Here, I think we can see that I **am** getting better in several individual metrics, while the overall metrics don't change too much.
 
@@ -571,7 +571,7 @@ funcap_sum |>
   scale_y_continuous(limits = c(0, 6))
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" alt="Line chart of monthly average Funcap27 score from April 2024 to April 2025, dropping from 2.9 to 2 in May then climbing steadily to around 3.2" width="768" />
 
 Simple, yet satisfying.
 And you can clearly see my denial for my first score.
@@ -627,7 +627,7 @@ zooms$`HR Variability`
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/zoom-hrv-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/zoom-hrv-1.png" alt="Daily HR variability bar charts split into four three-month panels, values mostly between 50 and 60 with a slight dip in late 2024" width="768" />
 
 Ok.
 Lots to unpack here.
@@ -643,7 +643,7 @@ zooms$`Resting HR`
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/zoom-hr-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/zoom-hr-1.png" alt="Daily resting heart rate bar charts split into four three-month panels, values mostly between 55 and 65, slightly higher in autumn 2024" width="768" />
 
 Something you can notice in my HRV plots, is that whenever I have a HRV spike (sudden high HRV), I tend to get very low HRV the following days.
 This is a trend I've been monitoring for a while, and have looked into.
@@ -661,7 +661,7 @@ zooms$`Stability Score`
 
     `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
-<img src="index.markdown_strict_files/figure-markdown_strict/zoom-stability-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/zoom-stability-1.png" alt="Daily stability score bar charts split into four three-month panels, scores mostly 3 to 4 with occasional drops to 1 or 2" width="768" />
 
 I think the really interesting part is my stability score over time.
 I think the first panel, the first 3 months of measurements is completely chaotic.
@@ -775,7 +775,7 @@ cordat |>
   geom_tile()
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/correlation%20matrix-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/correlation%20matrix-1.png" alt="Heatmap correlation matrix of all tracked measurements, activities and symptoms; most correlations are weak, with stability score negatively correlated with crash, fatigue and resting HR, and a few grey rows for symptoms with no variance" width="768" />
 
 ```r
 saveRDS(visible_wide, "visible_wide.rds")
@@ -871,7 +871,7 @@ ggraph(clustdt, "circlepack") +
     Warning: Removed 27 rows containing missing values or values outside the scale range
     (`geom_label_repel()`).
 
-<img src="index.markdown_strict_files/figure-markdown_strict/clustering-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/clustering-1.png" alt="Circle packing diagram of hierarchical clustering of the tracked variables, grouping for example crash, fatigue and anxiety together, and HR variability, stability score and physical activity together" width="768" />
 
 And there we have some nice clustering!
 What we see here, is more or less what I described above with the heatplot, just much much more intuitive to interpret.

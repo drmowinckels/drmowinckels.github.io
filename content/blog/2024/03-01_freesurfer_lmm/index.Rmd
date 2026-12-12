@@ -1,12 +1,12 @@
 ---
 title: Setting up a Freesurfer LMM through R
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-03-01'
 image: 'index_files/figure-html/featured-1.png'
 tags:
   - R
   - Freesurfer
-  - Neuroimaging
+  - neuroimaging
 slug: "freesurfer-lmm-r"
 summary: |
   Running Freesurfer Linear Mixed Models on vertex-vise data is a
@@ -464,7 +464,7 @@ Some times, it's nice to see what you have made.
 I, at least, always feel I get a better idea of what I'm working
 with when I have it visualised in front of me.
 
-```{r "featured"}
+```{r "featured", fig.alt="Tile plot of the qdec file content, one row per car and one column per variable, where binary dummy columns for cylinders and gears show two colours and standardised continuous columns show a gradient"}
 qdec <- make_qdec(cars, mpg ~ -1 +  cyl + hp + disp + gear)
 qdec
 

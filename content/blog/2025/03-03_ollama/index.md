@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 title: Harness Local LLMs and GitHub Copilot for Enhanced R Package Development
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-03-03'
 categories: []
 tags:
@@ -174,7 +174,7 @@ Chores uses ellmer chats, so we know from above already that we have an Ollama c
 
 Open your `.Rprofile` (either by knowing where it is or using `usethis::edit_r_profile()`).
 
-Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](blog/2024/rproject)).
+Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](/blog/2024/rproject/)).
 You need to add this option about what ellmer chat option you want to use.
 
 ``` r
@@ -241,7 +241,7 @@ After some discussions on LinkedIn, Bluesky and Mastodon, I started properly tes
 I also reached out to Simon directly to ask if he had any tips.
 The downside is that I cannot run the full 32b model, but had to go all the way down to the 7b model, the larger models were just taking too long (and I assume that is because they are too large for my computer to really work).
 
-![](screencast/chores.gif)
+<video src="screencast/chores.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the chores add-in in Positron rewriting an R function with the local qwen2.5-coder 7b model."></video>
 
 That leaves a lot to be desired, really.
 It likely is doing poorly because I can't run a larger and better model.
@@ -273,7 +273,7 @@ and then I read further down the README and get to
 Darn!
 Oh well, hopefully they will get that sorted in not too long.
 
-### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="chores website" /></a>
+### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="gander website" /></a>
 
 Last one to try is Gander.
 This one is more flexible in a way, than both chores and ensure.
@@ -305,7 +305,7 @@ and some keybindings
 
 and let's give it a go!
 
-![](screencast/gander.gif)
+<video src="screencast/gander.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the gander add-in in Positron editing an R function with the local model."></video>
 
 Now, that is much better!
 The code still needs some fixing, but it is much better than what I got with chores.
@@ -356,7 +356,7 @@ There are lots more settings in the config for special commands.
 
 How does the chat look?
 
-![](screencast/continue_ollama.gif)
+<video src="screencast/continue_ollama.mp4" width="640" height="552" controls loop muted playsinline preload="metadata" aria-label="Screencast: the Continue chat panel in Positron answering a coding question through Ollama with the 14b model."></video>
 
 It does the job, verbose and all, but is quite slow.
 Here I was running the 14b model, which is more accurate, but it was running somewhat slowly.
@@ -484,7 +484,7 @@ Now I can trigger autocompletion in R files with `cmd + ctrl + l`.
 I also tried gander and chores and the results were really a lot nicer.
 Downside is only doing 50 of these per day... but I'm not working yet, so it won't be an issue for a good long while yet.
 
-![](screencast/gh.gif)
+<video src="screencast/gh.mp4" width="640" height="568" controls loop muted playsinline preload="metadata" aria-label="Screencast: Continue autocompleting R code in Positron with GitHub Copilot, triggered with cmd + ctrl + l."></video>
 
 ## Conclusion
 

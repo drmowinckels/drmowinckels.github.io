@@ -1,12 +1,12 @@
 ---
-title: "R-packages"
-subtitle: "Projects featured here are R-package development. Project summaries, links to source code and demos can be found by clicking each."
-weight: 2
-type: grid
-home: true
-n_posts: 4
-overlay: false
+title: R packages
+layout: hexwall
+# Packages had pages of their own on the old site; they now open on the wall.
+aliases: [/r-paks/ggseg/, /r-paks/ggseg3d/, /r-paks/ggsegextra/, /r-paks/nettskjemar/]
+lead: "What I maintain, pulled weekly from r-universe. Most-starred first; the ggseg brain atlases live on [ggsegverse](https://ggsegverse.github.io). Open one for the details."
 ---
 
-While I am a scientist and have lost of research projects ongoing, here I'd rather showcase the wonderful world of development I have started exploring.
-Most of my projects are still in early phases, but it is so much fun developing things people actually find useful!
+Most of my packages exist because a task came up a third time.
+The first time I do it by hand.
+The second time I copy the script.
+The third time, I admit defeat and write the function, the tests and the documentation, so neither I nor anyone else has to think about it again.

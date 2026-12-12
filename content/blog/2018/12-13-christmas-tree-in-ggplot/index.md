@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273483
 title: Christmas tree in ggplot
-author: DrMowinckel
+author: "Athanasia M. Mowinckel"
 date: '2018-12-13'
 output:
   html_document:
     keep_md: yes
-tags: [R, plot]
+tags: [R, plots]
 image: 'index_files/figure-html/featured-1.gif' 
 slug: "christmas-tree-in-ggplot"
 aliases:
@@ -19,7 +19,7 @@ It's Christmas! And I love Christmas! Pretty snow, cozy fires, fairy lights, fam
 
 That also means... PLOTS! You might know from my previous posts that I love plotting. A bit too much, but it truly is a lovely thing to create a great plot. 
 
-So, a while ago, the amazing [RLadies](rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it! You can see all the lovely submissions he has [here](http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
+So, a while ago, the amazing [RLadies](https://rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it! You can see all the lovely submissions he has [here](http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
 
 So here is my process for making the Christmas tree in ggplot.
 
@@ -249,5 +249,5 @@ cone %>%
 
 There you go! My little Christmas tree!
 
-# Merry Christmas, y'all!
+## Merry Christmas, y'all!
 

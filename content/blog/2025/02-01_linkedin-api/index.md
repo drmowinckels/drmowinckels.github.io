@@ -5,7 +5,7 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Cracking the LinkedIn API through R
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-02-01'
 categories: []
 tags:

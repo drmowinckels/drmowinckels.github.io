@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.17496544
 title: Neon Ghosts with ggplot2
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2025-10-31'
 categories:
   - fun
@@ -131,18 +131,18 @@ ghost_shape() |>
        plot_simple_ghost(ghost_color = "#39FF14")
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png" alt="A neon green ghost with black eyes and a jagged mouth, glowing against a black background" width="768" />
 
 ``` r
 ghost_shape() |> 
        plot_simple_ghost(ghost_color = "#FF6EC7")
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-2.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-2.png" alt="A neon pink ghost with black eyes and a jagged mouth, glowing against a black background" width="768" />
 
 ``` r
 ghost_shape() |>
        plot_simple_ghost(ghost_color = "#1E90FF")
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-3.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-3.png" alt="A neon blue ghost with black eyes and a jagged mouth, glowing against a black background" width="768" />

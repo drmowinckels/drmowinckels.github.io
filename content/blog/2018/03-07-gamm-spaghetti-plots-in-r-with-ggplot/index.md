@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13256467
 title: GAMM spaghetti plots in R with ggplot
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2018-03-08'
 output:
   html_document:

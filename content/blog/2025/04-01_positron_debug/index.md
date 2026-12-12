@@ -5,14 +5,14 @@ editor_options:
     wrap: sentence
 title: "Positron: current joys and pains"
 format: hugo-md
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2025-04-01"
 categories: []
 tags:
   - R
-  - Positron
+  - positron
   - IDE
-  - Debugging
+  - debugging
 slug: "positron-debugging"
 image: img/featured.png
 image_alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."
@@ -26,7 +26,7 @@ _This post was featured on [R Weekly](https://rweekly.org/2025-W15.html)_
 _This post is on request from [Maëlle Salmon](https://masalmon.eu/), who has finally decided to give Positron a go!_
 
 I started using [Positron last year](/blog/2024/positron).
-We all know [I'm not working](/blog/2025/longcovid), so it's not like I've been totally immersed in Positron.
+We all know [I'm not working](/blog/2025/the-difficult-year/), so it's not like I've been totally immersed in Positron.
 I have, on the other hand, been doing some side-projects for myself and R-Ladies, and writing blog posts exclusively in Positron for about 6 months now.
 I have not needed RStudio for all this time, and it's at the point where I feel uninstalling it is just around the corner.
 

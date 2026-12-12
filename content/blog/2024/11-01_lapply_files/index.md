@@ -5,12 +5,12 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Reading in multiple files without loops
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: "2024-11-01"
 categories:
   - apply-series
 tags:
-  - r
+  - R
   - iterating
 slug: lapply-files
 image: index.markdown_strict_files/figure-markdown_strict/featured-1.png
@@ -18,7 +18,7 @@ summary: Learn how to use apply-functions in R to read multiple files efficientl
 seo: Efficiently read multiple files in R using sapply and lapply. Eliminate loops and streamline your data importing process.
 ---
 
-I've written about how to use [apply-functions](/blog/2022/11-07-lets-get-applying) before, and did promise to expand on this topic.
+I've written about how to use [apply-functions](/blog/2022/lets-get-applying/) before, and did promise to expand on this topic.
 Next on the list is how to use apply to read in multiple files without needing to loop to iterate over the files.
 
 Let me tell you, looking at my old scripts from my PhD I did this in a very very cumbersome way.
@@ -393,4 +393,4 @@ data |>
   theme_minimal()
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" width="768" />
+<img src="index.markdown_strict_files/figure-markdown_strict/featured-1.png" alt="Density curves of reaction times for five data files, all peaking around 1000 ms with long right tails; data_04 peaks slightly later and data_05 is flatter" width="768" />

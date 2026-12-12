@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273510
 title: New Year's Wishes
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2020-12-31'
 categories: []
 tags:
   - R
-  - Plots
+  - plots
 output:
   html_document:
     keep_md: yes
@@ -293,7 +293,7 @@ ggplot(circles, aes(fill = I(c))) +
   NULL
 ```
 
-<img src="index_files/figure-html/featured-1.png" width="480" />
+<img src="index_files/figure-html/featured-1.png" alt="Blurry red and yellow bokeh circles on a black background with Happy New Year and Adios 2020! written in white script" width="480" />
 
 
 

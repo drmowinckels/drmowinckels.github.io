@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273487
 title: Why RStudio::conf is the best conference experience I have had
-author: DrMowinckel
+author: "Athanasia M. Mowinckel"
 date: '2019-01-19'
 output:
   html_document:
@@ -15,7 +15,7 @@ summary: Reflecting on the unique experience of RStudio::conf, this blog post hi
 seo: Learn why RStudio::conf is a unique and inspiring experience. Explore the inclusive community, diverse attendance, and genuine support for R enthusiasts that makes this conference special.
 ---
 
-There is something to be said about the R-community. Actually, there is a lot to be said about the R-community, and I believe RStudio::conf is the empitamy of what this community actually is. While I'm in my hotel room as RStudio::conf Austin has just wrapped up, ending with an amazing Birds of a Feather session with [RLadies](www.rladies.org), I'm having so many thoughts and feelings about this experience. I'm on a complete high, and cannot fathom that I just participated in something like this conference, which is quite something different than any other conference I have been to. 
+There is something to be said about the R-community. Actually, there is a lot to be said about the R-community, and I believe RStudio::conf is the empitamy of what this community actually is. While I'm in my hotel room as RStudio::conf Austin has just wrapped up, ending with an amazing Birds of a Feather session with [RLadies](https://www.rladies.org), I'm having so many thoughts and feelings about this experience. I'm on a complete high, and cannot fathom that I just participated in something like this conference, which is quite something different than any other conference I have been to. 
 
 As an academic, I have been more used to going to field-specific conferences, big and small. The smallest had about 500 attendees, and the largest about 30.000. Before RStudio::conf, I had already made up my mind that small conferences trump big ones, because big conferences are too hard to navigate, too hard to network, and are generally just overwhealming. While I am semi-comfortable networking and talking to people I don't know alot, too large conferences just make it impossible. You might disagree with me, but that has been my general experience. 
 
@@ -43,7 +43,7 @@ In every session I went, speakers recieved amazing support from the audience. Pe
 The last point I want to make is regarding the organisers. As a company, you would expect RStudio to be pushing their enterprise solutions a lot, and heavily advocating the need to use them. You would expect them to be stingy on the topics and talks people _outside_ of RStudio were giving. You would epxect them to prioritise everything corporate and to omit all the open source and community stuff. They don't do any of that. Yes, there were showcases for their product, of course. But nothing intrusive, nothing during the days of the conference made me in any way feel like they had an agenda, other than making an awesome conference with an amazing, inclusive vibe. The fact that everyone was taking pictures with developers, CEO's, sponsors, eachother, anyone, just goes to show how available they are making them selves, and how much they _want_ the community to network and thrive and grow. It really is impressive to see how they balance the support of the open source community, while also creating enterprise solutions. I really have a lot of respect and appreciation for what they are doing. And they are streaming it all, and everything will be posted online so you can watch sessions you missed, or watch them all if you could not attend for any reason. 
 
 
-# The take home
+## The take home
 I really really really recommend this experience to anyone. Even if you dont necessarily code a lot in R, if you are organizing conferences, or doing community meetups, or hosting consortia of researchers, experiencing RStudio::conf will give you ideas on how to build and support a community that lifts eachother up and that show genuine appreciation for eachother and eachothers achievements. I have never been so inspired to do good work, and to help others, and to engage even more in this amazing community than I do right now. 
 
 

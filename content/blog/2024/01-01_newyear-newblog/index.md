@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13273533
 title: New year, New blog
-author: Dr. Mowinckel
+author: "Athanasia M. Mowinckel"
 date: '2024-01-01'
 categories: []
 tags:
@@ -63,7 +63,7 @@ Stepping into the [Board of Directorys for R-Ladies global](https://rladies.org/
 I'm on the Board with 4 other amazing women, who are all really inspiring and great to work with.
 I'm learning so much from all of them, and I feel very proud of the direction we are steering R-Ladies in. 
 I hope 2024 will be as great as 2023 was for R-Ladies.
-<img src="https://rladies.org/images/logo.png" width="200px">
+<img src="https://rladies.org/images/logo.png" alt="R-Ladies logo" width="200px">
 
 
 ### rOpenSci

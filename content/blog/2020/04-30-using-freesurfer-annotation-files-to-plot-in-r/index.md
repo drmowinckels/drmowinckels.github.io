@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273502
 title: Using Freesurfer annotation files to plot in R
-author: 'Dr. Mowinckel'
+author: "Athanasia M. Mowinckel"
 date: '2020-04-30'
 output:
   html_document:
     keep_md: yes
-tags: [R, Neuroimaging, Plots]
+tags: [R, neuroimaging, plots]
 image: 'index_files/figure-html/featured-1.png'
 slug: "using-freesurfer-annotation-files-to-plot-in-r"
 aliases:
@@ -72,7 +72,7 @@ But getting to the point of having this data was quite some road.
 And I'd like to share that road with you now. 
 This entire pipeline is made into a function in our companion package [ggsegExtra](https://lcbc-uio.github.io/ggsegExtra/), the `aparc_2_mesh()` function. 
 
-# Making Freesurfer files into plotly mesh files.
+## Making Freesurfer files into plotly mesh files.
 First step in this journey, was to take a binary file type that exists in Freesurfer called an annotation file (`annot`). 
 The `annot` file contains information about the segments of the atlas, their colours etc. 
 I had never worked with binary files before, and if is was not for the fact that I had some early PhD days where I did do some Matlab scripting, I'd likely not get any further. 

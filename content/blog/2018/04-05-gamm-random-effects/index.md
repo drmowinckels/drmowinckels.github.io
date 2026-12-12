@@ -1,7 +1,7 @@
 ---
 doi: 10.5281/zenodo.13256615
 title: GAMM random effects
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2018-04-05'
 output:
   html_document:
@@ -17,7 +17,7 @@ seo: Learn to specify and interpret random effects in Generalized Additive Mixed
 
 
 
-I'm working a lot with Generalized Additive Mixed Models (GAMMs) lately, and so, it seems I will be doing a small series on them as we go now. After a little feedback, I did some small alterations to the last post, hopefully it is a little easier to follow, you can read it [here](blog/gamm-spaghetti-plots-in-r-with-ggplot/). 
+I'm working a lot with Generalized Additive Mixed Models (GAMMs) lately, and so, it seems I will be doing a small series on them as we go now. After a little feedback, I did some small alterations to the last post, hopefully it is a little easier to follow, you can read it [here](/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/). 
 
 For this part I'd like to talk about random effects in `mgcv::gamm` as they are a little different from what I am used to from, for instance `lme4` or even a standard GAM.
 

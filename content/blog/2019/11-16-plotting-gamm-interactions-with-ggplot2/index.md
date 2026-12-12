@@ -1,12 +1,12 @@
 ---
 doi: 10.5281/zenodo.13273494
 title: Plotting GAMM interactions with ggplot2
-author: DrMowinckels
+author: "Athanasia M. Mowinckel"
 date: '2019-11-16'
 output:
   html_document:
     keep_md: yes
-tags: [R, GAMM] 
+tags: [R, GAMM]
 image: 'index_files/figure-html/featured-1.png'
 slug: "plotting-gamm-interactions-with-ggplot2"
 aliases:
@@ -308,7 +308,7 @@ Let's have a look at them plotted.
 plot(model2)
 ```
 
-<img src="index_files/figure-html/unnamed-chunk-9-1.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-2.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-3.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-4.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-5.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-6.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-7.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-8.png" width="30%" />
+<img src="index_files/figure-html/unnamed-chunk-9-1.png" alt="Base R mgcv plot of the carat smooth for the reference clarity level, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-2.png" alt="Base R mgcv plot of the carat smooth for clarity SI2, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-3.png" alt="Base R mgcv plot of the carat smooth for clarity SI1, essentially flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-4.png" alt="Base R mgcv plot of the carat smooth for clarity VS2, essentially flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-5.png" alt="Base R mgcv plot of the carat smooth for clarity VS1, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-6.png" alt="Base R mgcv plot of the carat smooth for clarity VVS2, flat until about 3 carats then dropping steeply with wide confidence bands" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-7.png" alt="Base R mgcv plot of the carat smooth for clarity VVS1, flat until about 3 carats then declining slightly" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-8.png" alt="Base R mgcv plot of the carat smooth for clarity IF, flat until about 3 carats then declining with widening confidence bands" width="30%" />
 
 Now, we get quite a lot of plots! 
 One per smooth we have.
@@ -425,7 +425,7 @@ So let's get to plotting!
 plot(model3)
 ```
 
-<img src="index_files/figure-html/unnamed-chunk-13-1.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-13-2.png" width="30%" /><img src="index_files/figure-html/unnamed-chunk-13-3.png" width="30%" />
+<img src="index_files/figure-html/unnamed-chunk-13-1.png" alt="Base R mgcv plot of the carat smooth, rising steeply up to 2 carats then wavering at a high level" width="30%" /><img src="index_files/figure-html/unnamed-chunk-13-2.png" alt="Base R mgcv plot of the table smooth, flat until about 80 then rising sharply with very wide confidence bands" width="30%" /><img src="index_files/figure-html/unnamed-chunk-13-3.png" alt="Base R mgcv contour plot of the carat by table tensor interaction, with hard-to-read contour lines and standard error contours" width="30%" />
 
 This time we are getting 3 plots: one for each main effect, and the interaction.
 The interaction is plotted as a contour plot, which in my opinion is always hard to interpret.
