@@ -17,5 +17,6 @@ image_alt: "The Cairn mark on cream: four rounded stones stacked into a cairn, a
 
 Cairn is a quiet, local-first time tracker that watches your work signals so you don't have to.
 A cairn is a stack of stones that marks a path, and the mark is just that: a small stack, topped with a coral stone.
+Coral is the colour of active tracking, so the top stone is the one being timed right now.
 
 It comes in light, dark and single-colour versions.

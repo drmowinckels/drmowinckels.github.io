@@ -16,4 +16,5 @@ image_alt: "The Igloo logo: a faceted igloo in pale ice blues and teals with a d
 ---
 
 The logo for [Igloo](/projects/hugo-igloo/), the Hugo theme that ran this site until the 2027 relaunch.
-The igloo is built from flat facets of ice blue and teal, and it also sits in the middle of the theme's menu.
+The theme is a little blocky, and an igloo is built from blocks.
+The igloo is drawn in flat facets of ice blue and teal, and it also sits in the middle of the theme's menu.

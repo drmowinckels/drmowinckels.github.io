@@ -13,5 +13,7 @@ image_alt: "The ggsegverse hex sticker: a brain on dark navy, its left half a pa
 
 The logo for the [ggsegverse](/projects/ggsegverse/), the family of R packages for plotting brain atlases.
 One brain, split down the middle: a wireframe mesh on one side, coloured atlas regions on the other.
+The wireframe is the mesh brain data are first stored as, and the coloured half is the same surface turned into atlas polygons.
+Those are the two ways the ecosystem draws a brain.
 
 It comes as a hex sticker, a horizontal lockup and a stacked one, for dark and light backgrounds.
