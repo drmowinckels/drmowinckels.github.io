@@ -91,7 +91,7 @@ Now, we need to talk about the slug.
 
 No, not slugs, but urls!
 
-{{< giphy id="5pUwbYWSX35GygAKTY" alt="A queasy-looking Ron Weasley from Harry Potter." >}}
+{{< giphy id="5pUwbYWSX35GygAKTY" alt="Ron Weasley from Harry Potter vomiting slugs into a bucket." >}}
 
 `/blog/2023/09-26-positconf-2023` is nice as a content naming scheme.
 Its organises subfolder by year, and still has the month and say as prefix, to sort nicely.
