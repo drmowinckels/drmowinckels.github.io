@@ -152,8 +152,10 @@ If so, it pulls out the image source, the alt text, and any separate caption, an
 
 The four branches handle the cases where:
 
-1.  **Both alt and caption exist and differ** --- emit `![alt](src "caption")`. Markdown's title attribute is the slot most Hugo render hooks pick up as the caption text, while the alt text in the brackets becomes the `alt` attribute.
-2.  **Only caption exists** --- use the caption as the alt text. (For Quarto's `hugo-md` output, this is the most common case, because the alt and caption tend to come out identical in the AST.)
+1.  **Both alt and caption exist and differ** --- emit `![alt](src "caption")`.
+    Markdown's title attribute is the slot most Hugo render hooks pick up as the caption text, while the alt text in the brackets becomes the `alt` attribute.
+2.  **Only caption exists** --- use the caption as the alt text.
+    (For Quarto's `hugo-md` output, this is the most common case, because the alt and caption tend to come out identical in the AST.)
 3.  **There's a title but no caption** --- preserve the title as the caption slot.
 4.  **Just alt** --- emit a plain `![alt](src)`.
 
@@ -251,10 +253,18 @@ For most posts, though, a single descriptive `fig-cap` is enough.
 
 There are a few reasons I think it's worth the small bit of setup:
 
-1.  **Consistency across image sources.** Once every figure goes through the same render hook, plot images and prose-embedded images get the same caption styling, lazy loading, srcset, and dark-mode behaviour. No "this image is from a code chunk and renders slightly differently" oddities.
-2.  **Clean diffs in your `index.md`.** When a Quarto render produces simple markdown image lines instead of multi-line HTML blocks, your generated markdown is easier to read and diff. Useful for catching unintended changes when re-rendering.
-3.  **Theme portability.** If you switch Hugo themes one day, the filter keeps working. Themes vary a lot in how they handle raw HTML figures, but virtually all of them support markdown image render hooks.
-4.  **It's tiny.** Fifteen-ish lines of Lua, one entry in `_quarto.yml`. Almost nothing to maintain.
+1.  **Consistency across image sources.**
+    Once every figure goes through the same render hook, plot images and prose-embedded images get the same caption styling, lazy loading, srcset, and dark-mode behaviour.
+    No "this image is from a code chunk and renders slightly differently" oddities.
+2.  **Clean diffs in your `index.md`.**
+    When a Quarto render produces simple markdown image lines instead of multi-line HTML blocks, your generated markdown is easier to read and diff.
+    Useful for catching unintended changes when re-rendering.
+3.  **Theme portability.**
+    If you switch Hugo themes one day, the filter keeps working.
+    Themes vary a lot in how they handle raw HTML figures, but virtually all of them support markdown image render hooks.
+4.  **It's tiny.**
+    Fifteen-ish lines of Lua, one entry in `_quarto.yml`.
+    Almost nothing to maintain.
 
 ## Where to grab the filter
 

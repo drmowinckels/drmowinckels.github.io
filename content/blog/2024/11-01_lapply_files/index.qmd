@@ -22,7 +22,7 @@ I've written about how to use [apply-functions](/blog/2022/lets-get-applying/) b
 Next on the list is how to use apply to read in multiple files without needing to loop to iterate over the files.
 
 Let me tell you, looking at my old scripts from my PhD I did this in a very very cumbersome way.
-To start exploring my journey of reading in files, we'll need some data files to work with. 
+To start exploring my journey of reading in files, we'll need some data files to work with.
 
 I'm not gonna explain the code too much, I hope the comments and naming will be fairly straight forward.
 The data is of an imaginary experiment on participants, where we have one data set (file) per participant.
@@ -54,7 +54,7 @@ generate_stimuli(c("red", "blue", "green", "orange"), sign = -1)
 ```
 
 
-Then I'm going to generate the mock response files. 
+Then I'm going to generate the mock response files.
 
 ```{r}
 #| eval: false
@@ -134,7 +134,7 @@ files <- list.files(here::here("content/blog/2024/11-01_lapply_files/data"), ful
 files
 ```
 
-Now, I'm also gonna input here that I am using base R's function to explore files I am looking for. 
+Now, I'm also gonna input here that I am using base R's function to explore files I am looking for.
 If you want a really nice and consistent interface towards the file system, you should really be looking into the [fs](https://fs.r-lib.org/) package.
 It has some dependencies, so if you struggle with that, like me, then it could be tricky, but it's an excellent package.
 I'm not going to go into that here, because frankly, Danielle Navarro has such an [excellent post](https://blog.djnavarro.net/posts/2024-10-06_fs/) on it that it would be completely redundant!
@@ -190,7 +190,7 @@ So this is very different.
 All the data is now in a _list_, where each data set is an element in the list.
 So we have a _list_ with 5 data.frames in them.
 Cool, but how do we combine them?
-Keeping to base R, we are going to use a function called `do.call`. 
+Keeping to base R, we are going to use a function called `do.call`.
 Now, I really struggle to explain `do.call` because it can do several things depending on what function you profide and what the list you give it is.
 In all honestly, the only scenario I can use the function is this exact one.
 How it works in my head is that it takes all the elements in the list you provide and applies the function you provide it to them all.
@@ -216,7 +216,7 @@ str(data)
 ```
 
 Here we did some magick straight in the `lapply`.
-Because I wasn't expecting to use the reading function that adds the source file in any other instance, so I defined it straight in the `lapply`. 
+Because I wasn't expecting to use the reading function that adds the source file in any other instance, so I defined it straight in the `lapply`.
 
 I think this code is so much more consise and clear than the for loop.
 I also found that it iterates faster through a large number of files.
@@ -235,10 +235,10 @@ data <- read_csv(files, id = "src") |>
 str(data)
 ```
 
-Look at that! 
+Look at that!
 So clean, so fast!
 It really is the absolutely best version in my opinion.
-But the `lapply` variation I find to be just as satisfying when I need it. 
+But the `lapply` variation I find to be just as satisfying when I need it.
 
 Do you have any particular hacks for reading in this type of data?
 

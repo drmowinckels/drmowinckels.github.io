@@ -21,9 +21,18 @@ description: Plot GAMMs in R using ggplot2. Learn to create GAMM models with mgc
 ---
 
 
-Here we go! Stepping into the world of blogging through R and blogdown! This is both super exciting and slightly scary, I have not really shared code online like I plan here before. But I guess we start somewhere. And we start with plotting.
+Here we go!
+Stepping into the world of blogging through R and blogdown!
+This is both super exciting and slightly scary, I have not really shared code online like I plan here before.
+But I guess we start somewhere.
+And we start with plotting.
 
-A co-worker was working on some generalized additive mixed models (GAMM) through the R package [mgcv](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf). The analyses work very well, and results were as expected. There were also some built in plotting functions for the gamm output in R. However, they were with base-r, and we all know base-r is not the most beautiful plotting application. Also, we have a need to a spaghetti plot in the background, as the whole point with a GAMM is that we have repeated data, and showing those in the background is very essential. **This** is not easily done in base-r.
+A co-worker was working on some generalized additive mixed models (GAMM) through the R package [mgcv](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf).
+The analyses work very well, and results were as expected.
+There were also some built in plotting functions for the gamm output in R.
+However, they were with base-r, and we all know base-r is not the most beautiful plotting application.
+Also, we have a need to a spaghetti plot in the background, as the whole point with a GAMM is that we have repeated data, and showing those in the background is very essential.
+**This** is not easily done in base-r.
 
 This is what we have
 
@@ -118,7 +127,11 @@ dat %>%
 
 ![Spaghetti plot of y against x2 with grey lines and points per participant and a blue loess smooth that peaks near x2 = 0.25 and then declines.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
-The data is not particularly well crafted, but it serves to make my point I believe. `geom_smooth` runs a loess model for prediction, which, given this data, makes a lot of sense. But it's not what I want, and it won't take into account the repeated measures. Let's go over to the gamm models. I'll omit gam, because you can easily get gams in ggplot by running:
+The data is not particularly well crafted, but it serves to make my point I believe.
+`geom_smooth` runs a loess model for prediction, which, given this data, makes a lot of sense.
+But it's not what I want, and it won't take into account the repeated measures.
+Let's go over to the gamm models.
+I'll omit gam, because you can easily get gams in ggplot by running:
 
 
 ```r
@@ -137,7 +150,9 @@ dat %>%
 
 but that's definately not what we want, despite the horrible data
 
-We could even give it a formula, which might look really nice. Not that the formula will read x and y in the formula as the 'x' and 'y' set in the `aes`. So don't give it the actual names of the column, use 'x' and 'y'.
+We could even give it a formula, which might look really nice.
+Not that the formula will read x and y in the formula as the 'x' and 'y' set in the `aes`.
+So don't give it the actual names of the column, use 'x' and 'y'.
 
 
 ```r
@@ -173,7 +188,11 @@ dat %>%
 
 ![The same spaghetti plot with no smooth line at all, because the GAM formula with a random effect fails inside geom_smooth.](index_files/figure-html/plotGam3-1.png)<!-- -->
 
-So, let's have a look at what we want to model. This particular example is compelx, because it is the complex that is hard to predict and plot. The simple ones will work with the above, provigin a formula directly to `geom_stat`. We're using three smoothing splines on three predictors in this model, and including two random intercepts. But we are really only interested in the `x2` smoothing spline, the others are just covariates of no interest.
+So, let's have a look at what we want to model.
+This particular example is compelx, because it is the complex that is hard to predict and plot.
+The simple ones will work with the above, provigin a formula directly to `geom_stat`.
+We're using three smoothing splines on three predictors in this model, and including two random intercepts.
+But we are really only interested in the `x2` smoothing spline, the others are just covariates of no interest.
 
 
 ```r
@@ -224,9 +243,15 @@ b$gam %>% summary()
 ##   Scale est. = 13.963    n = 400
 ```
 
-So I went googling, and in my frustration, there was very little help in what I found. `mgcv`'s gamm output is different from other analyses, as it gives a list containing an lme and gam model (which is really a GAMM model). So grabbing the smooth directly in ggplot will not work. Furthermore, we want one single smoothed predictor while still taking into account the rest of the predictors and covariates.
+So I went googling, and in my frustration, there was very little help in what I found.
+`mgcv`'s gamm output is different from other analyses, as it gives a list containing an lme and gam model (which is really a GAMM model).
+So grabbing the smooth directly in ggplot will not work.
+Furthermore, we want one single smoothed predictor while still taking into account the rest of the predictors and covariates.
 
-I even [posted something on stackoverflow](https://stackoverflow.com/questions/48907493/ggplot2-geom-ribbon-from-mgcvgamm/48907846?noredirect=1#comment85066362_48907846) (the example data is horrendous!), and the answer pointed me to `predict()`. So that' what I did, I tried running `predict()` on the gamm output, but the resulting output was not what I wanted. `predict()` predicts based on all the predictors and covariates, and so, we are not plotting the one smoothed predictor, but a jumble of predictors. The resulting 'smooth' it not pretty, and completely wrong. 
+I even [posted something on stackoverflow](https://stackoverflow.com/questions/48907493/ggplot2-geom-ribbon-from-mgcvgamm/48907846?noredirect=1#comment85066362_48907846) (the example data is horrendous!), and the answer pointed me to `predict()`.
+So that' what I did, I tried running `predict()` on the gamm output, but the resulting output was not what I wanted.
+`predict()` predicts based on all the predictors and covariates, and so, we are not plotting the one smoothed predictor, but a jumble of predictors.
+The resulting 'smooth' it not pretty, and completely wrong.
 
 
 ```r
@@ -243,15 +268,26 @@ dat %>%
 
 ![Spaghetti plot with a jagged blue line and red ribbon from predict() on the GAMM, zigzagging wildly instead of forming a smooth curve.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
-Now, there are packages to help do this. For instance, visreg has a gamm plotting function. However, [visreg](https://cran.r-project.org/web/packages/visreg/visreg.pdf) requires attached data, or each variable existing in the global environment. I don't like working with attached data, in my opinion in makes the workflow less transparent, and it's hard to debug issues. If you forget to detach the data, you can spend hours trying to figure out why things aren't working, without noticing that the attached data may be messing things up. 
+Now, there are packages to help do this.
+For instance, visreg has a gamm plotting function.
+However, [visreg](https://cran.r-project.org/web/packages/visreg/visreg.pdf) requires attached data, or each variable existing in the global environment.
+I don't like working with attached data, in my opinion in makes the workflow less transparent, and it's hard to debug issues.
+If you forget to detach the data, you can spend hours trying to figure out why things aren't working, without noticing that the attached data may be messing things up.
 
-What we need to do, is predict all the data, keeping the other covariates constant, while only varying the predictor of interest. Right-o. If you're good at simulating data etc, this might be easy for you. I'm pretty terrible at it (for lack of practise for sure).
+What we need to do, is predict all the data, keeping the other covariates constant, while only varying the predictor of interest.
+Right-o.
+If you're good at simulating data etc, this might be easy for you.
+I'm pretty terrible at it (for lack of practise for sure).
 
-After trying for several days, without managing to make the plot I wanted, I tweeted my frustration. 
+After trying for several days, without managing to make the plot I wanted, I tweeted my frustration.
 
-And to the rescue comes twitter, a useR pointed me to [itsadug](https://cran.r-project.org/web/packages/itsadug/index.html). The obscure package I just could not manage to find through all my googling. `itsadug` has a predict function, where you can specify which predictor you want to predict on. 
+And to the rescue comes twitter, a useR pointed me to [itsadug](https://cran.r-project.org/web/packages/itsadug/index.html).
+The obscure package I just could not manage to find through all my googling.
+`itsadug` has a predict function, where you can specify which predictor you want to predict on.
 
-If you give it the min, max and length of what you want to predict, it then generates data with all other predictors set to constants, for your convenient plotting. It was like magic, exactly what i was searching for. Now, I could plot what I wanted, just like I wanted it!
+If you give it the min, max and length of what you want to predict, it then generates data with all other predictors set to constants, for your convenient plotting.
+It was like magic, exactly what i was searching for.
+Now, I could plot what I wanted, just like I wanted it!
 
 
 ```r
@@ -310,7 +346,10 @@ dat %>%
 ![Spaghetti plot with a smooth green GAMM prediction and confidence band for x2 from itsadug, peaking near 0.25 and levelling off after 0.5.](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
 
 
-That's looking much nicer! Hurrah! I also made a convenience function for my self, to make the predicted data. This would only work for other numeric predictors, and it's not particularly pretty coding, as it's using ugly eval parsing, but that's how I got it working for me.
+That's looking much nicer!
+Hurrah!
+I also made a convenience function for my self, to make the predicted data.
+This would only work for other numeric predictors, and it's not particularly pretty coding, as it's using ugly eval parsing, but that's how I got it working for me.
 
 
 ```r
@@ -349,7 +388,9 @@ dat %>%
 
 ![The same spaghetti plot and green GAMM prediction for x2, now made with the custom GammPredData helper function, identical to the previous plot.](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
 
-You might want to grab each predictor and plot them? That can be done also, and I'll use a combination of `apply`'es to do so, for convenience. I love apply'es...
+You might want to grab each predictor and plot them?
+That can be done also, and I'll use a combination of `apply`'es to do so, for convenience.
+I love apply'es...
 
 
 
@@ -440,6 +481,7 @@ dat2 %>%
 
 ![Four facets, one per predictor x0 to x3, each a spaghetti plot with a coloured GAMM fit: x0 and x3 nearly flat, x1 rising steadily, x2 peaking near 0.25.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
-And that is it. My first blogpost, and I hope it is to some help. 
+And that is it.
+My first blogpost, and I hope it is to some help.
 
 Happy International Woman's day!

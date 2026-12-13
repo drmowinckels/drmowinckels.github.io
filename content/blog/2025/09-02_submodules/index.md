@@ -59,7 +59,8 @@ I was setting up my site with [blogdown](https://pkgs.rstudio.com/blogdown/), wh
 They are a specialized implementation of Go modules.  
 
 
-1.  **Dependency Management**: Hugo modules simplify the process of managing dependencies like themes and components, automatically handling updates and version control. Modules can specify precise versions, ensuring stability and minimizing issues related to updates.
+1.  **Dependency Management**: Hugo modules simplify the process of managing dependencies like themes and components, automatically handling updates and version control.
+    Modules can specify precise versions, ensuring stability and minimizing issues related to updates.
 1.  **Flexible Configuration**: Modules can be customized in your website's configuration (for instance `config.toml`).  
 1.  **Lazy Loading**: Only necessary parts of modules are fetched, optimizing build times and resource usage.
 
@@ -158,11 +159,13 @@ The key advantage is that Hugo handles all the downloading, version tracking, an
 
 ### Implementing Hugo Modules in Your Project
 
-Incorporating Hugo modules into your workflow can significantly enhance your site's modularity and maintainability. Here's how to get started:
+Incorporating Hugo modules into your workflow can significantly enhance your site's modularity and maintainability.
+Here's how to get started:
 
 #### Setting Up Hugo Modules
 
-1.  **Enable Modules in Your Project**: Start by setting up Hugo modules in your `config.toml` (or `config.yaml`). Here's an example of adding a theme module:
+1.  **Enable Modules in Your Project**: Start by setting up Hugo modules in your `config.toml` (or `config.yaml`).
+    Here's an example of adding a theme module:
 
 ``` toml
 [module]
@@ -194,8 +197,7 @@ hugo mod get -u
 
 2.  **Nested Modules**: Hugo allows nested module imports, enabling hierarchical organization of dependencies for complex sites.
 
-While Hugo modules are a powerful feature that enhances the modularity and maintainability of Hugo sites,
-I never really got the hang of them, and I found them a bit cumbersome to work with.
+While Hugo modules are a powerful feature that enhances the modularity and maintainability of Hugo sites, I never really got the hang of them, and I found them a bit cumbersome to work with.
 I didn't really understand how they work and so I never really used them to their full potential.
 
 When I started working on making my own custom theme, I had no idea how to set it up with Hugo modules.

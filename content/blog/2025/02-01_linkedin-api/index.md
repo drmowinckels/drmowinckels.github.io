@@ -21,9 +21,9 @@ description: "Master LinkedIn API in R with my detailed guide on authentication,
 _This post has been featured in Chris Brownlie's [This week in R](https://www.linkedin.com/posts/cnbrownlie_rstats-programming-news-activity-7293576879184236544-GhW8?utm_source=share&utm_medium=member_desktop&rcm=ACoAABNDt20BP2SReTkJa8gH1-ZOkiYBysNsgPc)_
 
 So I've had several posts past year about using [httr2](https://httr2.r-lib.org/) in R to connect to various API's, like [Zenodo](/blog/2024/fair-blog).
-In that journey, I have been trying to get things working with LinkedIn too, which is one of the three social-media type platforms I use to communicate. 
+In that journey, I have been trying to get things working with LinkedIn too, which is one of the three social-media type platforms I use to communicate.
 In that quest, there has been... much frustration.
-I feel like I am becoming more and more comfortable with API's, both from R and from the shell. 
+I feel like I am becoming more and more comfortable with API's, both from R and from the shell.
 But LinkedIn had me thoroughly confused.
 The documentation was hard to grasp and navigate.
 The process was extremely obscure and I just could not _GET it_.
@@ -33,7 +33,7 @@ I can't tell you how happy I was when I finally got that test post to LinkedIn t
 That being said, those five months means extremely sporadic trying given [my current health status](/blog/2025/the-difficult-year), but still.
 
 In this post I want to lay out the process I use as a _person_ to post to LinkedIn through their API.
-I want to make sure this is very clear, as a _person_, not as a person on behalf of an organisation (which part of the confusion in this process stemmed from). 
+I want to make sure this is very clear, as a _person_, not as a person on behalf of an organisation (which part of the confusion in this process stemmed from).
 
 ## Getting LinkedIn API access
 
@@ -43,7 +43,7 @@ Here, you should be able to log in with your LinkedIn credentials, or already be
 
 ![LinkedIn Developers portal menu with Products, Docs and tools, Resources, Legal and My apps.](images/li_dev.png)
 
-There's a lot of information you can access from this page, like docs etc. 
+There's a lot of information you can access from this page, like docs etc.
 
 ## Creating an authentication client
 
@@ -52,13 +52,14 @@ Unlike other API's we've dealth with before, this API requires a somewhat more c
 
 ![LinkedIn Developers My apps page with a Create app button.](images/li_app_create.png)
 
-When creating an app, there are quite some things that need to be specified. 
+When creating an app, there are quite some things that need to be specified.
 I've made an app so many times to get things right!
 So let's walk through it!
 
 ![LinkedIn Create an app form with fields for app name, LinkedIn Company Page, privacy policy URL and an app logo upload.](images/li_app_setup.png)
 
-**App name**: simple enough, it needs a name. This can be anything you want.
+**App name**: simple enough, it needs a name.
+This can be anything you want.
 
 **LinkedIn Page**: this is confusing and so weird.
 
@@ -70,11 +71,12 @@ Once that was made, I could associate that page with my app, and things seemed t
 
 **Privacy policy URL** not required, and if you are using it for yourself, totally not needed.
 
-**App logo** self explanatory, I think. I'm mostly surprised its required!
+**App logo** self explanatory, I think.
+I'm mostly surprised its required!
 
 ![Settings tab of the drmowinckels-gha LinkedIn app, showing the verified Dr. Mowinckel's company page, app name, privacy policy URL and an M logo.](images/li_app_settings.png)
 
-Once those settings are done, you will have an app you can use to access the LinkedIn API through. 
+Once those settings are done, you will have an app you can use to access the LinkedIn API through.
 You will get information about your "Client" inside the App page, which will look like something as the above.
 
 But wait, there are still things that need to be set before we can actually use it.
@@ -92,10 +94,9 @@ In the "Products" tab, you will find various services you can add to your app.
 My main problem getting started with the API was from the lack of the correct products associated with my app.
 Not that this is information that is easy to find, the docs in general are super difficult to navigate, in my opinion.
 
-The different products give you access to different API endpoints,
-meaning if you don't have the correct products, you won't have access to the API as expected.
+The different products give you access to different API endpoints, meaning if you don't have the correct products, you won't have access to the API as expected.
 
-I quickly and easily added the "Share on LinkedIn" Product, which has the endpoints for adding posts, videos, images etc. 
+I quickly and easily added the "Share on LinkedIn" Product, which has the endpoints for adding posts, videos, images etc.
 And for a _very long time_ this was the only product I had, and you will realise during this post that that was at the core of my issues.
 
 ## Getting an access token
@@ -230,8 +231,7 @@ So I made a new app, so I could give it a go.
 
 ![Community Management API product in the LinkedIn app, marked Access denied.](images/li_app_products_community.png)
 
-It was denied because I am, in fact, not a community :P
-To get this product you need to have a legally registered entity, and since I don't have that, I had no success.
+It was denied because I am, in fact, not a community :P To get this product you need to have a legally registered entity, and since I don't have that, I had no success.
 Back to figuring out what was happening.
 
 I started looking at [Jon's code](https://github.com/rfordatascience/ttpost/blob/main/helpers-linkedin.R#L11-L12) and noticed a section talking about refreshing the refresh token.
@@ -241,22 +241,21 @@ I went to that link, and did indeed get a token!
 But it looked suspiciously like the token I got from Steffi's oauth client approach, and there was no mention of a refresh token anywhere.
 
 I also noticed I could only get a single "scope", which dictates what type of permissions (endpoints) I could access.
-While both Steffi and Jon listed a whole bunch (`r_basicprofile`, `r_emailaddress`, `r_liteprofile`, `r_member_social`, `r_organization_social`, `w_member_social`, `w_organization_social`), I had a single one
-`w_member_social`.
+While both Steffi and Jon listed a whole bunch (`r_basicprofile`, `r_emailaddress`, `r_liteprofile`, `r_member_social`, `r_organization_social`, `w_member_social`, `w_organization_social`), I had a single one `w_member_social`.
 
 ![Token scope checkbox for w_member_social, which allows creating, modifying and deleting posts, comments and reactions.](images/li_token_scope.png)
 
 It was eady enough to understand that the `organization` ones where not for me, but that still left things like `r_basicprofile`, `r_emailaddress`, `r_liteprofile`, `r_member_social`, I'm sure those are nexessary for something?
 I set it aside for now, to continue testing things (that was, in hind-sight, not a great idea).
 
-I had a token, and some code. 
+I had a token, and some code.
 I wanted to test.
 Maybe I could use the access token as a refresh token?
 Worth trying.
 
 ## Getting information from the API
 
-I needed information about myself, because to post to LinkedIn, you need to know your so called [urn](https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/urns) which is a type of user identifier. 
+I needed information about myself, because to post to LinkedIn, you need to know your so called [urn](https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/urns) which is a type of user identifier.
 
 Steffi had some [code](https://github.com/ropensci-org/promoutils/blob/main/R/linkedin.R#L90-L111) to get this information, so I thought that would be a good thing to try out.
 It did not work.
@@ -370,7 +369,7 @@ li_urn_me()
 [1] "urn:li:person:[myurn]"
 ```
 
-Finally returned my urn! 
+Finally returned my urn!
 HUZZAH!
 
 ✅ I have API access  
@@ -449,7 +448,7 @@ li_req <- function(endpoint_version = Sys.getenv("LI_ENDPOINT")){
 ```
 
 And finally, we come to the code that will actually post the content!
-And again, this mix of Steffi and Jon's code. 
+And again, this mix of Steffi and Jon's code.
 There is so much going on in this call to make the post, I'm so happy I didn't have to figure it all out on my own.
 
 ```r
@@ -638,8 +637,7 @@ li_post_write <- function(author, text, image = NULL, image_alt = "") {
 }
 ```
 
-After this, I can now finally add linkedIn to my [announce script](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/scripts/announce.R) on GitHub actions, 
-and hopefully I will now have a fully automated pipeline for announcing my posts on bluesky, mastodon, linkedin and as a newsletter!
+After this, I can now finally add linkedIn to my [announce script](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/scripts/announce.R) on GitHub actions, and hopefully I will now have a fully automated pipeline for announcing my posts on bluesky, mastodon, linkedin and as a newsletter!
 
 Neat-O!
 

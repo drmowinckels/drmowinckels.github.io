@@ -24,7 +24,7 @@ Reading her [August newsletter](https://heidiseibold.ck.page/posts/making-my-new
 Reading her [August newsletter](https://heidiseibold.ck.page/posts/making-my-newsletter-fair) about making it FAIR was really an eye-opener about my own content and archiving it.
 I know there are old links to my posts that are broken.
 I have used Hugo's internal way of making sure this does not happen, but this needs me to actually remember all links I might have used...
-I might not have detected all the broken links. 
+I might not have detected all the broken links.
 And, I might change my home-page url at some point, and that will be really hard to do anything about.
 
 ![FAIR data wheel](images/fair.png)
@@ -56,14 +56,14 @@ The run-down of my approach is
 
 There are some reasons my approach ended up differently than Heidi's.
 Firstly, since I primarily use GitHub, it made sense staying there.
-I never really liked Jekyll, but Hugo does the same purpose for what we are talking about here (mostly). 
+I never really liked Jekyll, but Hugo does the same purpose for what we are talking about here (mostly).
 While Rogue Scholar seems like a very excellent resource, it was not something I could ultimately use unless I changed how my Hugo website creates RSS feeds.
 Rogue scholar requires that the _entire content_ of the post is in the RSS feed.
-Hugo, by default, will make a minimal RSS feed with just some simple meta-data on title, author, date, link and summary of the content. 
-While I am fully able to adapt the Hugo template to what Rogue Scholar requires, I did not like this idea. 
+Hugo, by default, will make a minimal RSS feed with just some simple meta-data on title, author, date, link and summary of the content.
+While I am fully able to adapt the Hugo template to what Rogue Scholar requires, I did not like this idea.
 That RSS feed will just be a monster of a thing, so I descided to explore other avenues.
 
-For this process we are going to need 3 packages: httr2 to access the Zenodo API, yaml to extract metadata for Zenodo from the markdown frontmatter, and Quarto to generate pdf's of the content for archiving. 
+For this process we are going to need 3 packages: httr2 to access the Zenodo API, yaml to extract metadata for Zenodo from the markdown frontmatter, and Quarto to generate pdf's of the content for archiving.
 My first attempts I archived the pure markdown content, but this did not go so well, as it did not display content output etc and looked messy.
 While the pdf's are not perfect, they at least contain the most important aspects of the posts in a much better way than did the markdown data alone.
 
@@ -106,14 +106,14 @@ posts <- list.files(
 ```
 
 The most difficult part here is the pattern matching.
-This is something called [regular expression](https://omni.wikiwand.com/en/articles/Regular_expression) (regexp for short) and can be really tricky. 
+This is something called [regular expression](https://omni.wikiwand.com/en/articles/Regular_expression) (regexp for short) and can be really tricky.
 In this case, I'm looking for files inside directories that are called `index.md` and nothing else.
 I also have some files called `_index.md` (its a Hugo section file), and these are not blogposts for archiving.
 But the regexp is specific enough here that those files will not be listed.
 
 ### Extracting metadata from frontmatter
 
-To start off a Zenodo archive, we'll need to have some metadata about what we are archiving. 
+To start off a Zenodo archive, we'll need to have some metadata about what we are archiving.
 This metadata we will capture from the yaml frontmatter of the markdown files.
 
 ```r
@@ -242,14 +242,14 @@ Submitting the markdown would mean also submitting all the extra files needed (i
 I didn't really like the idea of that.
 Additionally, it meant that the file on Zenodo would it self not actually show all the content (just relative paths to images etc).
 
-So, the next bit is all about rendering the content to pdf, so that it can be easily read on Zenodo it self. 
+So, the next bit is all about rendering the content to pdf, so that it can be easily read on Zenodo it self.
 A pdf will necessarily include all the images etc that are needed, so that the content should be understandable without any extra files needed.
 
 To do this, I'm going to use [Quarto](https://quarto.org/) as it renders Rmd and qmd nicely to pdf.
 Again, I needed a couple of attempts to get it working as I wanted, as my first idea was to use Quarto's typst format, to render to pdf without needing a LaTeX compiler to do so.
 Since my idea is to have GitHub actions do this for me, not having to install LaTeX would make the process faster.
 
-However, I found that images were not being resized nicely to fit the pdf-pages with typst. 
+However, I found that images were not being resized nicely to fit the pdf-pages with typst.
 So you could not see all my content as you'd need this way.
 This was very unfortunate, and meant I had to switch to the standard latex-to-pdf formatting.
 
@@ -284,8 +284,7 @@ render_status <- tryCatch({
 render_status
 ```
 
-The pdf is rendering and returning `TRUE`,
-so, my `tryCatch` is doing exactly what I want. 
+The pdf is rendering and returning `TRUE`, so, my `tryCatch` is doing exactly what I want.
 This is important when we create a full pipeline, so that we can abort the process if the pdf is not being generated.
 
 Now that all the meta-data and the content pdf we need to initiate an archive is ready in our list, we need to start talking to Zenodo.
@@ -302,12 +301,12 @@ zenodo_api_endpoint <- "https://zenodo.org/api/deposit/depositions"
 zenodo_api_token <- Sys.getenv("ZENODO_API_TOKEN")
 ```
 
-The Zenodo api endpoint is where you connect to all the funcionality of Zenodo you can access programatically. 
+The Zenodo api endpoint is where you connect to all the funcionality of Zenodo you can access programatically.
 This is the base URL for any other URL we will construct.
 
-The `ZENODO_API_TOKEN` is a token you can grab from your Zenodo profile that allows you to use their API by authenticating you. 
+The `ZENODO_API_TOKEN` is a token you can grab from your Zenodo profile that allows you to use their API by authenticating you.
 I have this stored in my `.Renviron` file, which I **do not** commit to git.
-Now, make **very sure** you do not commit a plain-text file with an API token in it to git, as it exposes your personal token to the world. 
+Now, make **very sure** you do not commit a plain-text file with an API token in it to git, as it exposes your personal token to the world.
 It's like telling people your credit card number, anyone can use it, and you don't want that.
 In stead, we add this token also in the [Secrets section](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) of Github settings for the repository in question, and the script will be able to pick it up from there.
 
@@ -321,10 +320,9 @@ There are (usually) three main parts of most queries to API's,
 1. something we sent to the API (the body)
 
 In {httr2} this process is done through a series of steps that we usually will pipe into each other like below.
-Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs,
-and then we add the Zenodo meta-data to the body of the request.
+Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs, and then we add the Zenodo meta-data to the body of the request.
 
-Once our request looks like we want to, we finish with `performing` the request. 
+Once our request looks like we want to, we finish with `performing` the request.
 Notice how all these functions start with the `req_` prefix, indicating that these are functions to building a request.
 Soon, we will see the other part of the {httr2} functions, which are the response `resp_` functions for dealing with the responses from the API.
 
@@ -415,7 +413,7 @@ deposition
 ```
 
 Lots and lots and lots of information there.
-Just for future reference, this is all a deposition I have deleted, I'm just using it for an example here. 
+Just for future reference, this is all a deposition I have deleted, I'm just using it for an example here.
 As part of the deposition response, there are lots of links, of those links there is a `bucket` we can upload files to.
 This time, we will build a request using the URL from the deposition, addint the file name we want to create as an extra path argument to the url, which is what Zenodo uses to create new files.
 We need to provide our token as before, and provide the actual file we want to upload with `req_body_file`.
@@ -423,7 +421,7 @@ I did this for so many attempts and could not get the API to accept my request.
 
 I turned to the rOpenSci folks for help, I can always trust someone in there has tried what I'm trying before.
 The last piece of the puzzle was switching to the `PUT` curl method, rather than the default `POST` method.
-I had been looking at the curl commands needed as stated on the Zenodo docs, and just completely missed the fact that it was a `PUT` method rather than a `POST` method. 
+I had been looking at the curl commands needed as stated on the Zenodo docs, and just completely missed the fact that it was a `PUT` method rather than a `POST` method.
 
 ```r
 # Upload the pdf file
@@ -436,15 +434,16 @@ upload_response <- request(deposition$links$bucket) |>
 ```
 
 We are looking for another positive result of that, like a 201 again.
-Once we have that, our last piece for httr2 code is to actually publish the archive. 
+Once we have that, our last piece for httr2 code is to actually publish the archive.
 Everything we have done untill now can still be undone.
 Meaning we can delete the entire archive, because it has not been published yet.
 Once we publish though, we have a DOI, which is persistent and we can't take it back.
 Something I am painfullly aware of in that I have a post that was published twice under two different DOIs as I was working on the pipeline.
 
-I feel silly that happened, but now that it's done it's done. I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
+I feel silly that happened, but now that it's done it's done.
+I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
 
-Ok, back to the process. 
+Ok, back to the process.
 We want to actually publish the results.
 
 ```r
@@ -463,7 +462,7 @@ This time, we want a `202` response from the server, indicating that the deposit
 ### Adding the DOI to the post yaml
 
 The very last thing we are doing, is adding the doi to the post yaml frontmatter.
-We want to make sure we know which posts have a DOI, and what that DOI is. 
+We want to make sure we know which posts have a DOI, and what that DOI is.
 Let's face it, I will forget.
 I also have a section on my blog about citing information, and I want the DOI to be shown there.
 
@@ -498,7 +497,7 @@ writeLines(post_content, post)
 Just to have it clearly, I'm adding the entire pipeline here.
 There are some things here that are different from what I've shown so far, that is because as the pipeline is made, I also needed to make sure that it aborts when needed, i.e. when things are not right.
 
-The best way to do this, is to make sure your critical parts are in a function. 
+The best way to do this, is to make sure your critical parts are in a function.
 There is no way to abort a `script` in R (that I know of), but we can error inside a function.
 So, my approach is to put the entire process of submitting to Zenodo in a function, so I can abort if the status codes returned from the API are not what I am after.
 
@@ -716,9 +715,9 @@ That is the entire process.
 Now, I just need to have it working on GitHub Actions, which I won't be able to truly test before this post goes live.
 Wish me luck!!
 
-I'm happy now that I can archive all my posts in perpetuity like this, making it easier for people in the future to find them again even if my website goes down. 
+I'm happy now that I can archive all my posts in perpetuity like this, making it easier for people in the future to find them again even if my website goes down.
 I don't know how useful they will be for long, but they are there at least!
-Also, they are not possible to find through other means than just search engines like google. 
+Also, they are not possible to find through other means than just search engines like google.
 Being archived on a platform that is for science output of various types means more people may be able to find them.
 
 ## Newsletter

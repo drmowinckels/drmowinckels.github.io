@@ -23,12 +23,13 @@ dk_atlas <- dplyr::filter(dk_atlas, hemi == "left", surf == "inflated")
 source(here::here("R/add_widget.R"))
 ```
 
-When you work with neuroimaging data like I do, you often find your self swapping back and forth between R and the imaging software of your choise. 
+When you work with neuroimaging data like I do, you often find your self swapping back and forth between R and the imaging software of your choise.
 For me, that is usually [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) or [Freesurfer](https://surfer.nmr.mgh.harvard.edu/).
-Since the resolution of the brain we have is quite large and 3 dimensional, we often reduce the data to segments that meaningfully go together. 
-For instance, areas of the brain that control language or visual processing, or areas of the brain with similar structural properties. 
-If you have worked with Freesurfer, the Desikan Killany coortical atlas (aparc) is likely well known to you. 
-This is an atlas that consist of 36 segments, which are well-defined ([Automatically Parcellating the Human Cerebral Cortex](https://surfer.nmr.mgh.harvard.edu/ftp/articles/fischl04-parcellation.pdf), Fischl et al., (2004). Cerebral Cortex, 14:11-22.) 
+Since the resolution of the brain we have is quite large and 3 dimensional, we often reduce the data to segments that meaningfully go together.
+For instance, areas of the brain that control language or visual processing, or areas of the brain with similar structural properties.
+If you have worked with Freesurfer, the Desikan Killany coortical atlas (aparc) is likely well known to you.
+This is an atlas that consist of 36 segments, which are well-defined ([Automatically Parcellating the Human Cerebral Cortex](https://surfer.nmr.mgh.harvard.edu/ftp/articles/fischl04-parcellation.pdf), Fischl et al., (2004).
+Cerebral Cortex, 14:11-22.)
 
 ```{r, echo = FALSE, fig.alt = c("FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, lateral view, each region in its own colour.", "FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, medial view, each region in its own colour.")}
 knitr::include_graphics(c(
@@ -37,7 +38,7 @@ knitr::include_graphics(c(
 ```
 
 Since the brain is full of sulci (grooves), we often inflate the brain surface so we can more clearly see the entire brain.
-This is what is shown  above. 
+This is what is shown  above.
 For those who have followed some of my posts, you might recognise this image to be similar to the default image from our [ggseg](https://lcbc-uio.github.io/ggseg/) package.
 
 ```{r "featured", fig.alt = "ggseg plot of the Desikan-Killiany atlas: lateral and medial views of the left and right hemispheres, each region filled with its own colour and outlined in black."}
@@ -68,17 +69,17 @@ add_widget(p, "ggseg_1", title = "Interactive 3D plotly brain plot of the Desika
 
 That is some nerdy fun!
 
-But getting to the point of having this data was quite some road. 
-And I'd like to share that road with you now. 
-This entire pipeline is made into a function in our companion package [ggsegExtra](https://lcbc-uio.github.io/ggsegExtra/), the `aparc_2_mesh()` function. 
+But getting to the point of having this data was quite some road.
+And I'd like to share that road with you now.
+This entire pipeline is made into a function in our companion package [ggsegExtra](https://lcbc-uio.github.io/ggsegExtra/), the `aparc_2_mesh()` function.
 
 ## Making Freesurfer files into plotly mesh files.
-First step in this journey, was to take a binary file type that exists in Freesurfer called an annotation file (`annot`). 
-The `annot` file contains information about the segments of the atlas, their colours etc. 
-I had never worked with binary files before, and if is was not for the fact that I had some early PhD days where I did do some Matlab scripting, I'd likely not get any further. 
-Luckily, I was able to decompose Freesurfer's own matlab script reading this binary file, and translate it into R. 
-The result can be seen [here](https://github.com/muschellij2/freesurfer/blob/master/R/read_annotation.R) in the R package [freesurfer](https://github.com/muschellij2/freesurfer) by [John Muschelli](https://github.com/muschellij2). 
-This was the first time I contributed a real piece of code to another persons package, and John has graciously added me to the list of authors for it. 
+First step in this journey, was to take a binary file type that exists in Freesurfer called an annotation file (`annot`).
+The `annot` file contains information about the segments of the atlas, their colours etc.
+I had never worked with binary files before, and if is was not for the fact that I had some early PhD days where I did do some Matlab scripting, I'd likely not get any further.
+Luckily, I was able to decompose Freesurfer's own matlab script reading this binary file, and translate it into R.
+The result can be seen [here](https://github.com/muschellij2/freesurfer/blob/master/R/read_annotation.R) in the R package [freesurfer](https://github.com/muschellij2/freesurfer) by [John Muschelli](https://github.com/muschellij2).
+This was the first time I contributed a real piece of code to another persons package, and John has graciously added me to the list of authors for it.
 This makes me quite stoked!
 
 The function resturns a list of three things:  
@@ -94,7 +95,7 @@ dk_annot <- freesurfer::read_annotation(annot_file)
 str(dk_annot)
 ```
 
-This data we will need to create brain segments per row in the data.frame returned. 
+This data we will need to create brain segments per row in the data.frame returned.
 Since R is more happy with hexidecimal colour codes, we can go ahead and turn RGB to hex
 
 ```{r}
@@ -106,10 +107,10 @@ dk_annot$colortable <- mutate(dk_annot$colortable,
 as_tibble(dk_annot$colortable) 
 ```
 
-Next step is to convert the annotation file to what [Anderson Winkler](https://brainder.org/) so astoutly has called `data-per-vertex` file, or a `dpv` for short. 
+Next step is to convert the annotation file to what [Anderson Winkler](https://brainder.org/) so astoutly has called `data-per-vertex` file, or a `dpv` for short.
 This is technically an `ascii` file.
-This is what we will use to combine all vertices into triangular meshes for 3d rendering. 
-For this I made a function called `ggsegExtra::annot2dpv` for simplicity. 
+This is what we will use to combine all vertices into triangular meshes for 3d rendering.
+For this I made a function called `ggsegExtra::annot2dpv` for simplicity.
 What is does is map the labels from the annotation file, restructure the labels  so that we get a matrix with 5 columns.
 
 ```{r}
@@ -122,7 +123,7 @@ The format tok me a while to understand, but it has two main parts:
 1. is X number of rows with information of the _face_ of the triangle (i.e. the surface area between three points)  
 2. is Y number of rows with information about the _vertices_ for the triangles (i.e. the three connecting dots)  
 
-Now that we have mapping of vertices and faces, we also need a surface to project on to. 
+Now that we have mapping of vertices and faces, we also need a surface to project on to.
 In Freesurfer, we have quite some surfaces to choose from, but we will go with inflated for now, and use the left hemisphere (`lh`).
 This file we also need to convert into an ascii file, with the convenient `surf3asc()` function we made.
 
@@ -148,23 +149,24 @@ Albeit in a strange angle, there it is!
 
 ![screenshot of ply file in Finder](ply_ss.png)
 
-The next step is to project the colours from the regions we know of, onto the currently white faces of the meshes. 
-This, is easier said than done. 
-While I would have loved to do this on a face-by-face way, I have yet to find a way to do so. 
-The only way I know how to do this next step, and by no means truly understand what is happening, is by scouring through Anderson Winklers [areal scripts](https://github.com/andersonwinkler/areal). 
-He does seem to have a graps of face-mapping though, so I'm preparing to contact him to learn more about it. 
+The next step is to project the colours from the regions we know of, onto the currently white faces of the meshes.
+This, is easier said than done.
+While I would have loved to do this on a face-by-face way, I have yet to find a way to do so.
+The only way I know how to do this next step, and by no means truly understand what is happening, is by scouring through Anderson Winklers [areal scripts](https://github.com/andersonwinkler/areal).
+He does seem to have a graps of face-mapping though, so I'm preparing to contact him to learn more about it.
 
-This next step, will split the `.ply` file into several `.ply` files based on the information in the labels we previously made. 
-The function `surfsplit()` is a doozy, and while it works, I can confidently say I dont know why. 
-It is a piece of magic Anderson made, that I translated to R. 
-I sat for several days with R and Matlab side by side, carefully making sure I was getting the same output for the functions. 
-It was fun and gruelling at the same time. 
-This function is so very specifically tailored to work within the overarching pipeline, that I have not made it an exported function. 
-It works only internally. 
+This next step, will split the `.ply` file into several `.ply` files based on the information in the labels we previously made.
+The function `surfsplit()` is a doozy, and while it works, I can confidently say I dont know why.
+It is a piece of magic Anderson made, that I translated to R.
+I sat for several days with R and Matlab side by side, carefully making sure I was getting the same output for the functions.
+It was fun and gruelling at the same time.
+This function is so very specifically tailored to work within the overarching pipeline, that I have not made it an exported function.
+It works only internally.
 
-Sorry about that! But it really is such a piece I think not alot of people will find it particularly interesting. 
+Sorry about that!
+But it really is such a piece I think not alot of people will find it particularly interesting.
 
-Once all .ply files are generated, all of them are collected in R using a nested data.frame. 
+Once all .ply files are generated, all of them are collected in R using a nested data.frame.
 
 Running the entire pipeline, selecting the subject `fsaverage5`, right hemisphere, on an inflasted surface, for the `aparc`(Desikan Killany) atlas.
 
@@ -223,8 +225,7 @@ p
 add_widget(p, "ggseg_2", title = "Interactive 3D plotly mesh of the right hemisphere Desikan-Killiany regions, built from the converted FreeSurfer annotation")
 ```
 
-This tok me well over a week to pan out. :)
-The translations of Andersons' scripts, the trying desperately to be able to map the faces to colour without splitting up into multiple `.ply`s. 
+This tok me well over a week to pan out. :) The translations of Andersons' scripts, the trying desperately to be able to map the faces to colour without splitting up into multiple `.ply`s.
 I learned so much, and it was really a fun challenge!
 
 I hope the function to make the atlas is easy enough for you who need it, and that you will be able to create your own atlases compatible with ggseg3d!

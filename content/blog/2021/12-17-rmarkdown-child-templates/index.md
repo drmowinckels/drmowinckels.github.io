@@ -48,7 +48,8 @@ First off, we will make an Rmd file, by going to File -&gt; New file -&gt; Rmark
 
 ![Image of the RStudio UI showing how to create a new Rmarkdown file](main_pdf.png)
 
-Now we have a main document to create from. This is the document where we will call on other rmarkdown templates to be added.
+Now we have a main document to create from.
+This is the document where we will call on other rmarkdown templates to be added.
 
 I deleted everything in the [main document](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/main-document.Rmd) (we could have just created an empty one in the step before also).
 
@@ -119,7 +120,8 @@ penguins %>%
 We did quite a lot here, and I for once don’t intend on digging into the details of what I did.
 You can read lots about [pivoting](https://tidyr.tidyverse.org/articles/pivot.html#longer-2) on the tidyverse pages.
 
-ok. SO we now have an overall plot and table for all the penguins.
+ok.
+SO we now have an overall plot and table for all the penguins.
 But say I want to have one section for each of the three penguins species.
 And lets forget about grouping data and making colours in the plots to easily see the species.
 We want, one chapter per penguin species.
@@ -197,7 +199,9 @@ By using the `envir` option in the function, we can provide the species designat
 
 In your main document, add the below code, which creates a new environment, adds an object `species` with the string “Adelie” in it, knits the child document and saves the output to an object in the main document, an then prints the output into the main document.
 
-**NOTE** notice how the code chunk in the main document has `results = 'asis'` specified. This is important. Knitr will create the markdown needed to create the pdf, so the output of the code chunk is actually markdown that we want to be knitted to latex then pdf.
+**NOTE** notice how the code chunk in the main document has `results = 'asis'` specified.
+This is important.
+Knitr will create the markdown needed to create the pdf, so the output of the code chunk is actually markdown that we want to be knitted to latex then pdf.
 
 ```` md
 ```{r, results = 'asis'}

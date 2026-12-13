@@ -59,7 +59,8 @@ She had a post on mastodon with a custom startup message, and I was like, "I nee
 
 ## The user `.Rprofile`
 
-The way to customise this is through the `.Rprofile` file. This file is a script that is run every time you start R.
+The way to customise this is through the `.Rprofile` file.
+This file is a script that is run every time you start R.
 It can be used to set up your environment, load packages, and do whatever you want to do every time you start R.
 
 > Be cautious!
@@ -112,7 +113,8 @@ Which is super convenient, and saves me a lot of time.
 
 ## Your daily praise.
 
-But that was not the fun customisation I was talking about. That was just a useful customisation.
+But that was not the fun customisation I was talking about.
+That was just a useful customisation.
 
 Let us maybe have a little praise every time we start R!
 Days can be long and hard, and a little praise can go a long way.
@@ -126,7 +128,9 @@ praise::praise()
 
     [1] "You are sublime!"
 
-See? Isn't that nice? And it will be a different phrase every time you start R, it's a nice little boost.
+See?
+Isn't that nice?
+And it will be a different phrase every time you start R, it's a nice little boost.
 
 To make this happen, we can add the following code to our `.Rprofile` file.
 
@@ -382,7 +386,8 @@ lapply(colour, cli::make_ansi_style) |>
 
 <img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-17.svg" alt="A long purple colour bar followed by a list of ten NULL values" width="768" />
 
-The colourbar looks great. But all those NULLs, Ack!
+The colourbar looks great.
+But all those NULLs, Ack!
 We can use `invisible` to suppress the output of the `cat` function.
 
 ``` r

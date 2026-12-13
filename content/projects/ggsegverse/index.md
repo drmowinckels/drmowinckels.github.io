@@ -57,7 +57,10 @@ There is also an experimental Python port, [ggsegpy](https://ggsegverse.github.i
 
 ## Citing
 
-If you use the ggsegverse in your research, please cite Mowinckel, A. M., & Vidal-Piñeiro, D. (2020). Visualization of brain statistics with R packages ggseg and ggseg3d. _Advances in Methods and Practices in Psychological Science_, 3(4), 466–483.
+If you use the ggsegverse in your research, please cite Mowinckel, A. M., & Vidal-Piñeiro, D.
+(2020).
+Visualization of brain statistics with R packages ggseg and ggseg3d.
+_Advances in Methods and Practices in Psychological Science_, 3(4), 466–483.
 [doi:10.1177/2515245920928009](https://doi.org/10.1177/2515245920928009)
 
 ## Talks

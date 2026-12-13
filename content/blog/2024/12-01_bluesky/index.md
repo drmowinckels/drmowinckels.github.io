@@ -18,12 +18,11 @@ summary: With the recent mass exodus from Xitter, Bluesky has emerged as a new h
 description: Learn to automate posting to Bluesky from R using GitHub Actions. Join the R community on Bluesky and discover starter packs for easy connections.
 ---
 
-*This post was featured on the [This week in R](https://www.linkedin.com/pulse/week-r-2024-12-06-chris-brownlie-c2rge/?trackingId=0bbreZVDQ1WnlfTCArEo7A%3D%3D) written by [Chris Brownlie
-](https://www.linkedin.com/in/cnbrownlie/).*
+*This post was featured on the [This week in R](https://www.linkedin.com/pulse/week-r-2024-12-06-chris-brownlie-c2rge/?trackingId=0bbreZVDQ1WnlfTCArEo7A%3D%3D) written by [Chris Brownlie ](https://www.linkedin.com/in/cnbrownlie/).*
 
-With the latest mass flee'ing from Xitter, a "new" social media platform seems to have emerged as a home for the R community. 
+With the latest mass flee'ing from Xitter, a "new" social media platform seems to have emerged as a home for the R community.
 Bluesky has been around for a while, and next to Threads and Mastodon was one of the initial contenders when the first wave fled Xitter about two years ago.
-Now, I think Mastodon ended up at first as where most of us placed our bet. 
+Now, I think Mastodon ended up at first as where most of us placed our bet.
 The open source, federated system really appealed to a lot of tech savvy folks.
 However, while I am happy for what we have there, I at least never managed to get a proper feel for community there.
 The engagement is much less than hoped for.
@@ -31,7 +30,7 @@ The engagement is much less than hoped for.
 With the results of the current US electing sparking fear for what is to come, and Musk's involvement and continued shitification of Xitter, people have had enough.
 Bluesky seems to have become the favoured platform for this exodus, so I decided to make an account also and see what it was.
 
-I must say, I am happy I did. 
+I must say, I am happy I did.
 The sense of community is much more and engagement is much larger.
 Now, it's still early days of the R community on Bluesky, so it's hard to say if it will continue this way, but there are some signs.
 
@@ -148,8 +147,8 @@ emojis <- c("🦄", "🦜", "🦣", "🦥", "🦦", "🦧", "🦨", "🦩", "�
 emoji <- sample(emojis, 1)
 ```
 
-Then I construct the message I want, using all these bits, and a frontmatter parameter I call "seo". 
-I have previously used "summary" here, but have now decided I both want a longer summary of my post (400-500 characters) and a simpler 155 character SEO. 
+Then I construct the message I want, using all these bits, and a frontmatter parameter I call "seo".
+I have previously used "summary" here, but have now decided I both want a longer summary of my post (400-500 characters) and a simpler 155 character SEO.
 Because social media have strict character limits, I use the SEO for that.
 
 ```r
@@ -188,8 +187,8 @@ bskyr::bs_post(
 )
 ```
 
-and that's it! 
-It's so short and simple. 
+and that's it!
+It's so short and simple.
 Assuming you have followed the documentation on getting you [authentication right](https://christophertkenny.com/bskyr/#authentication), that really is all you need.
 I really love it when package creators make life this easy.
 And all the links and tags are correctly formatted like bluesky wants, and it even preserves linesbreaks (which I've found Bluesky to be a little tricky with!)
@@ -211,12 +210,12 @@ rtoot::post_toot(
 ## The GitHub Action job
 
 I'll show you how the GitHub action (mainly) looks like too.
-I've skipped showing the `build` step, as its not necessary for this post,
-and very specific to my setup.
+I've skipped showing the `build` step, as its not necessary for this post, and very specific to my setup.
 
 First I set up that the workflow should run when I push or PR to main, or manually by triggering it.
 Then I have three jobs:
-  - `check`: sets up build parameters. Bash commands to figure out the post path, and date etc.
+  - `check`: sets up build parameters.
+    Bash commands to figure out the post path, and date etc.
   - `build`: builds and pushes the website to the gh-pages branch
   - `announce`: send social media announcements if its the same day as a new blogpost is published.
 

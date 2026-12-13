@@ -179,8 +179,7 @@ Neat!
 
 But I'm still not seeing a client?
 The code works, I get a token, but then I'd need to do the whole caching etc myself, and that's not a great option.
-if (!nzchar(client_id) \|\| !nzchar(client_secret)) {
-I need a client.
+if (!nzchar(client_id) \|\| !nzchar(client_secret)) { I need a client.
 
 You will notice in my setup I also added an argument to name the client, a good practice that helps service providers identify which client ran specific commands in their logs.
 Since I'm not expecting my users to directly call the client function, I will call it in the background for them, I'm not gonna add looking for the credentials to this function.

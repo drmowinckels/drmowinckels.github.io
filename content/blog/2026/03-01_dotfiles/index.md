@@ -16,7 +16,7 @@ summary: >
   My dotfiles repo has evolved from basic shell configs to a full system that keeps my AI coding agents in sync. Here's how I structure it, how the skill marketplace fits in, and how symlinks tie everything together.
 ---
 
-I formatted my Mac last year and was so thankful my colleague Inge had helped me setup a dotfiles repo years ago. 
+I formatted my Mac last year and was so thankful my colleague Inge had helped me setup a dotfiles repo years ago.
 If you're not familiar with the concept: [dotfiles](https://driesvints.com/blog/getting-started-with-dotfiles/) are the hidden configuration files that live in your home directory (`.zshrc`, `.gitconfig`, etc.), and a dotfiles repo is a way to version control them so you can restore your entire setup on a new machine.
 
 But here's the thing — my dotfiles have grown well beyond shell configs.
@@ -65,7 +65,7 @@ No "wait, which machine did I set that up on?"
 ## Configuring R
 
 I install R through Homebrew, using `cask 'r-app'`, which is the only R installation through Homebrew I have found that actually works as expected.
-I should probably start looking into using [Rix](https://github.com/ropensci/rix), but even with that a globally installed R-version is something I'd always want. 
+I should probably start looking into using [Rix](https://github.com/ropensci/rix), but even with that a globally installed R-version is something I'd always want.
 Next is my very simple file that installs the R-packages I regularly use and would always expect to be on my system.
 
 ```r
@@ -151,7 +151,7 @@ That last one is a real quality-of-life thing — when you're iterating on roxyg
 ```
 
 This is essentially "how I like things done" written down once instead of repeated in every conversation.
-But I do find I need to remind the models once in a while what I like and don't like. 
+But I do find I need to remind the models once in a while what I like and don't like.
 
 ### OpenCode
 
@@ -192,7 +192,7 @@ Skills repos contain their own directory hierarchies, and neither Claude nor Ope
 Claude Code's skill marketplace turned out to be a much better fit.
 There is a lovely post on [Skills and the Markedplace](https://snyk.io/articles/top-claude-skills-developers/) from Snyk, that explains in more details what they are and what to look out for.
 
-One thing I will mention for clarity, make sure to do your due dilligence when adding skills from a 3rd party. 
+One thing I will mention for clarity, make sure to do your due dilligence when adding skills from a 3rd party.
 It is absolutely possible to have injections in skills that pose [real security risks](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/).
 
 ### The Marketplace
@@ -383,10 +383,14 @@ Inconsistent behavior between tools that I'd only notice when something came out
 
 Now:
 
-- **New machine?** Clone the repo, run `install.sh`, done.
-- **New AI tool?** Point it at the same instruction files.
-- **Better skill from the community?** Install it from the marketplace.
-- **Refined my preferences?** Edit once, applies everywhere.
+- **New machine?**
+  Clone the repo, run `install.sh`, done.
+- **New AI tool?**
+  Point it at the same instruction files.
+- **Better skill from the community?**
+  Install it from the marketplace.
+- **Refined my preferences?**
+  Edit once, applies everywhere.
 
 The AI coding agents are the newest addition to my dotfiles, but they follow the same principle as everything else: define it once, symlink it to where it needs to be, version control the whole thing.
 

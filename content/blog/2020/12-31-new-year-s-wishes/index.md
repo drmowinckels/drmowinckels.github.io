@@ -22,16 +22,16 @@ description: Create a festive holiday card with ggplot2 in R. Learn to plot with
 
 
 It's time for a new year, and I think we are all ready for it!
-At least I am. 
+At least I am.
 
 This is just a short post, with a ggplot2 holiday card wishing you all a better 2021 than 2020!
-Let's face it, there not much needed for that to happen, and with vaccines being distributed I have hopes. 
+Let's face it, there not much needed for that to happen, and with vaccines being distributed I have hopes.
 
-I hope the New Year, at some point, makes it possible to start going to conferences again and that I can get to meet ore R-aficionados when the time allows. 
+I hope the New Year, at some point, makes it possible to start going to conferences again and that I can get to meet ore R-aficionados when the time allows.
 
 As previous years, I wanted to make a holiday card for you all in ggplot2.
 You may ask why I keep plotting these ridiculous things in ggplot2, but the answer is quite simple: why not?
-Other than being fun, it's also a nice exercise in thinking about and exploring how data need to look to create a certain output. 
+Other than being fun, it's also a nice exercise in thinking about and exploring how data need to look to create a certain output.
 I find these holiday cards help me understand the geoms, how ggplot2 works, and how to think about grid structures.
 
 
@@ -52,10 +52,10 @@ scales::show_col(pal)
 ![Five colour swatches from scales::show_col labelled with their hex codes: bright red, dark red, yellow, mustard yellow and orange.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 
-Next, I had in mind a simple image, with some blurred coloured circles in the background of some white text. 
-So I had so make a data.frame with the basis of some circles. 
-I knew I wanted to use `ggforce::geom_circle` for this, which would need x and y coordinates for the center of the circle and the radius. 
-So I needed a data.frame with that information, and also a colour for each circle. 
+Next, I had in mind a simple image, with some blurred coloured circles in the background of some white text.
+So I had so make a data.frame with the basis of some circles.
+I knew I wanted to use `ggforce::geom_circle` for this, which would need x and y coordinates for the center of the circle and the radius.
+So I needed a data.frame with that information, and also a colour for each circle.
 
 
 ```r
@@ -97,8 +97,8 @@ circles
 ```
 
 
-After that, I needed to do some stuff to make the circles blurred. 
-I've opted for a simple solution, where I'd overlay circles of decreasing sizes on top of each other with high transparency, which should look like a blurring effect. 
+After that, I needed to do some stuff to make the circles blurred.
+I've opted for a simple solution, where I'd overlay circles of decreasing sizes on top of each other with high transparency, which should look like a blurring effect.
 To achieve that, I decided to keep to my tibble and tidyverse way of doing things.
 First, I defined a separate tibble with the different sizes I want the radii to have for the blurring.
 
@@ -127,7 +127,7 @@ transp
 ```
 
 
-Using this, I needed to make sure that each circle (every row in the `circles` tibble) gets this blurring working. 
+Using this, I needed to make sure that each circle (every row in the `circles` tibble) gets this blurring working.
 The best way I know how, is nesting the data by everything but radius, then merge the radius tibble with the transparency tibble, and unnest again.
 Lastly I can multiply the radius with the size, and get a large data.frame with lots of circles of different sizes, but many sharing a center and colour.
 
@@ -163,8 +163,8 @@ circles %>%
 
 Once the data is nested, the `radius` column is all alone, nested within the `data` column of the tibble.
 This way we can safely merge the `transp` object with that data, which will duplicate the radius number for every row in the `transp` object.
-Here, we must make sure that within the `mutate` the output of the merge is nested within a `list()`. 
-The `data` colum is a so-called list-column, and as such the output of any manipulation of it must also be a list. 
+Here, we must make sure that within the `mutate` the output of the merge is nested within a `list()`.
+The `data` colum is a so-called list-column, and as such the output of any manipulation of it must also be a list.
 
 
 ```r
@@ -225,7 +225,7 @@ circles %>%
 ## # … with 140 more rows
 ```
 
-Then the `size` column can be multiplied with the `radius` column, to get circles of different sizes. 
+Then the `size` column can be multiplied with the `radius` column, to get circles of different sizes.
 
 ```r
 # multiply r with the size to get the "true" radius.
@@ -255,13 +255,13 @@ circles
 ## # … with 140 more rows
 ```
 
-Then it's all about plotting the data. 
-Initially, I wanted a small animation like blinking of the circles, but I've decided to leave it as is for now. 
+Then it's all about plotting the data.
+Initially, I wanted a small animation like blinking of the circles, but I've decided to leave it as is for now.
 
 Loading in ggforce, we get the geom_circle available.
 I'm also using a small colour hack a found a long time ago.
-When I have the colours in the data.frame directly, as it's own column, I usually use the identity function (`I()`) directly in the ggplot2 calls, rather than `scale_colour_identity`. 
-It's just something I got used to. 
+When I have the colours in the data.frame directly, as it's own column, I usually use the identity function (`I()`) directly in the ggplot2 calls, rather than `scale_colour_identity`.
+It's just something I got used to.
 
 
 ```r

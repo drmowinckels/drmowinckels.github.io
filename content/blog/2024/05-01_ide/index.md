@@ -165,7 +165,7 @@ The fact that it happens in the same place, makes it much simpler and intuitive 
 
 Since RStudio does not show the file tree, I often find myself using the terminal to navigate between files and folders.
 While I like the terminal, I find it to be a bit cumbersome to use for this purpose.
-There is also a specific git pane in RStudio, but I've never liked how it worked. 
+There is also a specific git pane in RStudio, but I've never liked how it worked.
 I much prefer git in the terminal than RStudio's git pane.
 
 ## When do I use which and why

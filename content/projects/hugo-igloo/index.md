@@ -34,9 +34,9 @@ As a good friend said once:
 
 > Webdev is not your work, don't lie. It's your hobby.
 
-OK, so I paraphrased a little, but that's the essence of it. I love webdev,
-and I love creating websites. Igloo was my first attempt at creating a Hugo
-theme, all on my lonesome.
+OK, so I paraphrased a little, but that's the essence of it.
+I love webdev, and I love creating websites.
+Igloo was my first attempt at creating a Hugo theme, all on my lonesome.
 
 ## What's in it
 
@@ -53,6 +53,5 @@ It is built on [UIkit 3](https://getuikit.com/) and licensed MIT.
 
 ## Retired
 
-Igloo ran this website until the 2027 relaunch, when it was replaced by a new
-theme. The repository is
-still there for anyone who wants to start from it.
+Igloo ran this website until the 2027 relaunch, when it was replaced by a new theme.
+The repository is still there for anyone who wants to start from it.

@@ -18,11 +18,18 @@ summary: Celebrate Christmas with a fun and festive Christmas tree plot in ggplo
 description: Create an animated Christmas tree plot in R using ggplot2 and gganimate. Follow this fun tutorial to make your own festive plot with baubles and falling snow.
 ---
 
-It's Christmas! And I love Christmas! Pretty snow, cozy fires, fairy lights, family, friends and love. It's just filled with all times of lovely things. 
+It's Christmas!
+And I love Christmas!
+Pretty snow, cozy fires, fairy lights, family, friends and love.
+It's just filled with all times of lovely things.
 
-That also means... PLOTS! You might know from my previous posts that I love plotting. A bit too much, but it truly is a lovely thing to create a great plot. 
+That also means...
+PLOTS!
+You might know from my previous posts that I love plotting.
+A bit too much, but it truly is a lovely thing to create a great plot.
 
-So, a while ago, the amazing [RLadies](https://rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it! You can see all the lovely submissions he has [here](http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
+So, a while ago, the amazing [RLadies](https://rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it!
+You can see all the lovely submissions he has [here](http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
 
 So here is my process for making the Christmas tree in ggplot.
 
@@ -64,7 +71,7 @@ cone %>%
 ![A plain dark green triangle drawn with geom_polygon on a default grey ggplot grid, x from 1 to 9 and y from 1 to 5.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 ## Add some fancy stuff
-This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting. 
+This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting.
 So it enved up with this more abstract, contemporary thing, which I actually really like!
 
 ```r
@@ -191,7 +198,7 @@ cone %>%
 
 
 ## The snow!
-I also wanted to have some snow falling in the background. 
+I also wanted to have some snow falling in the background.
 
 
 ```r
@@ -250,7 +257,8 @@ cone %>%
 
 ![The sparkling Christmas tree animation with small white snowflakes falling in the black background.](index_files/figure-html/featured-1.gif)<!-- -->
 
-There you go! My little Christmas tree!
+There you go!
+My little Christmas tree!
 
 ## Merry Christmas, y'all!
 

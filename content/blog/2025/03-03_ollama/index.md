@@ -158,12 +158,9 @@ But we want more :D
 Chores (previously known as pal) can help out with certain repetitive tasks during package development.
 These are exactly the things I *love* getting help with, as stated in the package README
 
--   `"cli"`: [Convert to
-    cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
--   `"testthat"`: [Convert to testthat
-    3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
--   `"roxygen"`: [Document functions with
-    roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
+-   `"cli"`: [Convert to cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
+-   `"testthat"`: [Convert to testthat 3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
+-   `"roxygen"`: [Document functions with roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
 
 It's so convenient and helpful!
 
@@ -221,7 +218,9 @@ So I went looking for other LLM's that might do the trick.
 <blockquote class="bluesky-embed" data-bluesky-uri="at://did:plc:sgdhwgqd2ulz4zf5i4n4clnd/app.bsky.feed.post/3liwdo3taty2y" data-bluesky-cid="bafyreidypleisvw3qgvsuvwayx6vxjtd44x5vbe2inm7m4djwz723dnaea">
 <p lang>
 
-I\'m working on a blogpost connecting #rstats with a local #Ollama #llm for code assistance. I\'m struggling to find a good model for this. Deepseek-r1 is nice for chatting, but I\'d like a model that can output pure code, without lots of reasoning.
+I\'m working on a blogpost connecting #rstats with a local #Ollama #llm for code assistance.
+I\'m struggling to find a good model for this.
+Deepseek-r1 is nice for chatting, but I\'d like a model that can output pure code, without lots of reasoning.
 
 I\'d love to hear from people with Ollama experience<br><br><a href="https://bsky.app/profile/did:plc:sgdhwgqd2ulz4zf5i4n4clnd/post/3liwdo3taty2y?ref_src=embed">\[image or embed\]</a>
 </p>
@@ -367,8 +366,7 @@ That being said, I still think there is help from the models in this process, es
 
 One thing that was [pointed out to me on Bluesky](https://bsky.app/profile/matteomics.bsky.social/post/3lj45bgmgek2j) was that we could set the timeout limit for Ellmer.
 Because Ellmer is powering all these other tools, setting good options for ellmer seems like a good way to go.
-I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default)
-This did indeed help, and enabled me to run some larger models and things were looking much better.
+I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default) This did indeed help, and enabled me to run some larger models and things were looking much better.
 
 So now it looks like this for me.
 
@@ -439,7 +437,8 @@ My models setup in the continue config.json now looks like this:
 }
 ```
 
-Oh! I finally had auto-complete, which I missed so much.
+Oh!
+I finally had auto-complete, which I missed so much.
 And it was all so fast.
 Then, I started getting this error:
 

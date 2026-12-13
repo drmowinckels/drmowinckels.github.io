@@ -37,7 +37,7 @@ sapply(samples, length)
 ```
 
 
-This works because we're only varying one thing: the sample size. 
+This works because we're only varying one thing: the sample size.
 The mean and sd stay constant.
 
 But what if we want different means for each sample?
@@ -51,7 +51,7 @@ samples <- sapply(sample_sizes, function(n) rnorm(n, mean = ???, sd = 1))
 sapply(samples, mean)
 ```
 
-We're stuck. 
+We're stuck.
 `sapply` can only iterate over one vector at a time.
 
 ## Enter mapply
@@ -113,7 +113,7 @@ if (length(sample_sizes) != length(means)) {
 
 ## A more complex example: Scaling data
 
-Let's work with something more realistic. 
+Let's work with something more realistic.
 Say we have test scores from different classes, and we want to standardize each class separately, but with different target means and standard deviations.
 
 ```{r}
@@ -202,14 +202,14 @@ sapply(rescaled_scores, sd)
 ```
 
 
-Exactly what we wanted! 
+Exactly what we wanted!
 No indexing, no temporary variables.
 It really is a very clean solution.
 Another nice thing about it is that since we are not relying in indexing, we can easily change the order of our inputs without breaking anything.
 
 ## Adding more arguments
 
-What if we also want to add class identifiers? 
+What if we also want to add class identifiers?
 We can add more vectors to match:
 
 ```{r}
@@ -239,7 +239,7 @@ head(final_data)
 
 ## When you have some constant arguments
 
-Sometimes you have multiple varying inputs AND some constant ones. 
+Sometimes you have multiple varying inputs AND some constant ones.
 That's where `MoreArgs` comes in, which lets you pass a list of constant arguments to your function.
 This now becomes very powerful.
 
@@ -273,7 +273,7 @@ bounded_scores <- mapply(
 sapply(bounded_scores, function(x) c(min = min(x), max = max(x)))
 ```
 
-That's it! 
+That's it!
 You can mix and match varying and constant arguments easily.
 
 
@@ -285,7 +285,7 @@ I find `mapply` most useful for:
 2. **Data processing** - when different groups need different treatments  
 3. **Modeling** - fitting the same model type with different parameters  
 
-The pattern is always: 
+The pattern is always:
 
 1. Write a function that takes multiple arguments  
 2. Create vectors for each varying argument (same length)  

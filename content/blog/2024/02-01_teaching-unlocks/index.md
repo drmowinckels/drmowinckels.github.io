@@ -14,8 +14,7 @@ description: Reflecting on learned from teaching coding workshops at Digital Sch
 
 Teaching can be extremely rewarding.
 I love teaching coding and programming, and helping scientists unlock a new way of working.
-But while most learners go into [my workshops](/tags/workshop/) think they will be completely on the receiving end, 
-I know that I will also learn something new from them.
+But while most learners go into [my workshops](/tags/workshop/) think they will be completely on the receiving end, I know that I will also learn something new from them.
 This, I think, is the beauty of teaching.
 
 ## Digital Scholarship Days at the Universtity of Oslo
@@ -24,7 +23,7 @@ My university hosts an annual event called [Digital Scholarship Days](https://ww
 This is a volunteer effort on the instructor's part, and organised by the University Library.
 It's a great way to get to know other researchers, and to learn about new tools and methods.
 
-It is also one of those events I make sure I have time for both for instructing, but also for attending. 
+It is also one of those events I make sure I have time for both for instructing, but also for attending.
 I always learn something new, and I get to meet new people.
 
 This year, I instructed two workshops:
@@ -64,7 +63,7 @@ produced a slide looking like this:
 
 ![Rendered revealjs slide where the large heading some header is drawn on top of a repeated bullet list of Greek dishes, the two overlapping.](images/reveal_superimposed.png)
 
-In the stress and responsibility of hosting a workshop, I could not get my head calm enough to see what was happening. 
+In the stress and responsibility of hosting a workshop, I could not get my head calm enough to see what was happening.
 But my learners payed more attention to what I was saying than myself, and one noted that level three headings (`###`) do not toggle new slides.
 And then I could understand.
 
@@ -98,10 +97,10 @@ We added a horizontal rule and all was well.
 
 ### Horizontal rule or horizontal line?
 
-So, when you have a whole line that spans an entire page in HTML, we call that a "Horizontal Rule", and its made by the HTML `<hr>` tag. 
+So, when you have a whole line that spans an entire page in HTML, we call that a "Horizontal Rule", and its made by the HTML `<hr>` tag.
 Quarto rendering Markdown, obviously also supports this, but what is it called?
 
-After giving my learner's an exercise to add a horizontal rule to their slides, I got a question about what this was. 
+After giving my learner's an exercise to add a horizontal rule to their slides, I got a question about what this was.
 Some finished within minutes, others' could not locate it at all.
 And what determined the difference between these two groups?
 One group was using the "insert" button in the RStudio IDE, the other were adding through the visual editors `/` shortcut that I had just shown them.
@@ -112,7 +111,9 @@ Adding horizontal rule through insert
 ![Adding horizontal line through `/`](images/hr_shortcut.png)
 Adding horizontal line through `/`
 
-So what's its name? I made an [issue](https://github.com/quarto-dev/quarto/issues/350) in a Quarto repo, so I guess the developers will figure it out. And they did!
+So what's its name?
+I made an [issue](https://github.com/quarto-dev/quarto/issues/350) in a Quarto repo, so I guess the developers will figure it out.
+And they did!
 My issue was closed with a fix, and according to the RStudio developers, it's called a "horizontal line" in the IDE.
 Consistency is key!
 
@@ -129,19 +130,21 @@ So, there I am, talking about the 'do's and 'don't's of naming files and folders
 
 > "Modern computers tolerate spaces, but they don't like them."
 
-And there the learner's are, on institutional computers, where IT creates folders for them that have spaces in them. 
-Thanks, dudes. That's not helping me.
+And there the learner's are, on institutional computers, where IT creates folders for them that have spaces in them.
+Thanks, dudes.
+That's not helping me.
 
 Obviously, my first thing is I jot this down to have a stern talking to IT later (you can guess IT loves it when I do that :P).
-I don't know why they do this, it's not the first time, and likely not the last either. 
-I try not to be a jerk about this, but this seriously makes me miffed. 
+I don't know why they do this, it's not the first time, and likely not the last either.
+I try not to be a jerk about this, but this seriously makes me miffed.
 I'm trying to teach people good IT practices, and it would help me a great deal to have IT in my corner on this one.
 
-Now, our IT has some awesome people and they do do some great stuff for us. 
-I just think they forget that among the University as a whole, there are a lot of us using complex tools and programming to solve our scientific questions. 
+Now, our IT has some awesome people and they do do some great stuff for us.
+I just think they forget that among the University as a whole, there are a lot of us using complex tools and programming to solve our scientific questions.
 Its a balance between making a system that works for us **and** the people who just need to write a paper in Word.
 
-Anyway, e-mail to IT sent. Let's see what they say.
+Anyway, e-mail to IT sent.
+Let's see what they say.
 
 
 Coincidentally, [Heidi Seibold](https://heidiseibold.com/) wrote something about this on mastodon just a couple of days after this, which was lovely and validating to me.
@@ -155,10 +158,11 @@ Anyone working on an institutional computer with networked drives, or shared spa
 Some for good, some for good reasons but maybe not great for your work.
 
 One of those things is setting up so-called `site` files for Rprofile and Renviron.
-These make sense they do something with, good specified site files lift a heavy burden off users when circumstances call for them. 
+These make sense they do something with, good specified site files lift a heavy burden off users when circumstances call for them.
 
-Problems usually arise because IT don't themselves use R, so they have limited knowledge and experience about how people work in R and what are good things to do. 
-So what I discovered in the workshop, was that on one of our shared project spaces, we had 5(!) R library paths at various levels. 
+Problems usually arise because IT don't themselves use R, so they have limited knowledge and experience about how people work in R and what are good things to do.
+So what I discovered in the workshop, was that on one of our shared project spaces, we had 5(!)
+R library paths at various levels.
 Maybe necessary, but likely not.
 One of the paths was there, but completely empty, and therefore unnecessary.
 

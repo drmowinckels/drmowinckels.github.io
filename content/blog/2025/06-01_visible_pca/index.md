@@ -59,23 +59,34 @@ And one thing that is very good when you have a hidden illness like this (like, 
 
 ![Plot of clustered symptoms and trackers, showing four top level clusters, with varying degrees and number of items inside.](clustering-1.png)
 
-From the analysis, four main clusters emerged, each telling its own story about how my body experiences Long Covid. Here they are:
+From the analysis, four main clusters emerged, each telling its own story about how my body experiences Long Covid.
+Here they are:
 
 1.  **Menstruation:** This cluster grouped "period," "muscles aches," "stomach pain," "light sensitivity," and "constipation."
-    - _My initial thought:_ "Okay, this makes so much sense. This is'nt long-covid stuff, it's 'just' period stuff. These are all (except light sensitivity) symptoms that have always plagued me during my period."
+    - _My initial thought:_ "Okay, this makes so much sense.
+      This is'nt long-covid stuff, it's 'just' period stuff.
+      These are all (except light sensitivity) symptoms that have always plagued me during my period."
 2.  **Exertion:** Here, we saw "stability score," "heart rate variability," "mental and physical exertion," and "lightness of breath."
-    - _My initial thought:_ "This is the core of what stability score is based on, isn't it? The physical output directly impacting my energy and my heart's response. Biggest surprise was that resting heart rate was **not** in here, but seeing 'lightness of breath' in here confirms that feeling of struggling to breathe after minimal effort especially on poor days."
+    - _My initial thought:_ "This is the core of what stability score is based on, isn't it?
+      The physical output directly impacting my energy and my heart's response.
+      Biggest surprise was that resting heart rate was **not** in here, but seeing 'lightness of breath' in here confirms that feeling of struggling to breathe after minimal effort especially on poor days."
 3.  **Emotional:** This cluster contained "emotional exertion," "depression," and "nausea."
-    - _My initial thought:_ "This one is a no brainer for me, yeah, that is my brain doing its thing. As a person who generally struggles with depression and low mood, this clustering is meaningful. Biggest surprise here was that anxiety was not clustered in with it all."
+    - _My initial thought:_ "This one is a no brainer for me, yeah, that is my brain doing its thing.
+      As a person who generally struggles with depression and low mood, this clustering is meaningful.
+      Biggest surprise here was that anxiety was not clustered in with it all."
 4.  **Neurological:** This was the largest cluster, including "fatigue," "sleep," "joint pain," "headache," "palpitations," "resting heart rate," "anxiety," and "crash (PEM)."
-    - _My initial thought:_ "This really encapsulates the 'Long Covid feeling.' All these symptoms are the heavy hitters that define my worst days. It's the central hub of what pulls me down. While there is clear meaning behind anxiety being in here (because on poor days I get feelings of despair around not improving), I still though it would cluster together with depression."
+    - _My initial thought:_ "This really encapsulates the 'Long Covid feeling.'
+      All these symptoms are the heavy hitters that define my worst days.
+      It's the central hub of what pulls me down.
+      While there is clear meaning behind anxiety being in here (because on poor days I get feelings of despair around not improving), I still though it would cluster together with depression."
 
 ## Unpacking Symptom Dimensions with Principal Component Analysis (PCA)
 
 While the hierarchical clustering helped us group symptoms that co-occur, sometimes we want to understand the underlying _dimensions_ or _factors_ that explain the most variation in our data.
 This is where **Principal Component Analysis (PCA)** comes in -- it's a powerful technique for dimensionality reduction that finds new, uncorrelated variables (principal components) that capture the most variance in our original dataset.
 
-While the hierarchical clustering we did last time helped us group symptoms that love to hang out together, sometimes we want to understand the underlying dimensions or factors that explain the most variation in our data. This is where Principal Component Analysis (PCA) comes in.
+While the hierarchical clustering we did last time helped us group symptoms that love to hang out together, sometimes we want to understand the underlying dimensions or factors that explain the most variation in our data.
+This is where Principal Component Analysis (PCA) comes in.
 
 Imagine you have a giant, intricate LEGO creation -- not just loose bricks in piles.
 PCA is like taking that complex structure and figuring out the core building blocks or main axes around which the whole thing is constructed.
@@ -228,8 +239,7 @@ Loadings are the coefficients that show how much each original variable (symptom
 High absolute loading values (either positive or negative) indicate a strong contribution.
 Variables with positive loadings on a component move in the same direction, while those with negative loadings move in opposite directions.
 
-Let's look at the loadings for the first few principal components,
-and also make sure we split up the tracker information into components again.
+Let's look at the loadings for the first few principal components, and also make sure we split up the tracker information into components again.
 
 ```r
 # Extract loadings (rotations)
@@ -385,7 +395,8 @@ This means that when these symptoms (fatigue, crash, depression, etc.) are high,
 
 ### PC2: The "Inflammatory/Physical Discomfort" Component
 
-Moving to the middle plot for **PC2**, we see different strong contributors. `Depression`, `Period`, `Nausea`, and `Physically active` (surprisingly, or perhaps inversely related) have high positive loadings.
+Moving to the middle plot for **PC2**, we see different strong contributors.
+`Depression`, `Period`, `Nausea`, and `Physically active` (surprisingly, or perhaps inversely related) have high positive loadings.
 On the negative side, `Resting HR` and `Muscle weakness` show strong negative loadings.
 
 This component seems to capture a dimension related to more general physical discomfort, potentially linked to inflammatory responses, and surprisingly, how physically active I _can be_ (or how that activity impacts this cluster).
@@ -471,8 +482,7 @@ clusters_df
     # ℹ 18 more rows
 
 Then we combine the clusters data with the loadings for the three top components, and the loadings of the factors over `0.2` to keep it neat (else the sankey plot will show lines for every tracker out of each Principal component).
-I'm using the [ggsankey](https://github.com/davidsjoberg/ggsankey) package by [David Sjoberg](https://github.com/davidsjoberg) here, which is _not_ on CRAN, but I think makes the most beautiful Sankey diagram
-(hint hint David, get it on CRAN, will ya?).
+I'm using the [ggsankey](https://github.com/davidsjoberg/ggsankey) package by [David Sjoberg](https://github.com/davidsjoberg) here, which is _not_ on CRAN, but I think makes the most beautiful Sankey diagram (hint hint David, get it on CRAN, will ya?).
 
 This package contains a very convenient function `make_long` which translates your data into the necessary format for the plot.
 It tok me a really good while to get the data looking as I needed, despite the code looking this clean.

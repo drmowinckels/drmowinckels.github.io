@@ -89,7 +89,9 @@ Instead, you need to enter the Debug section of the left sidebar.
 Unlike RStudio, your working environment _is not_ changed into the function you are debugging.
 In stead, you need to enter the Debug section of the left sidebar.
 
-[Screenshot of the Positron Debugger pane. Notice how my working environment (upper right) does not contain the debugging variable, but the debugger (left side) has it. ](img/debugger1.png)
+[Screenshot of the Positron Debugger pane.
+Notice how my working environment (upper right) does not contain the debugging variable, but the debugger (left side) has it.
+](img/debugger1.png)
 
 This is easy enough to get used to, and also highlights that while you are in the function, R technically still has access to your working environment, so that might still trip up your functions in other settings.
 
@@ -152,7 +154,8 @@ I'd you'd like to see a live demo of the debugger, you can see [James Balamuta's
 
 ### The data viewer
 
-So, the data viewer is really nice, and mimmicks RStudio's viewer well. It does have some exceptions, though.
+So, the data viewer is really nice, and mimmicks RStudio's viewer well.
+It does have some exceptions, though.
 While looking at normal data.frames, its very convenient.
 But it does not handle labelled data, which I have become a recent fan of thanks to [Shannon Pileggi](https://www.youtube.com/watch?v=eoI9QZdHBMw), while RStudio has had that support a really long time.
 It also does not give you the option to explore lists like a tree, like RStudio does.

@@ -21,15 +21,15 @@ summary: This year, I started a Twitter advent calendar showcasing one R-package
 description: Discover useful R-packages in my Twitter advent calendar. One essential package per day, each offering unique functionalities to enhance your work.
 ---
 
-This year has been truly something different for us all. 
+This year has been truly something different for us all.
 Blogging has definitely taken a toll, as real life has been quite something to handle.
 So, in order to end the year with a bang, and something fun, I started a twitter advent calendar!
 
 
-The advent calendar is one R-package per day that I personally use and find very useful in my work. 
-The hope is that it would give people a mix of familiar and less familiar packages that might help their work too. 
+The advent calendar is one R-package per day that I personally use and find very useful in my work.
+The hope is that it would give people a mix of familiar and less familiar packages that might help their work too.
 In each package sub-thread, I try to highlight some functions or functionality from the various packages that I like in particular.
-There are so many packages on CRAN and other online repositories (BioConductor, GitHub, Gitlab, NeuroConductor etc.), that it can be hard to find something to help you along. 
+There are so many packages on CRAN and other online repositories (BioConductor, GitHub, Gitlab, NeuroConductor etc.), that it can be hard to find something to help you along.
 I hope this atleast points you in a good direction.
 There are other packages that could cover some or all of the same functionality as the ones listed here, but these are the ones I personally use.
 
@@ -76,7 +76,7 @@ The rules were:
 - I can find easy examples of why I like using it  
 
 The point of the calendar was to do something fun, that others might find useful, and that would highlight and give credit to great packages.
-But I also did not have the possibility of spending lots of time researching other alternative options or the like, it was to be a light-weight and easy thing for me to do. 
+But I also did not have the possibility of spending lots of time researching other alternative options or the like, it was to be a light-weight and easy thing for me to do.
 
 So i wrote down my list in R:
 
@@ -107,7 +107,7 @@ get_todays <- function(completed, pkgs){
 ```
 
 
-Now I had an itty bitty function that would draw from my list by random each day, so I did not have to think about the order of things. 
+Now I had an itty bitty function that would draw from my list by random each day, so I did not have to think about the order of things.
 Every day I drew a new package, tweeted about it, and added it to the completed list.
 
 
@@ -130,7 +130,8 @@ get_todays(completed, pks)
 Now, there is a slight problem with my function.
 I forgot to add a random seed, as pointed out by [Tobias Busch](https://twitter.com/tobilottii)
 
-So, always room for improvement! If I do something similar next year, I'll be sure to add that!
+So, always room for improvement!
+If I do something similar next year, I'll be sure to add that!
 
 Have a great Christmas, everyone!
 

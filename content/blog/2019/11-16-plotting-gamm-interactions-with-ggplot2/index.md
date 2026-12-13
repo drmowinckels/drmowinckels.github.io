@@ -22,20 +22,20 @@ description: Learn to visualize GAMMs with interactions in R using ggplot2 and m
 
 
 I'm full of making packages and unit testing these days, and I don't feel particularly confident in my unit testing skills to be sharing those yet.
-But, thankfully, I am also back in the GAMM corner lately. 
-There is something very satisfying to me about running appropriate models and seeing the results. 
-But, plotting the results of GAMMs are not always so easy, especially if you have some interactions in there. 
+But, thankfully, I am also back in the GAMM corner lately.
+There is something very satisfying to me about running appropriate models and seeing the results.
+But, plotting the results of GAMMs are not always so easy, especially if you have some interactions in there.
 I've already posted a little about how you can plot predictions from GAMMs in other posts, but I've been improving (in my opinion), and want to expand to when you have interactions also.
 
-Interactions are tricky, because depending on whether the interaction is a numeric with a numeric or a numeric with a factor, you must plot them differently. 
+Interactions are tricky, because depending on whether the interaction is a numeric with a numeric or a numeric with a factor, you must plot them differently.
 And depending on the number of factors, you'll have several options on how to look at the effects.
-In my opinion, this is a whole lot of trial and error, really. 
-I never make the correct plot on the first try, I always need to try several things untill I understand exactly what I am after and am able to do that. 
+In my opinion, this is a whole lot of trial and error, really.
+I never make the correct plot on the first try, I always need to try several things untill I understand exactly what I am after and am able to do that.
 
-I'll be using the `diamonds` dataset from ggplot2 for this, as it has some nice non-linear features that we can explore. 
-This dataset is a collection of observations of diamonds, with variables like price, cut, carat, clarity etc. 
+I'll be using the `diamonds` dataset from ggplot2 for this, as it has some nice non-linear features that we can explore.
+This dataset is a collection of observations of diamonds, with variables like price, cut, carat, clarity etc.
 Our purpose is to try to create a model that predicts well the price of a diamond, given these variables, and to see which variables contribute more or less to the price of the diamond.
-Off the bat, I think we should be quite certain that `carat` has a real effect on the price. 
+Off the bat, I think we should be quite certain that `carat` has a real effect on the price.
 But the other variables might also have smaller effects that we should be accounting for.
 
 Let's start of by just making some plots, and get an idea of the data and how they interact with price.
@@ -78,8 +78,8 @@ diamonds %>%
 ![Two-panel ggplot of smoothed price against carat and against table. Price rises steeply with carat to a peak near 2.2, dips, then rises again; the table smooth is wiggly with very wide confidence bands.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 `carat` quite obviously has a strong relationship with the price, with higher carats upping the price of the diamond.
-But it does not look to be linear, there seems to be a peak around 2.2 carat, with a flattening and then a slower increase again later, with higher uncertainty (look at the CI bands). 
-`table` is a more odd little thing. 
+But it does not look to be linear, there seems to be a peak around 2.2 carat, with a flattening and then a slower increase again later, with higher uncertainty (look at the CI bands).
+`table` is a more odd little thing.
 It looks so strange, but we can play with it anyway.
 
 
@@ -107,12 +107,12 @@ diamonds %>%
 
 ![Grid of smoothed price curves against carat and table, faceted by clarity, color and cut, with one coloured line per factor level. A busy overview plot with a long legend.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
-I'm not winning any awards with this plot, but it's a quick way to get a general idea of what the data looks like. 
-There's not much fun happening with `table` though there is this one cut that seems to behave _very_ oddly. 
-We will leave `table` as a main contributor, and focus on `carat`. 
+I'm not winning any awards with this plot, but it's a quick way to get a general idea of what the data looks like.
+There's not much fun happening with `table` though there is this one cut that seems to behave _very_ oddly.
+We will leave `table` as a main contributor, and focus on `carat`.
 
-I'd say both the carat-clarity and carat-table plots might have some interesting interactions, so I'll dig into those. 
-I'm just going to pick clarity, for the clarity (award for horrible word-puns goes to me!). 
+I'd say both the carat-clarity and carat-table plots might have some interesting interactions, so I'll dig into those.
+I'm just going to pick clarity, for the clarity (award for horrible word-puns goes to me!).
 
 
 ```r
@@ -152,8 +152,8 @@ broom::tidy(model1)
 ## 1 s(carat)  8.81   8.98    40466.       0
 ```
 
-Unsurprisingly, that turns out to be quite true, carat predicts price well. 
-Let's look at predicted price in a plot. 
+Unsurprisingly, that turns out to be quite true, carat predicts price well.
+Let's look at predicted price in a plot.
 
 
 ```r
@@ -163,13 +163,13 @@ plot(model1)
 ![Base R mgcv plot of the carat smooth with dashed confidence lines: steep rise up to about 2 carats, a dip near 3.3, then a rise with widening uncertainty.](index_files/figure-html/unnamed-chunk-4-1.png)<!-- -->
 
 There's the smooth line.
-But let's be honest, it ain't pretty. 
+But let's be honest, it ain't pretty.
 It's neat for getting a quick look at, but if you're prepping for a paper or a report, you'll need to fix it up a bit.
 Let's ggplot it.
 
 In order to do that, we need to make some data that will create the regression line.
 We do that by creating a data frame that includes the predictor variable(s) in an ordered fashion.
-In this first case, we want a data frame with a column named `carat` that covers all the carat-values in the dataset, but that is neatly ordered ascendingly. 
+In this first case, we want a data frame with a column named `carat` that covers all the carat-values in the dataset, but that is neatly ordered ascendingly.
 We can then use that ordered data and predict what the price would be (the fit) given the model we have created.
 We also want the confidence bands, so we make sure to tell the `predict` function that we want them too, by specifying the `se.fit` argument as `TRUE`.
 
@@ -197,14 +197,15 @@ tibble(
 
 ![ggplot of predicted price from model1 against carat with a ribbon, overlaid with ggplot's own gam smooth. The two curves nearly overlap, differing slightly above 2.5 carats.](index_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
 
-Despite the general formula being more or less the same, our gam and ggplots gam are slightly different. 
-This is because ggplot2 does a cubic spline with knot reductions, while we are using the default low rank isotropic smoothers (`bs='tp'`). 
-But you can see that we are nicely plotting the predicted line based on the model we have. 
-We can do this because we created a tibble with a `carat` variable in the range of that is in the data (min to max) with a length of `1000`. 
+Despite the general formula being more or less the same, our gam and ggplots gam are slightly different.
+This is because ggplot2 does a cubic spline with knot reductions, while we are using the default low rank isotropic smoothers (`bs='tp'`).
+But you can see that we are nicely plotting the predicted line based on the model we have.
+We can do this because we created a tibble with a `carat` variable in the range of that is in the data (min to max) with a length of `1000`.
 For regression lines you'll not need this many points to create a good smooth line, but what the heck.
 
-You can also predict outside the range of the data, by specifying your own range. 
-Let's hypothetically say a diamond with such an amazing quality that they decided it should have a carat of 6, i.e. extending the carat measure! 0_o
+You can also predict outside the range of the data, by specifying your own range.
+Let's hypothetically say a diamond with such an amazing quality that they decided it should have a carat of 6, i.e. extending the carat measure!
+0_o
 
 We can just adjust the max value of the predicting data set and see what happens.
 
@@ -233,9 +234,9 @@ tibble(
 
 ![The same model1 and ggplot gam comparison with predictions extended from 0 to 6 carats; the model1 line continues flat past 5 carats with a very wide band.](index_files/figure-html/unnamed-chunk-6-1.png)<!-- -->
 
-I adjusted both the min and max and you can now see how the regression line based on our predicted data extends beyond the ggplot gam. 
+I adjusted both the min and max and you can now see how the regression line based on our predicted data extends beyond the ggplot gam.
 
-But today we were supposed to talk about interactions. 
+But today we were supposed to talk about interactions.
 Let's have a look at how clarity interacts with carat.
 
 
@@ -260,7 +261,7 @@ broom::tidy(model2)
 
 For interactions between numeric and factors, we use the `by` option in the smooths, and the numeric variable also needs its own smooth, and the factor also needs to be added as a simple extra predictor.
 This gives you a full factorial.
-**Note** if the `by` predictor is numeric, it is **not** an interaction, but its own main effect. 
+**Note** if the `by` predictor is numeric, it is **not** an interaction, but its own main effect.
 Numeric interactions we do differently (see later section).
 The results here indicate that the different clarities do alter the price.
 
@@ -301,10 +302,10 @@ broom::tidy(model2) %>%
 There are two things to notice, when combining parametrics and smooths.  
 1) While the parametric stats have `estimate` and `st.error` as we are used to,
 diagnostics for the smooths are more complicated and are provided with the `edf` measure, which I am definitely not the best person to explain.  
-2) The parametric factors have very strange annotations, and it looks like you are given options for linear, quadratic, cubic, and other polynomial fits. 
-Be assured, you are not. 
-This is just the odd way base R provides outputs on factors. 
-They map perfectly on the factor levels of the clarity variable row-by-row.
+2) The parametric factors have very strange annotations, and it looks like you are given options for linear, quadratic, cubic, and other polynomial fits.
+   Be assured, you are not.
+   This is just the odd way base R provides outputs on factors.
+   They map perfectly on the factor levels of the clarity variable row-by-row.
 
 Let's have a look at them plotted.
 
@@ -315,13 +316,13 @@ plot(model2)
 
 <img src="index_files/figure-html/unnamed-chunk-9-1.png" alt="Base R mgcv plot of the carat smooth for the reference clarity level, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-2.png" alt="Base R mgcv plot of the carat smooth for clarity SI2, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-3.png" alt="Base R mgcv plot of the carat smooth for clarity SI1, essentially flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-4.png" alt="Base R mgcv plot of the carat smooth for clarity VS2, essentially flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-5.png" alt="Base R mgcv plot of the carat smooth for clarity VS1, flat at zero across carat" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-6.png" alt="Base R mgcv plot of the carat smooth for clarity VVS2, flat until about 3 carats then dropping steeply with wide confidence bands" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-7.png" alt="Base R mgcv plot of the carat smooth for clarity VVS1, flat until about 3 carats then declining slightly" width="30%" /><img src="index_files/figure-html/unnamed-chunk-9-8.png" alt="Base R mgcv plot of the carat smooth for clarity IF, flat until about 3 carats then declining with widening confidence bands" width="30%" />
 
-Now, we get quite a lot of plots! 
+Now, we get quite a lot of plots!
 One per smooth we have.
-But again, not pretty, and actually very hard to descipher. 
+But again, not pretty, and actually very hard to descipher.
 To make them nicer, we need again to make some new data to predict on, and this time add another level of complexity, namely the `by` variable.
-The complexity lies in that the `by` variable needs to have _each_ level represented in the data, with the range of the carat for _each_ of them, giving us long data with the carat range being duplicated for as many as the levels in `by`. 
-For this I like using `expand_grid`. 
-This function does exatly that, given the various column names and range of data for each, it expands so that every possible combination is created as a data frame. 
+The complexity lies in that the `by` variable needs to have _each_ level represented in the data, with the range of the carat for _each_ of them, giving us long data with the carat range being duplicated for as many as the levels in `by`.
+For this I like using `expand_grid`.
+This function does exatly that, given the various column names and range of data for each, it expands so that every possible combination is created as a data frame.
 
 
 ```r
@@ -338,11 +339,11 @@ dim(pred_data)
 ## [1] 8000    2
 ```
 
-See how the dimensions of `pred_data` is 8000 rows, and 2 columns. 
+See how the dimensions of `pred_data` is 8000 rows, and 2 columns.
 `clarity` has 8 levels, and we asked to `carat` have the length of `1000`, $ 8 x 1000 = 8000 $, and then one column for each.
 Pretty neat!
 
-Again, we will use `pred_data` to the `new_data` argument in `predict` so we can get predictions based on our model on this ideal data setup. 
+Again, we will use `pred_data` to the `new_data` argument in `predict` so we can get predictions based on our model on this ideal data setup.
 
 
 ```r
@@ -369,9 +370,9 @@ pred_data %>%
 
 ![Predicted price against carat faceted by clarity with a shared y-axis. The ggplot gam line is flat near zero, while IF, VVS1 and VVS2 predictions plunge to huge negative values at high carats.](index_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
 
-Ok, this still looks.... weird. 
+Ok, this still looks.... weird.
 Well, the model is not well suited to the data, but it works for making the point of how to plot interactions.
-This looks weird because the predictions are odd based on the data and model, and the scaling is very different for the different types of clarities. 
+This looks weird because the predictions are odd based on the data and model, and the scaling is very different for the different types of clarities.
 We'll let each subplot have a different y-scale, so that we can inspect the associations better.
 
 
@@ -393,15 +394,15 @@ pred_data %>%
 
 So now we can see each better and whats going on.
 The `I1` clarity is a straight up hill, and `VS1` is also looking meaningful.
-But it is really where we are projecting predictions on the clarity-carat interaction into levels of carat that don't exist for the specific clarity. 
+But it is really where we are projecting predictions on the clarity-carat interaction into levels of carat that don't exist for the specific clarity.
 They just look bananas, but there you have them at least, plotted interactions from gams using numeric and factor interaction.
 
 
 ## GAM interactions between two numerics
 Interactions between two numerics are in some ways more straight forward, in others super difficult.
-Imagining and visualising interactions between two numerics is hard, you cannot make different regression lines as you do a factor, it would be one line per value. 
+Imagining and visualising interactions between two numerics is hard, you cannot make different regression lines as you do a factor, it would be one line per value.
 I mean you *can* but it would be hard to interpret.
-What it commonly done is make heatplots, or contour plots. 
+What it commonly done is make heatplots, or contour plots.
 
 
 
@@ -421,7 +422,7 @@ broom::tidy(model3)
 ```
 
 Just like with numeric-factor interactions, each predictor in an interaction should be added in its own smooth in the model, and the function `ti` creates an interaction between the two (one of several, really).
-Since all out terms are smooths, we don't need to bind the table with another tidier for the parametric effects, nice and neat. 
+Since all out terms are smooths, we don't need to bind the table with another tidier for the parametric effects, nice and neat.
 
 So let's get to plotting!
 
@@ -438,7 +439,7 @@ I prefer heatplots with contours on top, becasue I find heatplots easier to unde
 
 Let's recreate those three plots.
 
-We want one per main effect, and the interaction between them. 
+We want one per main effect, and the interaction between them.
 I would then make three datassets, one for each, as we want them plotted as independent of the other two effects.
 To do that, the main effects need to have a dataset where the main effect you want to predict varies, the other at `0`, and specify to the `predict` function which model term to predict with.
 
@@ -491,7 +492,8 @@ ggplot(table_pred, aes(x=table, y=fit)) +
 ![ggplot of the predicted table main effect: roughly flat around 4000 from 43 to 80, then rising sharply to about 18000 at 95 with a widening ribbon.](index_files/figure-html/unnamed-chunk-15-1.png)<!-- -->
 
 
-Very nice! We now have plottet both main effects, and they looks like the plots from `plot` just better.
+Very nice!
+We now have plottet both main effects, and they looks like the plots from `plot` just better.
 
 To get the interaction, we need to do as we did with the factor, meaning each value of `table` must be combined with each value of `carat`.
 We use  `expand_grid` again.
@@ -531,11 +533,11 @@ ggplot(ct_int_pred, aes(x=carat, y=table)) +
 ![Heat map of predicted price over carat (x) and table (y) in shades of blue with white contour lines; the darkest values are at high carat and high table, the lightest at high carat and low table.](index_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
 
 And there you have it.
-Interactions and smooths and all. 
-Now you can alter the colour schemes, legends, theme and what you need using the standard `ggplot2` grammar. 
+Interactions and smooths and all.
+Now you can alter the colour schemes, legends, theme and what you need using the standard `ggplot2` grammar.
 
-Hope it helps you in your endevours. 
-It tok me ages to understand the whole `predict` thing, and how to make it work. 
+Hope it helps you in your endevours.
+It tok me ages to understand the whole `predict` thing, and how to make it work.
 So I hope it helps someone figure it out easier, so you can look at your results with less ache than I had!
 
 ## Edit
@@ -552,5 +554,5 @@ ct_int_pred %>%
 
 ![Predicted price against carat with one line per table value, coloured from dark blue (low table) to light blue (high table). The lines fan out after 2 carats, low table upwards and high table downwards.](index_files/figure-html/unnamed-chunk-18-1.png)<!-- -->
 
-It's mighty pretty though! 
+It's mighty pretty though!
 

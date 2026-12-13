@@ -365,8 +365,7 @@ render_status
 
     [1] TRUE
 
-The pdf is rendering and returning `TRUE`,
-so, my `tryCatch` is doing exactly what I want.
+The pdf is rendering and returning `TRUE`, so, my `tryCatch` is doing exactly what I want.
 This is important when we create a full pipeline, so that we can abort the process if the pdf is not being generated.
 
 Now that all the meta-data and the content pdf we need to initiate an archive is ready in our list, we need to start talking to Zenodo.
@@ -402,8 +401,7 @@ There are (usually) three main parts of most queries to API's,
 3.  something we sent to the API (the body)
 
 In {httr2} this process is done through a series of steps that we usually will pipe into each other like below.
-Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs,
-and then we add the Zenodo meta-data to the body of the request.
+Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs, and then we add the Zenodo meta-data to the body of the request.
 
 Once our request looks like we want to, we finish with `performing` the request.
 Notice how all these functions start with the `req_` prefix, indicating that these are functions to building a request.
@@ -609,7 +607,8 @@ Meaning we can delete the entire archive, because it has not been published yet.
 Once we publish though, we have a DOI, which is persistent and we can't take it back.
 Something I am painfullly aware of in that I have a post that was published twice under two different DOIs as I was working on the pipeline.
 
-I feel silly that happened, but now that it's done it's done. I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
+I feel silly that happened, but now that it's done it's done.
+I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
 
 Ok, back to the process.
 We want to actually publish the results.

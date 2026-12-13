@@ -32,15 +32,11 @@ summary: |
   At the end of the workshop you will have a grasp of the Tidyverse way of working with data, and have learned new ways of efficiently working with data in R.
 ---
 
-R has become a popular tool for statistical analysis. However, the sheer number
-of packages for data preparation and analysis makes R code heterogeneous, hard
-to read, and error-prone.
+R has become a popular tool for statistical analysis.
+However, the sheer number of packages for data preparation and analysis makes R code heterogeneous, hard to read, and error-prone.
 
-The Tidyverse is a collection of packages that work well together, with
-particular emphasis on streamlining data wrangling (reshaping data, adding or
-removing variables, and so on) in a syntax that mimics natural language. Its
-aim is to make code easier both to write and to read, through a unified
-interface.
+The Tidyverse is a collection of packages that work well together, with particular emphasis on streamlining data wrangling (reshaping data, adding or removing variables, and so on) in a syntax that mimics natural language.
+Its aim is to make code easier both to write and to read, through a unified interface.
 
 ## What it covers
 
@@ -56,22 +52,16 @@ The workshop works through seven short tutorials, each building on the last:
 
 ## Practising as you go
 
-The tutorials ship as an R package, built with
-[learnr](https://rstudio.github.io/learnr/). Each one runs in the browser with
-small R consoles where learners try things out, with the tidyverse and the
-[palmerpenguins](https://allisonhorst.github.io/palmerpenguins/) data already
-loaded. Exercises are checked as you go with
-[gradethis](https://pkgs.rstudio.com/gradethis/), and the plotting and subsetting tutorials end with a short quiz.
+The tutorials ship as an R package, built with [learnr](https://rstudio.github.io/learnr/).
+Each one runs in the browser with small R consoles where learners try things out, with the tidyverse and the [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/) data already loaded.
+Exercises are checked as you go with [gradethis](https://pkgs.rstudio.com/gradethis/), and the plotting and subsetting tutorials end with a short quiz.
 
 ## Who it is for
 
-The workshop is for R beginners, and for intermediate users who know base R
-well but want to learn the Tidyverse way of working with data. By the end, you
-will have a grasp of that way of working, and new ways of handling data
-efficiently in R.
+The workshop is for R beginners, and for intermediate users who know base R well but want to learn the Tidyverse way of working with data.
+By the end, you will have a grasp of that way of working, and new ways of handling data efficiently in R.
 
 ## How it runs
 
-The workshop combines presentation, live coding and exercises. It was first
-developed to run as a webinar, and can be expanded to a single or a two-day
-workshop.
+The workshop combines presentation, live coding and exercises.
+It was first developed to run as a webinar, and can be expanded to a single or a two-day workshop.

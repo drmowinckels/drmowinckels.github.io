@@ -110,7 +110,9 @@ No immunology, no metabolomics, no exercise physiology, no muscle biopsy studies
 The evidence base is drawn exclusively from the cognitive-behavioural research tradition.
 
 {{< callout type="important" title="Zero biomedical references" >}}
-A national guideline for a neurological disease cites no immunology, no metabolomics, no exercise physiology, and no muscle biopsy studies. The entire evidence base comes from the cognitive-behavioural research tradition. Norwegian-produced research on ME/CFS, from the Fluge/Mella group at Haukeland, is also absent.
+A national guideline for a neurological disease cites no immunology, no metabolomics, no exercise physiology, and no muscle biopsy studies.
+The entire evidence base comes from the cognitive-behavioural research tradition.
+Norwegian-produced research on ME/CFS, from the Fluge/Mella group at Haukeland, is also absent.
 {{< /callout >}}
 
 This is a striking omission when you consider what's been published:
@@ -128,11 +130,15 @@ Yet the Norwegian guideline moves in the opposite direction.
 {{< callout type="warning" title="Focus less on PEM" >}}
 The guideline states: *"Erfaringer viser at kognitive teknikker kan være en hjelp i å fokusere mindre på PEM og andre symptomer"* (Experiences show that cognitive techniques can help focus less on PEM and other symptoms).
 
-PEM is an objective physiological response documented through muscle biopsies and exercise testing. Telling patients to "focus less" on PEM is like telling a diabetic to pay less attention to their blood glucose. The measurement reflects a real physiological state, and ignoring it makes the underlying process worse.
+PEM is an objective physiological response documented through muscle biopsies and exercise testing.
+Telling patients to "focus less" on PEM is like telling a diabetic to pay less attention to their blood glucose.
+The measurement reflects a real physiological state, and ignoring it makes the underlying process worse.
 {{< /callout >}}
 
 {{< callout type="warning" title="Belief in recovery as medical advice" >}}
-The guideline includes an unreferenced claim that patients who recovered describe believing in recovery as "absolutely essential." This is included in the professional rationale for the activity recommendation. It implicitly places blame on patients who remain ill and is incompatible with biomedical understanding of the disease.
+The guideline includes an unreferenced claim that patients who recovered describe believing in recovery as "absolutely essential."
+This is included in the professional rationale for the activity recommendation.
+It implicitly places blame on patients who remain ill and is incompatible with biomedical understanding of the disease.
 {{< /callout >}}
 
 The guidelines also contain no discussion of harm from any recommended intervention.
@@ -140,7 +146,10 @@ And they use "bør" (should), a strong normative recommendation, for interventio
 That's not how GRADE methodology works.
 
 {{< callout type="important" title="Strong recommendations on weak evidence" >}}
-The guideline's own GRADE assessments show LOW to VERY LOW confidence in the evidence for CBT and graded activity. Yet it uses "bør" (should), a strong normative recommendation where benefits should clearly outweigh harms. GRADE methodology says low-confidence evidence should produce conditional recommendations ("kan"/may), not strong ones. And there is no discussion of harms at all.
+The guideline's own GRADE assessments show LOW to VERY LOW confidence in the evidence for CBT and graded activity.
+Yet it uses "bør" (should), a strong normative recommendation where benefits should clearly outweigh harms.
+GRADE methodology says low-confidence evidence should produce conditional recommendations ("kan"/may), not strong ones.
+And there is no discussion of harms at all.
 {{< /callout >}}
 
 ## How did it end up like this?

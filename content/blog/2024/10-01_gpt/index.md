@@ -316,9 +316,7 @@ So I played around until I found a model that seemed to do the jobs nicely.
 
 So, now I will have summaries for all my posts!
 They might not be the absolute best (nothing made with AI ever is), but at least there are summaries there.
-I just need to remember to always write my own post summaries from now on,
-which should be easy enough :P
-And I also need to figure out how to update all those Zenodo descriptions, with these new summaries.
+I just need to remember to always write my own post summaries from now on, which should be easy enough :P And I also need to figure out how to update all those Zenodo descriptions, with these new summaries.
 
 ``` r
 #' Check if post is draft

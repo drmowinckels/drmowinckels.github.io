@@ -19,10 +19,10 @@ description: Follow my guide to update blogdown from knitting `.html` to `.md`, 
 ```{r setup, include=F}
 ```
 
-For more than a year now I have avoided updating my hugo-version on netlify and updating my theme because there was _a lot_ of work that needed to be done to make that happen. 
-I did not really have enough time or motivation to actually get it sorted, as it involved understanding theme changes and hugo changes. 
+For more than a year now I have avoided updating my hugo-version on netlify and updating my theme because there was _a lot_ of work that needed to be done to make that happen.
+I did not really have enough time or motivation to actually get it sorted, as it involved understanding theme changes and hugo changes.
 
-But last week I finally got working on it, and decided I would not stop until I had it done. 
+But last week I finally got working on it, and decided I would not stop until I had it done.
 I hoped this would take a day or two, my [toggl](https://toggl.com/) tells me I did almost 5 days of work to get it working.
 OK, some of that was also preparing for contributing some changes to my theme, but still.
 I hit _a lot_ of extra hurdles, and I'll try to document them all here, so that others might benefit from my struggles and avoid having to spend so much time in getting their blogdown updated.
@@ -39,24 +39,24 @@ So let's get to it!
 
 {{< giphy id="3o7TKtZ6eYyq506j04" alt="Black-and-white I Love Lucy clip of Lucy pacing a living room and giving up while another woman sits on the sofa, introducing the first big change: knitting md instead of html." >}}
 
-This was a major change to how I work. 
-After discussions with [Maëlle Salmon](https://twitter.com/ma_salmon) and [Steph Locke](https://twitter.com/TheStephLocke) about the caveats of blogdown rendering directly from `.Rmd` to `.html`, I decided to follow their advice and change the way I make content for my webpage. 
+This was a major change to how I work.
+After discussions with [Maëlle Salmon](https://twitter.com/ma_salmon) and [Steph Locke](https://twitter.com/TheStephLocke) about the caveats of blogdown rendering directly from `.Rmd` to `.html`, I decided to follow their advice and change the way I make content for my webpage.
 
-To be concise, blogdown is usually used with [go hugo](https://gohugo.io/) a static webpage builder. 
-Hugo renders markdown `.md` to `html` (plus some extra things, we will see some later), and basically sets up all the internal logics of your webpage as long as you theme is correctly set up. 
-This is super convenient, and is one of the things that makes it popular. 
-Blogdown renders directly from `.Rmd` to `.html`, meaning it circumvents hugo's processing of `md` to `html`. 
+To be concise, blogdown is usually used with [go hugo](https://gohugo.io/) a static webpage builder.
+Hugo renders markdown `.md` to `html` (plus some extra things, we will see some later), and basically sets up all the internal logics of your webpage as long as you theme is correctly set up.
+This is super convenient, and is one of the things that makes it popular.
+Blogdown renders directly from `.Rmd` to `.html`, meaning it circumvents hugo's processing of `md` to `html`.
 This can cause some unwanted issues when rendering pages, all depending on your theme.
-It can also make it difficult to maintain your webpage over time, as small changes might prompt or make it necessary to re-knit old posts, and we all know how difficult it can be with R-versions and package-versions over time. 
+It can also make it difficult to maintain your webpage over time, as small changes might prompt or make it necessary to re-knit old posts, and we all know how difficult it can be with R-versions and package-versions over time.
 
 Furthermore, blogdown does not take _real_ advantage of hugo [page bundles](https://gohugo.io/content-management/page-bundles/).
-Page bundles are great as instead of making a single file for a post, you create a `subfolder` for the post (i.e. sub-folder is the posts slug), and the document file is simply called `index.Rmd`. 
-Bundles will have all files within the sub-folder copied over to `public` (where hugo by default places all rendered website), meaning your post can work with relative file paths. 
-Previously, you needed to have an awkward workflow having (for instance) data or image files in a location for your `.Rmd` to access, and _also_ in `static` for it to be copied over to the website resources. 
+Page bundles are great as instead of making a single file for a post, you create a `subfolder` for the post (i.e. sub-folder is the posts slug), and the document file is simply called `index.Rmd`.
+Bundles will have all files within the sub-folder copied over to `public` (where hugo by default places all rendered website), meaning your post can work with relative file paths.
+Previously, you needed to have an awkward workflow having (for instance) data or image files in a location for your `.Rmd` to access, and _also_ in `static` for it to be copied over to the website resources.
 such a pain, using bundles makes all this a thing of the past!
 
-Lastly, in my case my theme relied on using the code fencing in the `md`s (i.e. the back-ticks used in `md`'s to indicate that there piece of text is code) for it to format the code with code highlighting. 
-Because blogdown renders directly to `html` there is not code fencing and all my code just looked like the normal blog text. 
+Lastly, in my case my theme relied on using the code fencing in the `md`s (i.e. the back-ticks used in `md`'s to indicate that there piece of text is code) for it to format the code with code highlighting.
+Because blogdown renders directly to `html` there is not code fencing and all my code just looked like the normal blog text.
 This made for pretty hard to read posts.
 
 function(s) s*100
@@ -67,7 +67,7 @@ That does not look as good or understandable as
 function(s) s*100
 ```
 
-I was not the only blogdowner using this theme that met this [issue](https://github.com/victoriadrake/hugo-theme-introduction/issues/127). 
+I was not the only blogdowner using this theme that met this [issue](https://github.com/victoriadrake/hugo-theme-introduction/issues/127).
 To get syntax highlighting working again, meant circumventing blogdowns html, and letting hugo do the `md -> html`
 
 So what we are trying to do is to make `Rmd -> md` in R, so we can work with code chunks, then let hugo do the `md -> html`.
@@ -79,21 +79,21 @@ b) force `.Rmd` to knit to `.md`
 c) stop using `blogdown::serve_site()`  
 d) apply small changes to `config.toml`  
 
-Both of these are things we want to do to make sure that we make `.md`'s that hugo will convert to `.html` rather than having blogdown make the `.html`. 
-This means we take advantage of lots of brilliant hugo features, that we are missing out of when using blogdown. 
+Both of these are things we want to do to make sure that we make `.md`'s that hugo will convert to `.html` rather than having blogdown make the `.html`.
+This means we take advantage of lots of brilliant hugo features, that we are missing out of when using blogdown.
 
 #### a) start using page bundles  
 I've already hinted as some of the brilliance of page bundles, but a great explanation of it can be found in [Alison Hill's post on page bundles](https://alison.rbind.io/post/2019-02-21-hugo-page-bundles/), where also I got the information on how to switch to page bundles.
 
-To enable page bundles for blogdown you need to do some alteration in your `.Rprofile`, so that when you start a new post through the addin some information is already pre-chosen for you. 
-That way you won't need to set it _each time_ your self. 
+To enable page bundles for blogdown you need to do some alteration in your `.Rprofile`, so that when you start a new post through the addin some information is already pre-chosen for you.
+That way you won't need to set it _each time_ your self.
 
 ```{r, eval = FALSE}
 # install.packages("usethis") 
 usethis::edit_r_profile(scope = "project")
 ```
 
-Mine looks like so: 
+Mine looks like so:
 
 ```{r, eval = FALSE}
 # in .Rprofile of the website project
@@ -110,11 +110,11 @@ options(blogdown.new_bundle = TRUE,        # force making page bundle (i.e folde
 
 ```
 
-You'll need to restart R for the profile to be implemented, and from then on you will be working with page bundles instead of single files. 
+You'll need to restart R for the profile to be implemented, and from then on you will be working with page bundles instead of single files.
 Just put your data and extra images, whatever you need, inside the post folder and they will be ported together with the post it self.
 
 **What about all my old posts**?
-Good question. 
+Good question.
 In my case I needed to re-knit everything, so that I would get the files created correctly for the bundle.
 Thankfully last year was unfruitful blog-wise due to a pretty abyssal personal year.
 So the poor blogging was a saviour when doing this, as there was not too much to redo.
@@ -135,9 +135,9 @@ I "just" had to go through each and make sure I could knit them, while also appl
 
 #### b) force `.Rmd` to knit to `.md`  
 
-Second thing is to make sure you get an `.md` file of your post. 
+Second thing is to make sure you get an `.md` file of your post.
 Blogdown actually does render an `.md` before rendering the `.html` but that intermediary file is discarded once the `.html` is done.
-We want to keep it, and thankfully we can tell blogdown to _not_ delete it. 
+We want to keep it, and thankfully we can tell blogdown to _not_ delete it.
 
 in the `yaml` of the post, you should replace `output: html_document` with:
 
@@ -147,18 +147,18 @@ output:
     keep_md: yes
 ```
 
-This will make the `md` remain after the `html` is rendered. 
+This will make the `md` remain after the `html` is rendered.
 
 Since we want this to happen to every post we make, we should make sure it ends up in each yaml.
-To do so we should alter or create an archetype for the blogpost. 
+To do so we should alter or create an archetype for the blogpost.
 
 Alison has also written a great post about [hugo archetypes](https://alison.rbind.io/post/2019-02-19-hugo-archetypes/), where you can get some great information about it.
-Archetypes depend on your theme, so really you should look at the archetypes already existing in your theme and see what your options are. 
+Archetypes depend on your theme, so really you should look at the archetypes already existing in your theme and see what your options are.
 
-In this case, we are adding something to the archetype which does not already exist, we want to add the yaml bit above, so that is ends up in every new post. 
+In this case, we are adding something to the archetype which does not already exist, we want to add the yaml bit above, so that is ends up in every new post.
 
 If your project does not already have an `archetypes` folder, make one, and create a file within that folder again with the name of your archetype.
-You can have several archetypes, maybe you have a series of posts with some specific yaml content or the like, and you should therefore name them something that makes it obvious to you what the archetype contains. 
+You can have several archetypes, maybe you have a series of posts with some specific yaml content or the like, and you should therefore name them something that makes it obvious to you what the archetype contains.
 
 
 In my archetype for blogpost, it looks like so:
@@ -181,21 +181,21 @@ image: index_files/
 
 ```
 
-where I have made sure that I am the author, that date and title are auto-filled, and a reminder to me to add an `image` for my post, which is important to the adjustment I made to my theme (the grid of posts with the images). 
+where I have made sure that I am the author, that date and title are auto-filled, and a reminder to me to add an `image` for my post, which is important to the adjustment I made to my theme (the grid of posts with the images).
 I'll get to `always_allow_html: true` later.
 
-Notice also I have added the snippet of `yaml` from above. 
-This means that every post based on this archetype will have a yaml containing the information I need to make sure it is keeping the `md` made. 
+Notice also I have added the snippet of `yaml` from above.
+This means that every post based on this archetype will have a yaml containing the information I need to make sure it is keeping the `md` made.
 
 
 #### c) stop using `blogdown::serve_site()`  
 
-now, we need to stop using `blogdown::serve_site()` because it messes up with the above workflow. 
-If you have knit an `.Rmd` before you will have noticed that it makes a folder called `[title]_files/`. 
-In this folder, all images, widgets etc. from your code chunks in the `.Rmd` are stored, so that the end document has access to what the code has made. 
-Blogdown has a pipeline that takes this folder, renames it and places in static, and also alters come pieces in the `html` to access the files from this renames and relocated folder. 
-We don't want this any more. 
-Since we are bundling the page, the folder made for the post is within the bundled folder, meaning it will be ported with all other files and all paths are already working. 
+now, we need to stop using `blogdown::serve_site()` because it messes up with the above workflow.
+If you have knit an `.Rmd` before you will have noticed that it makes a folder called `[title]_files/`.
+In this folder, all images, widgets etc. from your code chunks in the `.Rmd` are stored, so that the end document has access to what the code has made.
+Blogdown has a pipeline that takes this folder, renames it and places in static, and also alters come pieces in the `html` to access the files from this renames and relocated folder.
+We don't want this any more.
+Since we are bundling the page, the folder made for the post is within the bundled folder, meaning it will be ported with all other files and all paths are already working.
 If you run `blogdown::serve_site()` it will mess up the nice changes we have made!
 
 The new way I work now is that I run `hugo serve` in the terminal tab of Rstudio,
@@ -213,11 +213,11 @@ Web Server is available at http://localhost:1313/ (bind address 127.0.0.1)
 Press Ctrl+C to stop
 ```
 
-Then I can have the `http://localhost:1313/` page open in my browser, to watch the changes I make to my posts render. 
-In Rstudio, I work with the `.Rmd` files, and when I want to see how things look, I render the page (i.e. knit it with `cmd/ctrl`+ `shift` `k`). 
-After the page knits, the changes will appear in the browser. 
+Then I can have the `http://localhost:1313/` page open in my browser, to watch the changes I make to my posts render.
+In Rstudio, I work with the `.Rmd` files, and when I want to see how things look, I render the page (i.e. knit it with `cmd/ctrl`+ `shift` `k`).
+After the page knits, the changes will appear in the browser.
 
-I find this to be just as convenient as before, actually a little more convenient that `serve_site`, because it will not do loops of doom when something is wrong in the code chunks, it will just fail to knit, and I can see the error message clearly. 
+I find this to be just as convenient as before, actually a little more convenient that `serve_site`, because it will not do loops of doom when something is wrong in the code chunks, it will just fail to knit, and I can see the error message clearly.
 
 
 #### d) apply small changes to `config.toml` 
@@ -227,19 +227,19 @@ It is the main source for easily changing certain parameters for your page, pers
 When you start a webpage using blogdown, this file will already have some small changes to it, so that it works well with blogdown.
 If you change your workflow like I have, you will need to do some more changes.
 
-The `ignoreFiles` list must be expanded. 
+The `ignoreFiles` list must be expanded.
 Because our posts are making `html` we have to tell hugo to ignore them, or else they will prevent hugo from turning the  `md`'s to `html`!
 Hugo is smart, it will not render something already rendered, but in our case we want it to!
-Since our posts are bundled we add `index\\.html` to the ignore list, and then it will not port those with the bundles pages, leaving the rendering to hugo. 
+Since our posts are bundled we add `index\\.html` to the ignore list, and then it will not port those with the bundles pages, leaving the rendering to hugo.
 
-You might also need to add some more, depending on your theme and other pages. 
-In my case, I want hugo to ignore the `about.html` also, to ignore some files in the static folder if they are made (i.e. this would happen if I ran serve_site by accident), and to ignore the `README` files which are just repository information. 
+You might also need to add some more, depending on your theme and other pages.
+In my case, I want hugo to ignore the `about.html` also, to ignore some files in the static folder if they are made (i.e. this would happen if I ran serve_site by accident), and to ignore the `README` files which are just repository information.
 
 ```
 ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.html", "static/blog/\\*_files/", "README"] 
 ```
 
-Another thing for the toml is to make sure that html within the `md`s are rendered. 
+Another thing for the toml is to make sure that html within the `md`s are rendered.
 By default, hugo will not render things written in html.
 While plain markdown (`md`) does render it, hugo will omit it.
 
@@ -249,7 +249,8 @@ If you look into the `html` made by hugo, you will suddenly see a bit looking li
 <!-- raw html omitted -->
 ``` 
 
-This was madness to me. I had no idea where this was coming from.
+This was madness to me.
+I had no idea where this was coming from.
 I first thought it was a blogdown thing, and was frantically searching around in blogdown forums and github issues to figure it out.
 I found many people saying I needed `always_allow_html: true` in the yaml to make it work.
 Which I did, and it did not really work, I say really because it worked for most but not all cases (I could not get html widgets to work).
@@ -273,7 +274,8 @@ and presto! site was also rendering html content and widgets!
  
 Then once I had that in place, I needed to figure out what in my theme had changed, to work with newer hugo.
 This was a bit of a pain, a lot of internal logic in my theme had changed, and I needed to find them to get it fixed.
-One main thing was that projects, blog etc. were altered to work with page bundles. Once I understood this it became more clear what I needed to do.
+One main thing was that projects, blog etc. were altered to work with page bundles.
+Once I understood this it became more clear what I needed to do.
 Rather than have `content/projects/ggseg.Rmd` I needed to have `content/projects/ggseg/index.Rmd` just like the blogposts.
 I did this for my projects, but they were still not displaying.
 
@@ -296,9 +298,11 @@ Projects featured here are R-package development.
 While I am a scientist and have lost of research projects ongoing, here I'd rather showcase the wonderful world of development I have started exploring.
 ```
 
-This was also necessary for `contents/blog`. Once those were in place, the main bulk of my page was working again.
-The remainder is very theme specific and a result of me tweaking my theme a lot within the `layouts` folder. 
-I don't recommend doing many `layouts` changes, keep them minimal. In the new version I have now I have few extra layouts.
+This was also necessary for `contents/blog`.
+Once those were in place, the main bulk of my page was working again.
+The remainder is very theme specific and a result of me tweaking my theme a lot within the `layouts` folder.
+I don't recommend doing many `layouts` changes, keep them minimal.
+In the new version I have now I have few extra layouts.
 
 ## 3. figuring out why local rendering was fine, while netlify was not implementing css  
 
@@ -306,12 +310,12 @@ After all this, `hudo serve` was rendering fine locally, and I started pushing a
 Thank you for this option!
 Again, Alison Hill has an [amazing post](https://alison.rbind.io/post/2019-03-04-hugo-troubleshooting/)  on troubleshooting your build.
 I was seeing the problem she points to in #2, my page on netlify was not implementing the css, making the page look like some joke of a webpage from the early 90s (sans colours).
-I tried everything in that post, to no avail. 
+I tried everything in that post, to no avail.
 My css was not being applied.
 
-[Maëlle Salmon](https://twitter.com/ma_salmon)  to the rescue again, telling me to have a look in my developers console. 
-I am no developer, at least I don't' think of myself as one, so I forget about this. 
-In the rendered netlify page, I right clicked, chose `Inspect` and in the pane that opened chose the `console`. 
+[Maëlle Salmon](https://twitter.com/ma_salmon)  to the rescue again, telling me to have a look in my developers console.
+I am no developer, at least I don't' think of myself as one, so I forget about this.
+In the rendered netlify page, I right clicked, chose `Inspect` and in the pane that opened chose the `console`.
 I have used the `elements` page a lot, to figure out where I could tweak my css to look like I wanted, and do find where other issues might arise, but I've not really ever used the console!
 
 and in the console was this beauty of an error:
@@ -330,8 +334,8 @@ Put a bit of information in your `netlify.toml`(not the `config.toml`!):
     Access-Control-Allow-Origin = "*"
 ```
 
-I'm really unsure what it does, or why it is needed. 
-I know quite some bloggers using blogdown, hugo and netlify that have not had this issue. 
+I'm really unsure what it does, or why it is needed.
+I know quite some bloggers using blogdown, hugo and netlify that have not had this issue.
 If you encounter it, I hope this pops up for you and you get it solved!
 
 ## Webpage updated!
@@ -343,4 +347,5 @@ On a newer hugo, with an updated theme, and new theme tweaks I'm really fond of.
 knitr::include_graphics("lucille_sassy.gif")
 ```
 
-In the future, perhaps we don't need to do a lot of this cumbersome stuff, if [hugodown](https://github.com/r-lib/hugodown) gets developed and matures. I have high hopes for this package!
+In the future, perhaps we don't need to do a lot of this cumbersome stuff, if [hugodown](https://github.com/r-lib/hugodown) gets developed and matures.
+I have high hopes for this package!

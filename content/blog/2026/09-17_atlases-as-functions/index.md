@@ -79,7 +79,8 @@ For a dataset, it is not so pleasant.
 ## Let me show you, rather than assert it
 
 I did not want to take my own word for this, so I built the smallest possible demonstration.
-Two throwaway packages. `pkgA` ships both a function and a dataset:
+Two throwaway packages.
+`pkgA` ships both a function and a dataset:
 
 ```r
 # pkgA/R/a.R
@@ -110,8 +111,7 @@ ERROR: lazy loading failed for package 'pkgB'
 There it is.
 Drop the two `dkdata` lines and `pkgB` installs happily.
 
-The reason is that a dataset in `data/` never enters the package's _namespace_ at all.[^namespace]
-It lives in a separate lazy-load database that `::` knows how to reach into — `pkgA::dkdata` works fine — but `importFrom()` looks in the namespace, and the namespace does not have it.
+The reason is that a dataset in `data/` never enters the package's _namespace_ at all.[^namespace] It lives in a separate lazy-load database that `::` knows how to reach into — `pkgA::dkdata` works fine — but `importFrom()` looks in the namespace, and the namespace does not have it.
 There is no `export()` directive you can write to change that, because there is nothing in the namespace to export.
 
 So the ggsegverse, as I wanted it to exist, was not buildable with atlases as data objects.

@@ -58,7 +58,8 @@ Think of `MARGIN` as telling R "keep these dimensions, collapse everything else.
 That's where the magic happens.
 
 I'm going to be honest - when I first encountered `apply()`, the `MARGIN` parameter confused the heck out of me.
-"Why do I need to specify margins? What does that even mean?"
+"Why do I need to specify margins?
+What does that even mean?"
 But once it clicked, I realized how powerful this function is for working with structured data.
 Understanding `apply()` properly will save you from writing many unnecessary loops when working with matrix-like data.
 
@@ -91,7 +92,8 @@ Now, let's see what happens when we apply `sum()` across different margins:
 apply(test_matrix, MARGIN = 1, FUN = sum)
 ```
 
-Notice what happened? We got 4 values - one for each row.
+Notice what happened?
+We got 4 values - one for each row.
 `MARGIN = 1` means "for each row, apply the function and give me one result."
 So R took each row, summed up all the values in that row, and gave us back a vector of 4 sums.
 
@@ -115,9 +117,8 @@ Everything else gets collapsed by your function.
 
 ## Real-world example: Student grades
 
-Okay, let's move beyond toy examples. 
-Imagine
-Each row is a student, each column is an assignment.
+Okay, let's move beyond toy examples.
+Imagine Each row is a student, each column is an assignment.
 This is actually a really common data structure in many fields - observations in rows, variables in columns.
 
 ```{r}
@@ -152,8 +153,8 @@ student_averages <- apply(grades, MARGIN = 1, FUN = mean)
 student_averages
 ```
 
-See how clean that is? 
-No loops, no indexing nightmares. 
+See how clean that is?
+No loops, no indexing nightmares.
 Just "hey R, for each student (row), calculate the mean."
 If you want to use the names of the dimensions instead of the numbers, you will need to give the `dimensions` names first.
 We have so far given each column and each row a name, but we haven't named the row and column themselves.
@@ -172,7 +173,8 @@ dimnames(grades)
 apply(grades, MARGIN = "Student", FUN = mean)
 ```
 
-What about assignment difficulty? We can look at the average score for each assignment by working down the columns:
+What about assignment difficulty?
+We can look at the average score for each assignment by working down the columns:
 
 ```{r}
 #| label: assignment-averages
@@ -192,7 +194,8 @@ Compare this to what you'd have to do with a for loop - you'd need to initialize
 The function you pass to `apply()` can be anything that makes sense for your data.
 Let's explore some other common operations you might want to do with gradebook data.
 
-Want to know how consistent each student's performance is? Standard deviation tells you that:
+Want to know how consistent each student's performance is?
+Standard deviation tells you that:
 
 ```{r}
 #| label: other-functions
@@ -229,12 +232,12 @@ We can make this more readable by looking up the actual assignment names:
 colnames(grades)[apply(grades, 1, which.min)]
 ```
 
-Now that's informative! 
+Now that's informative!
 Three students struggled most with Quiz2.
 
 ## Custom functions with apply
 
-You're not limited to built-in functions. 
+You're not limited to built-in functions.
 You can pass your own functions too, which is where things get really powerful.
 
 Let's say we want to calculate letter grades based on each student's average.
@@ -282,8 +285,9 @@ trends <- apply(grades, 1, calculate_trend)
 trends
 ```
 
-Student 3 has the strongest positive trend (`r max(trends)`) - they started rough but ended strong! Good for them.
-Student 4 has a negative trend (`r min(trends)`) - started great but faded. 
+Student 3 has the strongest positive trend (`r max(trends)`) - they started rough but ended strong!
+Good for them.
+Student 4 has a negative trend (`r min(trends)`) - started great but faded.
 Maybe they need some extra help?
 
 The cool thing about custom functions is you can make them as complex as you need.
@@ -316,7 +320,7 @@ scores_3d <- array(
 scores_3d
 ```
 
-This is now a 3-dimensional array. 
+This is now a 3-dimensional array.
 Think of it like a cube of numbers.
 We can slice it to look at just one class:
 
@@ -380,13 +384,13 @@ Alright, this is where I get excited.
 This is where `apply()` goes from "handy" to "absolutely essential."
 
 Neuroimaging data is inherently multidimensional.
-Most of us are aware that digital images are made of lots and lots of pixels — tiny squares, each with a single value. 
+Most of us are aware that digital images are made of lots and lots of pixels — tiny squares, each with a single value.
 Together, all these pixels form a complete 2D image.
 
-When we record brain activity using MRI (Magnetic Resonance Imaging) — a technique for taking detailed pictures of the inside of the body, especially the brain—the concept is similar, but in three dimensions. 
-Instead of a pixel, we record a tiny cube of tissue called a voxel (think of a voxel as a 3D pixel). 
+When we record brain activity using MRI (Magnetic Resonance Imaging) — a technique for taking detailed pictures of the inside of the body, especially the brain—the concept is similar, but in three dimensions.
+Instead of a pixel, we record a tiny cube of tissue called a voxel (think of a voxel as a 3D pixel).
 
-A full plane of voxels forms a "slice" through the brain, much like a single sheet in a stack of paper. 
+A full plane of voxels forms a "slice" through the brain, much like a single sheet in a stack of paper.
 Stacking these slices together creates a 3D volume of the brain, so you can think of the brain scan as a cube made up of many tiny cubes (voxels).
 
 ![An illustration demonstrating the relationship between $2$D digital images and $3$D MRI data. On the left, a magnified view shows a $2$D digital image is composed of **pixels** (colored squares). An arrow connects this to the right side, where multiple $2$D axial slices are **stacked** along the Z-axis, forming a $3$D volume of the brain composed of **voxels** (small cubes). The image is labeled to emphasize that the stacked slices create a **$3$D Array**.](img/pixels_voxels.png)
@@ -403,8 +407,8 @@ But in essence we have a cube of voxels representing the brain volume.
 
 ![An illustration titled "3D MRI Volume: Voxel Brain Within a Cube (Simplified)" showing a translucent blue brain formed by numerous small voxels (3D pixels). This voxel brain is contained within a larger, transparent cube defined by a grid, emphasizing the discrete volumetric data structure.](img/mri_3d.png)
 
-An fMRI scan is often called "4D" because it captures three spatial dimensions (x, y, z) plus time. 
-Each 3D brain volume is like a snapshot, and the scanner takes many of these snapshots in sequence—typically one every 2–3 seconds. 
+An fMRI scan is often called "4D" because it captures three spatial dimensions (x, y, z) plus time.
+Each 3D brain volume is like a snapshot, and the scanner takes many of these snapshots in sequence—typically one every 2–3 seconds.
 When we combine these 3D volumes over time, we get a time series: a movie of brain activity, or, in data terms, an array of cubes changing over time.
 
 ![An illustration titled "4D MRI Data: Time Series (fMRI)" showing a horizontal sequence of four identical translucent blue brains, each composed of voxels within a transparent cube. An arrow labeled "TIME AXIS (4th Dimension)" connects the cubes, indicating the progression from "Time 1" to "Time 4" to represent a time series of 3D MRI volumes.](img/mri_4d.png)
@@ -422,7 +426,7 @@ In real life, we would do lots of stuff to normalize and smooth the data to redu
 MRI analyses are complex and nuanced, but let me show you how `apply()` works with this kind of structure using actual data from a BIDS (Brain Imaging Data Standard) dataset I grabbed from [OpenNeuro](https://openneuro.org/datasets/ds005038/versions/1.0.3).
 
 The data were obtained by @Mueckstein2024, and are openly available for anyone to use (with credit, of course).
-This dataset comes from a dual-task training study where participants performed tasks requiring either compatible (visual+manual, auditory+vocal) or incompatible (visual+vocal, auditory+manual) modality pairings. 
+This dataset comes from a dual-task training study where participants performed tasks requiring either compatible (visual+manual, auditory+vocal) or incompatible (visual+vocal, auditory+manual) modality pairings.
 It has pre and post training sessions, though we'll only work with the pre-session data here.
 For our purposes, we're using the anatomical scans and a simple auditory task to demonstrate how `apply()` works with real neuroimaging data.
 I've reduced the data to just 10 subjects to keep things manageable.
@@ -455,7 +459,7 @@ dim(fmri_data)
 ```
 
 This is a 4D array: 64 voxels in x, 64 in y, 37 in z, and 133 timepoints.
-That's `r paste(dim(fmri_data), collapse="x")` = `r sum(dim(fmri_data))` individual numbers. 
+That's `r paste(dim(fmri_data), collapse="x")` = `r sum(dim(fmri_data))` individual numbers.
 You definitely don't want to write nested loops for this!
 
 One common analysis is calculating the mean activation for each voxel across time.
@@ -720,6 +724,6 @@ No more nested loops to calculate row means!
 No more confusing index arithmetic!
 Just a clear statement of what you want: "for each [row/column/slice/timepoint], calculate [thing]."
 
-This is the power of R's array-oriented thinking. 
+This is the power of R's array-oriented thinking.
 Embrace it, and your code will be cleaner, faster, and easier to understand.
 

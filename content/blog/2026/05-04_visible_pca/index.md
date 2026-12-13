@@ -321,7 +321,8 @@ The early months of 2024 are dark and patchy --- lots of low scores scattered ne
 By late 2024 the colour is more even, mostly mid-range.
 And then the second half of 2025 onwards is noticeably brighter and more consistent.
 
-You can also see I had a bit of a destabilising period this year. It was around the end of February, and I had just got my Claude Max subscription.
+You can also see I had a bit of a destabilising period this year.
+It was around the end of February, and I had just got my Claude Max subscription.
 I got into a whole frenzy of feeling I could do *all the things* I wanted to but had not been cognitively able to now that I had Claude's help.
 But, yeah, I had a pretty big crash from that, and it took me almost 5 weeks to get back to feeling the same as before that crash.
 

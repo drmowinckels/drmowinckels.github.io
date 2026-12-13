@@ -58,7 +58,8 @@ But there are some more things to consider.
 
 > What if people link to my blogposts, and I break the links?
 
-not good. I need to redirect them to where the content will be, from where it used to be.
+not good.
+I need to redirect them to where the content will be, from where it used to be.
 Hugo has a nice way of dealing with that, which they call [aliasing](https://gohugo.io/content-management/urls/).
 The concept is that, through an array in the front matter of the content markdown, you can specify the urls (on your site) that should redirect people to the specific page.
 
@@ -119,8 +120,7 @@ Now, I am inherently against doing such tasks manually.
 I can script this to make the move better, more consistent, and fast.
 
 I made the script below in bash to take care of all the pesky details for me.
-It makes the new subdirectories for year, moves the content there as needed,
-adds the yaml front matter for the aliases and slugs, and does it all in seconds.
+It makes the new subdirectories for year, moves the content there as needed, adds the yaml front matter for the aliases and slugs, and does it all in seconds.
 It did the job perfectly for me, and I am so happy with the result!
 
 ### Defining key variables
@@ -289,7 +289,8 @@ echo '---' >> "$dest_subdir/tmp2"
 Our front matter is done!
 But... we need to get the rest of the content in!
 
-In comes another piece of sed magic. Just like we could only grab the front matter before, we can now grab everything that is **not** the front matter!
+In comes another piece of sed magic.
+Just like we could only grab the front matter before, we can now grab everything that is **not** the front matter!
 
 ``` sh
 # add content
@@ -313,7 +314,8 @@ rm "$dest_subdir/tmp" "$dest_subdir/tmp3" "$dest_subdir/$(basename $file)"
 mv "$dest_subdir/tmp2" "$dest_subdir/index.md"
 ```
 
-Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish. Clean!
+Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish.
+Clean!
 
 And that is it!
 

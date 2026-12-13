@@ -40,12 +40,12 @@ No more hunting through config files or trying random fixes.
 
 This pattern — the situation report function — should be standard in any R package wrapping an API or external program.
 You'll find similar functions in [devtools](https://devtools.r-lib.org/reference/dev_sitrep.html) (`dev_sitrep()`) and [greta](https://github.com/greta-dev/greta/blob/main/R/greta-sitrep.R) (`greta_sitrep()`), packages that also depend on external tooling.
-I especially like the `greta_sitrep()`, because it allows for three flavours of sitrep "minimal", "detailed" and "quiet". 
+I especially like the `greta_sitrep()`, because it allows for three flavours of sitrep "minimal", "detailed" and "quiet".
 Super nice!
 This gives the ability for a quick overview, and provide a more detailed report when needed.
 
 Huge thanks [Maëlle Salmon](https://masalmon.eu/) for both reviewing this post and for showing me this one.
-I've built them into meetupr and freesurfer, and they help both users and developers when debugging issues. 
+I've built them into meetupr and freesurfer, and they help both users and developers when debugging issues.
 
 ## Why This Matters
 
@@ -88,7 +88,8 @@ This keeps your validation consistent and means updating one function fixes both
 
 ## meetupr Implementation
 
-The package authenticates with Meetup's GraphQL API via OAuth. Here's the sitrep output:
+The package authenticates with Meetup's GraphQL API via OAuth.
+Here's the sitrep output:
 
 ``` r
 meetupr_sitrep()
@@ -275,12 +276,12 @@ Last time I was working on Freesurfer, I had some issues getting R and my Freesu
 So I thought, this package needs a sitrep function.
 
 For freesurfer, I needed similar, but still different approach.
-Since it relies on software being installed on your system, I needed a way to get information on user settings (environment or options) and whether the paths specified actually exists or not,
-and I needed to have a good overview over how Freesurfer deals with all this itself (I kind of already knew this last bit, you can't work with Freesurfer CLI unless you have a fairly thorough understanding of where it's installed and how to work with system paths).
+Since it relies on software being installed on your system, I needed a way to get information on user settings (environment or options) and whether the paths specified actually exists or not, and I needed to have a good overview over how Freesurfer deals with all this itself (I kind of already knew this last bit, you can't work with Freesurfer CLI unless you have a fairly thorough understanding of where it's installed and how to work with system paths).
 
 However, there are quite a lot of possible settings, so the first step was to set up a convenience function that would help evaluate whether settings were available using the heuristic `options > environment > default guesswork`.
 
-When building these, I follow a specific hierarchy of "truth" to find settings. This ensures the user has maximum flexibility:
+When building these, I follow a specific hierarchy of "truth" to find settings.
+This ensures the user has maximum flexibility:
 
 -   R Options: getOption("pkg.path") --- Highest priority, set per session.
 
@@ -645,16 +646,21 @@ With all that information, both the user and us should get enough context to fig
 
 ## Design Principles
 
-**Write checking functions, not checking code.** Extract validation logic into small, testable functions that return structured results.
+**Write checking functions, not checking code.**
+Extract validation logic into small, testable functions that return structured results.
 
-**Structure over booleans.** Return lists with `valid`, `value`, and `message` instead of just TRUE/FALSE.
+**Structure over booleans.**
+Return lists with `valid`, `value`, and `message` instead of just TRUE/FALSE.
 This gives both functions and sitrep the context they need.
 
-**No side effects in checks.** Functions named `check_*()` or `has_*()` should only inspect, never modify or trigger auth flows.
+**No side effects in checks.**
+Functions named `check_*()` or `has_*()` should only inspect, never modify or trigger auth flows.
 
-**Consistent returns.** All checking functions should return the same structure so they can be used interchangeably.
+**Consistent returns.**
+All checking functions should return the same structure so they can be used interchangeably.
 
-**Use cli semantics.** Headers, alerts, and colors make sitrep output scannable.
+**Use cli semantics.**
+Headers, alerts, and colors make sitrep output scannable.
 
 ## The Maintenance Win
 

@@ -100,7 +100,7 @@ That created the following table:
  </tr>
 </table>
 
-Downside was that there were badges I could not find in either of the libraries. 
+Downside was that there were badges I could not find in either of the libraries.
 Which sucked, and it means they are missing.
 I've opened issue tickets on both libraries, so hopefully they will be added soon.
 
@@ -136,8 +136,7 @@ I have a blog on my website, and I wanted to showcase some stats from that.
 I already have a [README workflow](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/workflows/render-readme.yml) on my website repository, where a github action renders a `README.Rmd` file to a `README.md` file, which includes some information regarding my blog posts.
 
 Here's where the R stuff comes in!
-The Rmd file includes R code that lists blogpost files,
-and summarises some stats based on that.
+The Rmd file includes R code that lists blogpost files, and summarises some stats based on that.
 The full file can be seen on [the github repo](https://github.com/drmowinckels/DrMowinckels/blob/main/README.Rmd), but I will highlight the part that is relevant for this post.
 
 ````

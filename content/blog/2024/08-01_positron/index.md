@@ -74,7 +74,7 @@ The default setup is as follows:
 
 Anyone who has used VScode will notice how similar it is, but with a couple of changes.
 Now we also have an environment pane, and plots pane etc, things that make it easier to work with data and visualization.
-Really, really nice. 
+Really, really nice.
 It also has a specific place at the top right where you choose your interpreter.
 Since it's made for polyglots and data science in general, it's super nice for it to actually search through your system and detect what you have installed and give you the option to choose what you want to use.
 
@@ -102,7 +102,7 @@ I'll go through some of the things I've done to make Positron work for me.
 
 With all the possible extensions, you can also make sure it works the way *you* want it to work.
 *Most* of the extensions for VScode work in Positron, but not all.
-It all depends if the developer of the extension also made it available on [Open VSX](https://open-vsx.org/). 
+It all depends if the developer of the extension also made it available on [Open VSX](https://open-vsx.org/).
 I'll go through some of the extensions I'm using.
 
 #### [Raindbow CSV](https://open-vsx.org/extension/mechatroner/rainbow-csv)
@@ -153,8 +153,7 @@ I always seem to bungle working with PR's locally, and this extension just makes
 ### Command Palette / Keybindings / Keystrokes
 
 The command palette is a great way to find commands, and you can also assign keystrokes to them.
-We can all agree that it's much easier to use a keystroke than to use the mouse, 
-and a good keystroke setup can really make you very much more efficient.
+We can all agree that it's much easier to use a keystroke than to use the mouse, and a good keystroke setup can really make you very much more efficient.
 
 Now, why have I combined all these three things together?
 Because, I don't really understand the difference between them and how they are stored.
@@ -222,7 +221,7 @@ There are a couple of things I have noticed though, that I'd like to point out.
 ### Rmd rendering
 
 But I have found that working with `Rmd` files is not as smooth as I would like.
-Positron will use Quarto to render `Rmd` files, which is not as great at it as you would think. 
+Positron will use Quarto to render `Rmd` files, which is not as great at it as you would think.
 There is front matter differences and it's not been the greatest.
 If you need an excuse to switch all your `Rmd` to `qmd`, starting to use Positron might give you a kick in the right direction.
 
@@ -240,14 +239,12 @@ So you will need to alter the way you work with hugo websites if you want to use
 ### RStudio projects and the {here}-package
 
 The second this just not working for me are all my RStudio projects.
-Not that things don't work, but I have all my projects set up with the `{here}`-package, 
-and Positron does not seem to adhere to this.
+Not that things don't work, but I have all my projects set up with the `{here}`-package, and Positron does not seem to adhere to this.
 Now, Positron uses workspaces, which are fairly similar to RStudio projects.
 When you open positron in a folder, your working directory in R is set in that folder.
-So far, working with files from that folder is all fine. 
+So far, working with files from that folder is all fine.
 
-The problem arises if you open a sub-directory of your project,
-then {here} will start from that sub-directory, not the main directory of your RStudio project.
+The problem arises if you open a sub-directory of your project, then {here} will start from that sub-directory, not the main directory of your RStudio project.
 This can create some issues depending on how you work and how your project is set up.
 
 That being said, I think there will likely be a way to make magic happen even if this is the case.
@@ -267,5 +264,5 @@ And there are several others who have written about this new IDE already, so you
 There are also lots of [youtube](https://www.youtube.com/results?search_query=positron+IDE) videos already, so you have lots of options to learn more.
 
 Now we need to convince VScode extension developers to make their extensions also published on Open VSX, so we can have all the extensions we need in Positron as well.
-What do you think? 
+What do you think?
 Will you give Positron a go?

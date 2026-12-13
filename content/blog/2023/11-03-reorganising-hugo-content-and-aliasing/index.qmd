@@ -16,8 +16,8 @@ description: Discover how to automate organizing blog posts into yearly subfolde
 
 I'm working on a little website revamp, and on that occasion I have been thinking through some reorganisation of the file content of my website.
 
-I'm a stickler for good organisation of content, and I was feeling that my blog folder was turning unruly. 
-While it was nice machine readable and sorting well etc, it was just not... nice for a human in the long run. 
+I'm a stickler for good organisation of content, and I was feeling that my blog folder was turning unruly.
+While it was nice machine readable and sorting well etc, it was just not... nice for a human in the long run.
 I needed something different, something to soothe my organisatory heart.
 
 What I had was like so:
@@ -42,8 +42,8 @@ What I had was like so:
 
 
 Arguably, a pretty decent way to organise.
-ISO dates, sorts nicely, informative names, albeit somewhat long some places. 
-Like, it ticks a lot of boxes, but its not doing it for me anymore. 
+ISO dates, sorts nicely, informative names, albeit somewhat long some places.
+Like, it ticks a lot of boxes, but its not doing it for me anymore.
 I feel like I'm loosing control over the blog folder, and find it hard to look at and navigate all the folders.
 
 So, I want to reorganise them into subfolders by year.
@@ -57,7 +57,8 @@ But there are some more things to consider.
 
 > What if people link to my blogposts, and I break the links?
 
-not good. I need to redirect them to where the content will be, from where it used to be.
+not good.
+I need to redirect them to where the content will be, from where it used to be.
 Hugo has a nice way of dealing with that, which they call [aliasing](https://gohugo.io/content-management/urls/).
 The concept is that, through an array in the front matter of the content markdown, you can specify the urls (on your site) that should redirect people to the specific page.
 
@@ -97,12 +98,12 @@ No, not slugs, but urls!
 
 `/blog/2023/09-26-positconf-2023` is nice as a content naming scheme.
 Its organises subfolder by year, and still has the month and say as prefix, to sort nicely.
-However, as a url is not awesome. 
+However, as a url is not awesome.
 Most people will not care _when_ the post was made, at least not enough to have it in the url, and the url gets sooo looong.
 
 > So, how can we have both worlds?
 
-The second bit of front matter vi want to tamper with is the slug. 
+The second bit of front matter vi want to tamper with is the slug.
 The slug is the _exposed_ url for the content, so that rather than using the file name (or hugo bundle name in my case) for the post, it uses the slug in stead.
 
 if we define the slug as:
@@ -121,8 +122,7 @@ Now, I am inherently against doing such tasks manually.
 I can script this to make the move better, more consistent, and fast.
 
 I made the script below in bash to take care of all the pesky details for me.
-It makes the new subdirectories for year, moves the content there as needed,
-adds the yaml front matter for the aliases and slugs, and does it all in seconds.
+It makes the new subdirectories for year, moves the content there as needed, adds the yaml front matter for the aliases and slugs, and does it all in seconds.
 It did the job perfectly for me, and I am so happy with the result!
 
 ### Defining key variables
@@ -181,7 +181,7 @@ We'll need to define the end folder we will get things into, and the wanted file
 content/blog/2023/09-26-positconf-202
 ```
 
-We have premade the year folder, and we have defined what our new end directory should be. 
+We have premade the year folder, and we have defined what our new end directory should be.
 We should now move the old content to its new path.
 One might argue that moving is a daring thing, as it's hard to revert.
 But I am working in a git folder so a  `git checkout content` will get me back into working order, and moving makes sure that I can see if any content is left behind later.
@@ -191,18 +191,18 @@ But I am working in a git folder so a  `git checkout content` will get me back i
 mv $(dirname $file/) $dest_subdir
 ```
 
-With this one simple line, we move the page bundle to its new location in one fell swoop. 
+With this one simple line, we move the page bundle to its new location in one fell swoop.
 
 ### Altering the files and front matter
 
 Now comes the hard part, changing the front matter of the index file.
-**Please notice** I am only changing the markdown documents, not the Rmarkdown documents that are the real source of the content. 
+**Please notice** I am only changing the markdown documents, not the Rmarkdown documents that are the real source of the content.
 I have a very good reason to, I don't plan on ever re-knitting the source Rmds from scratch.
-Between package changes and R changes, I just don't want to deal with re-knitting my old posts ever again. 
+Between package changes and R changes, I just don't want to deal with re-knitting my old posts ever again.
 So, I leave them alone, and only alter the markdown files, which are the source for what is displayed in the blog.
 
 If you are working with blogdown's default behaviour, which makes the `html` files, this whole approach will need adaptation to work with the Rmds instead, and you'll need to re-knit all your posts...
-I don't think I recommend that. 
+I don't think I recommend that.
 There are ways, but they will be more tricky.
 
 Since we've moved the content, we need to rebuild the path to the index.md based on the new path and the old index.md file name.
@@ -215,7 +215,7 @@ While my theme supports multilingual posts, I don't use that, so I want to fix t
 content/blog/2023/09-26-positconf-2023/index.md
 ```
 
-To edit the front matter alone, we need to do some magic. 
+To edit the front matter alone, we need to do some magic.
 Since I'm sticking to bash, this is gonna get ugly!
 
 We will focus in using `sed` which is a string replacement CLI for bash.
@@ -233,10 +233,10 @@ image: speak.jpeg
 ---
 ```
 
-Look at that! 
+Look at that!
 `sed` is very powerful, and it can do so many things.
 Don't think I knew about this amazing capability, I've only ever used it for string replacement before, this was with a little bit of help from copilot.
-I need to save that temporarily, so I can actually work with it, so we put it in a temporary file, by redirecting the console output to a file using `>`. 
+I need to save that temporarily, so I can actually work with it, so we put it in a temporary file, by redirecting the console output to a file using `>`.
 
 ```sh
 # Save the existing front matter to a temporary file
@@ -258,15 +258,15 @@ And then, the file might already have a slug defined in the front matter, so we 
 sed '/^slug:/d' "$dest_subdir/tmp3" > "$dest_subdir/tmp2"
 ```
 
-This is sed string replacement as I know it. 
-Its in the format of `/pattern/replacement`, and in this case the "replacement being `d` means delete in this specific case. 
-It uses regex, so the also define that the line needs to start with (`^`) `slug:` so we don't replace anything else in the file that might mention "slug". 
+This is sed string replacement as I know it.
+Its in the format of `/pattern/replacement`, and in this case the "replacement being `d` means delete in this specific case.
+It uses regex, so the also define that the line needs to start with (`^`) `slug:` so we don't replace anything else in the file that might mention "slug".
 
 Last thing to add to the front matter is the new alias.
-I know that none of my posts have any aliases defined already. 
-If yours does, you'll need to deal with them before you can do this. 
+I know that none of my posts have any aliases defined already.
+If yours does, you'll need to deal with them before you can do this.
 
-Aliases beed to be in an array, and arrays in yaml can either be comma separated between `[]` or on separate lines starting with ` -`. 
+Aliases beed to be in an array, and arrays in yaml can either be comma separated between `[]` or on separate lines starting with ` -`.
 I prefer the latter, its much neater in my opinion.
 
 ```sh
@@ -275,13 +275,13 @@ echo 'aliases:' >> "$dest_subdir/tmp2"
 echo "  - '/"$(dirname $file | cut -d'/' -f 2-6)"'" >> "$dest_subdir/tmp2"
 ```
 
-A couple of things to notice! 
+A couple of things to notice!
 First, notice two `echo`s, because we want sepaerate lines.
 and second, we are using `>>` rather than just `>`.
 In bash that means "append to file", rather than "write to file".
-The difference being that append adds lines at the bottom of the file, and write means "overwrite", deleting the old content. 
+The difference being that append adds lines at the bottom of the file, and write means "overwrite", deleting the old content.
 
-Lastly, we want to end the front matter with the standard tripple dash `---`. 
+Lastly, we want to end the front matter with the standard tripple dash `---`.
 
 ```sh
 # add trailing --- to end yaml section
@@ -291,20 +291,21 @@ echo '---' >> "$dest_subdir/tmp2"
 Our front matter is done!
 But... we need to get the rest of the content in!
 
-In comes another piece of sed magic. Just like we could only grasb the front matter before, we can now grab everything that is **not** the front matter!
+In comes another piece of sed magic.
+Just like we could only grasb the front matter before, we can now grab everything that is **not** the front matter!
 
 ```sh
 # add content
 sed -n '/^---$/,/^---$/!p' "$file_new" >> "$dest_subdir/tmp2"
 ```
 
-and we append that straight to the temporary file that has the new front matter :) 
+and we append that straight to the temporary file that has the new front matter :)
 
 Our file is now ready, and we should do some cleaning before we do the final piece, and make it into the new index.md.
 
 We need to delete the temp files we no longer need (but not tmp2!), and also delete the old index file.
-Remember how I said that I from 2021 had an issue with some being added the language code? 
-Well, deleting the original file, to then rename tmp2 just index.md fixed all that easily. 
+Remember how I said that I from 2021 had an issue with some being added the language code?
+Well, deleting the original file, to then rename tmp2 just index.md fixed all that easily.
 So, that's what we'll do!
 
 ```sh 
@@ -315,7 +316,8 @@ rm "$dest_subdir/tmp" "$dest_subdir/tmp3" "$dest_subdir/$(basename $file)"
 mv "$dest_subdir/tmp2" "$dest_subdir/index.md"
 ```
 
-Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish. Clean!
+Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish.
+Clean!
 
 And that is it!
 
@@ -381,7 +383,7 @@ done
 echo "Content reorganization completed."
 ```
 
-Now, I could run it in my terminal with 
+Now, I could run it in my terminal with
 
 ```sh
 sh rename_files.sh
@@ -391,9 +393,9 @@ and watch the magic happen!
 
 ### Word of caution
 
-Don't run this willy-nilly. 
+Don't run this willy-nilly.
 Make sure it makes sense for a single one of your files first, then give it a go.
-For one, this will _not_ work for a multilingual site, it would need quite some work to do that. 
+For one, this will _not_ work for a multilingual site, it would need quite some work to do that.
 
 But I am all-in-all very happy with my new setup, and feel its a good first step towards a new and improved website!
 
