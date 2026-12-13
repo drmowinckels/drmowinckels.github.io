@@ -62,6 +62,11 @@ jobs:
           path: themes/hugo-deco
           ssh-key: ${{ secrets.HUGO_DECO_DEPLOY_KEY }}
           persist-credentials: false
+      - name: Prose keeps one sentence per line
+        run: |
+          git ls-files '*.md' '*.qmd' '*.Rmd' \
+            | grep -v -E '^(themes|renv|node_modules|static)/|(^|/)LICENSE\.md$' \
+            | xargs node themes/hugo-deco/tools/check-line-breaks.mjs
       - name: Read the site's Hugo version
         id: hugo
         run: echo "version=$(grep hugo.version .Rprofile | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"

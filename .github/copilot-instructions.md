@@ -17,6 +17,12 @@ The voice skill captures:
 - R and neuroimaging domain expertise
 - Personal anecdotes balanced with practical content
 
+## Line breaks
+
+Markdown prose (`.md`, `.qmd`, `.Rmd`, READMEs) is one sentence per line, never wrapped at a column, so a one-word edit is a one-line diff.
+If the surrounding text is still wrapped, reflow it rather than matching it.
+The **Built site** check runs `themes/hugo-deco/tools/check-line-breaks.mjs` on every tracked Markdown file and fails on a sentence that runs on to the next line.
+
 ## Post Structure
 
 Posts live in `content/blog/YYYY/MM-DD_slug/index.md` with frontmatter:
