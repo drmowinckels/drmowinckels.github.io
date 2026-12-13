@@ -6,7 +6,6 @@ editor_options:
 title: Automate LinkedIn Carousels with R and Gemini
 format: hugo-md
 date: '2025-08-01'
-categories: []
 execute:
   cache: true
 tags:

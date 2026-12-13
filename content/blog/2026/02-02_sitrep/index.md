@@ -8,9 +8,8 @@ format:
       - ../../../../figure-to-markdown.lua
 tags:
   - R
-  - package-development
+  - package development
   - debugging
-  - wrappers
 slug: sitrep-functions
 description: >-
   Discover how the sitrep() pattern simplifies R package maintenance and surfaces configuration errors in one go.

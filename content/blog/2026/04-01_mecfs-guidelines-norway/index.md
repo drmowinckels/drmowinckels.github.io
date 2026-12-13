@@ -6,8 +6,6 @@ date: '2026-04-01'
 tags:
   - mecfs
   - longcovid
-  - science
-  - norway
 slug: mecfs-guidelines-norway
 image:
   path: index.markdown_strict_files/figure-markdown_strict/fig-eckey-treatments-1.png

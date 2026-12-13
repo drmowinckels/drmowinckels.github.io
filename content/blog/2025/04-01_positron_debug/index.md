@@ -6,10 +6,9 @@ editor_options:
 title: "Positron: current joys and pains"
 format: hugo-md
 date: "2025-04-01"
-categories: []
 tags:
   - R
-  - positron
+  - Positron
   - IDE
   - debugging
 slug: "positron-debugging"

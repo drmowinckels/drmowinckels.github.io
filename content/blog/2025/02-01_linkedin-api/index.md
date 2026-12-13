@@ -6,10 +6,8 @@ editor_options:
 format: hugo-md
 title: Cracking the LinkedIn API through R
 date: '2025-02-01'
-categories: []
 tags:
   - R
-  - linkedin
   - API
   - GitHub
 slug: "linkedin-api"

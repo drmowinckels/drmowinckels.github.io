@@ -6,7 +6,11 @@ output:
   html_document:
     keep_md: yes
 allow_html: true
-tags: [Packages, neuroimaging, plots, R]
+tags:
+  - package development
+  - neuroimaging
+  - plotting
+  - R
 image:
   path: "ggseg3d_still.png"
   alt: "3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region."

@@ -2,11 +2,11 @@
 doi: 10.5281/zenodo.17244438
 title: 'Mapply: When You Need to Iterate Over Multiple Inputs'
 date: '2025-10-01'
-categories:
-  - apply-series
 tags:
   - R
   - apply
+series:
+  - The apply family
 slug: mapply
 format: hugo-md
 summary: >-

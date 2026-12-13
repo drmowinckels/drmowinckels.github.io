@@ -5,10 +5,8 @@ format: hugo-md
 date: '2026-08-01'
 tags:
   - R
-  - rust
-  - extendr
-  - cran
-  - package-development
+  - Rust
+  - package development
 slug: rust-in-r-rambutan
 image:
   path: featured.png

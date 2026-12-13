@@ -2,13 +2,10 @@
 doi: 10.5281/zenodo.13273562
 title: The IDEs I use
 date: '2024-05-01'
-categories: []
 tags:
   - R
-  - programming
   - IDE
   - RStudio
-  - vscode
 slug: "ide"
 image:
   path: feature.jpeg

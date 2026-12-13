@@ -2,10 +2,9 @@
 doi: 10.5281/zenodo.13273510
 title: New Year's Wishes
 date: '2020-12-31'
-categories: []
 tags:
   - R
-  - plots
+  - plotting
 output:
   html_document:
     keep_md: yes

@@ -5,10 +5,8 @@ date: '2025-12-28'
 format: hugo-md
 tags:
   - R
-  - rpackageadvent2025
-  - development
   - advent calendar
-  - tutorial
+  - package development
 slug: rpackage-dev-calendar
 description: 25 days of modern R package development tools, techniques, and best practices
 summary: >-

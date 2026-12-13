@@ -2,7 +2,6 @@
 doi: 10.5281/zenodo.13273518
 title: Adding giscus to your blogdown site
 date: '2021-12-04'
-categories: []
 tags:
   - blogdown
 output:

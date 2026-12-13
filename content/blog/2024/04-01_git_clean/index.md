@@ -8,7 +8,6 @@ image:
   alt: "Scribbly drawing of a wide-eyed, fuzzy blue creature with curly antennae and a question mark floating beside its head."
 tags:
   - git
-  - fail
   - RStudio
   - R
 slug: "git-clean-woes"

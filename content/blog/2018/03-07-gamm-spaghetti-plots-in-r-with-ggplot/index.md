@@ -8,7 +8,11 @@ output:
 image:
   path: 'index_files/figure-html/unnamed-chunk-4-1.png'
   alt: "Spaghetti plot of y against x2, one grey line per participant, with a green GAMM smooth and confidence band that rises to a peak near 0.25 then falls and levels off."
-tags: [R, GAMM]
+tags:
+  - R
+  - statistics
+series:
+  - GAMMs in R
 slug: "gamm-spaghetti-plots-in-r-with-ggplot"
 aliases:
   - '/blog/2018-03-07-gamm-spaghetti-plots-in-r-with-ggplot'

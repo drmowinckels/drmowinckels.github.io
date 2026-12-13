@@ -5,7 +5,11 @@ date: '2019-11-16'
 output:
   html_document:
     keep_md: yes
-tags: [R, GAMM]
+tags:
+  - R
+  - statistics
+series:
+  - GAMMs in R
 image:
   path: 'index_files/figure-html/featured-1.png'
   alt: "Predicted price against carat faceted by the eight clarity levels, each with its own y-scale. I1 and VS1 rise plausibly, while other levels shoot up or plunge where there is no data."

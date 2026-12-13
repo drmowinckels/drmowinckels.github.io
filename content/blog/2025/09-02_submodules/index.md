@@ -2,12 +2,9 @@
 doi: 10.5281/zenodo.17038139
 title: "Hugo modules vs. Git submodules: manage your website more easily"
 date: '2025-09-02'
-categories: []
 tags:
   - git
-  - hugo
-  - submodules
-  - web development
+  - Hugo
   - R
 slug: submodules
 image:

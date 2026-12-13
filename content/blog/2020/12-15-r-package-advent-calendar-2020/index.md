@@ -2,11 +2,10 @@
 doi: 10.5281/zenodo.13273508
 title: 'R-Package Advent Calendar 2020'
 date: '2020-12-25'
-categories: []
 tags:
   - R
-  - Advent calendar
-  - Packages
+  - advent calendar
+  - package development
 output:
   html_document:
     keep_md: yes

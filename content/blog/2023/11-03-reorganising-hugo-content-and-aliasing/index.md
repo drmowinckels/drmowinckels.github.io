@@ -6,8 +6,8 @@ format: hugo-md
 slug: reorganising-hugo
 tags:
   - blogdown
-  - hugo
-  - bash
+  - Hugo
+  - tooling
 image:
   path: image.png
   alt: "Abstract painting of translucent rectangular panels in red, orange, yellow and pink receding diagonally across a white background."

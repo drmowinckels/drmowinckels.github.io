@@ -136,6 +136,19 @@ class SourceChecks(unittest.TestCase):
         self.site.post(GOOD_POST.replace("tags: [R]", "tags: R"))
         self.assertEqual(self.site.check_source(), ["tags must be a list of non-empty strings"])
 
+    def test_a_tag_outside_the_list_is_caught(self):
+        self.site.post(GOOD_POST.replace("tags: [R]", "tags: [R, rstats]"))
+        self.assertEqual(self.site.check_source(), ["tag 'rstats' is not one of the site's tags (see ALLOWED_TAGS)"])
+
+    def test_a_series_is_a_list_and_matches_its_source(self):
+        in_series = GOOD_POST.replace("tags: [R]", "tags: [R]\nseries: [The apply family]")
+        self.site.post(in_series)
+        self.site.write("content/blog/2025/a-post/index.qmd", in_series.replace("The apply family", "Apply"))
+        self.assertEqual(self.site.check_source(), ["series differs from index.qmd; re-render, or copy it across"])
+        self.site.post(GOOD_POST.replace("tags: [R]", "tags: [R]\nseries: The apply family"))
+        self.site.write("content/blog/2025/a-post/index.qmd", GOOD_POST.replace("tags: [R]", "tags: [R]\nseries: The apply family"))
+        self.assertEqual(self.site.check_source(), ["series must be a list of non-empty strings"])
+
     def test_project_pages_need_alt_text_for_their_image(self):
         self.site.post()
         self.site.write("content/projects/p/logo.png", b"png")

@@ -7,7 +7,6 @@ image:
   alt: "Tile plot of the qdec file content, one row per car and one column per variable, with dummy-coded cylinder and gear columns in two colours and standardised continuous columns on a gradient."
 tags:
   - R
-  - Freesurfer
   - neuroimaging
 slug: "freesurfer-lmm-r"
 summary: Learn to create model matrices for Freesurfer Linear Mixed Models (LMM) in R using built-in functions. This guide walks you through manually creating model matrices, utilizing the `model.matrix` function, and standardizing variables. Includes creating a function to streamline the process, making neuroimaging data analysis more efficient.

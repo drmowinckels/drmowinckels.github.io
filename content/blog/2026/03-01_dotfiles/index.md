@@ -4,10 +4,7 @@ title: "Dotfiles: Taming Your Dev Environment (and Your AI Coding Agents)"
 date: '2026-03-02'
 tags:
   - tooling
-  - dotfiles
   - AI
-  - Claude Code
-  - OpenCode
 slug: dotfiles-coding-agents
 image:
   path: image.png

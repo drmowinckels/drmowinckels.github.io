@@ -2,10 +2,8 @@
 doi: 10.5281/zenodo.13273520
 title: Rmarkdown Child Templates
 date: '2021-12-17'
-categories: []
 tags:
-  - knitr
-  - rmarkdown
+  - R Markdown
 output:
   html_document:
     keep_md: yes

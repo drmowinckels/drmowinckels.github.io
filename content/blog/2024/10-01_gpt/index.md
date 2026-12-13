@@ -8,7 +8,6 @@ title: Creating post summary with AI from Hugging Face
 date: '2024-10-07'
 tags:
   - R
-  - LLM
   - AI
   - API
 slug: ai-blog-summary

@@ -2,7 +2,8 @@
 doi: 10.5281/zenodo.13271538
 title: Adding external images to plots
 date: '2018-05-07'
-tags: [R]
+tags:
+  - R
 output:
   html_document:
     keep_md: yes

@@ -2,11 +2,9 @@
 doi: 10.5281/zenodo.13273535
 title: Teaching you - teaching me
 date: '2024-02-01'
-categories: []
 tags:
   - R
   - teaching
-  - reciprocal
 slug: "teaching-unlocks"
 summary: Teaching is rewarding, especially in coding workshops. Reflecting on experiences from Digital Scholarship Days at the University of Oslo, I learned valuable lessons from learners about Quarto slides, project management, and teaching challenges. Continuous improvement in teaching methods benefits both instructors and learners.
 description: Reflecting on learned from teaching coding workshops at Digital Scholarship Days. Insights into Quarto slides, project management, and improving teaching methods.

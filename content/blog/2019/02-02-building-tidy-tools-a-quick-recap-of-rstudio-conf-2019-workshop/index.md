@@ -5,7 +5,8 @@ date: '2019-02-02'
 output:
   html_document:
     keep_md: yes
-tags: [R]
+tags:
+  - R
 image:
   path: 'check_1.png' 
   alt: "R CMD check results for mypackage in a dark console: 0 errors, 1 warning about a non-standard license specification, 0 notes."

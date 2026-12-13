@@ -22,13 +22,19 @@ DATA = ROOT / "data"
 
 BLOG_REQUIRED = ("title", "date", "tags", "slug", "summary", "description")
 DESCRIPTION_MAX = 160
+# A new tag is a deliberate addition here, not a spelling that drifted.
+ALLOWED_TAGS = {
+    "advent calendar", "AI", "API", "apply", "blogdown", "debugging", "ggseg", "git", "GitHub",
+    "GitHub Actions", "health data", "Hugo", "IDE", "longcovid", "mecfs", "neuroimaging",
+    "open science", "package development", "plotting", "Positron", "Quarto", "R", "R Markdown",
+    "reflections", "RStudio", "Rust", "statistics", "teaching", "tooling",
+}
 BLOG_KEYS = set(BLOG_REQUIRED) | {
     "aliases",
     "allow_html",
     "always_allow_html",
     "announced",
     "bibliography",
-    "categories",
     "citation",
     "code-fold",
     "code-summary",
@@ -40,6 +46,7 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
     "format",
     "image",
     "output",
+    "series",
     "toc",
 }
 
@@ -139,13 +146,18 @@ def check_post(path, fm):
         warning(path, f"description is {len(description)} characters; search results cut it at about {DESCRIPTION_MAX}")
     if "date" in fm and not is_date(fm["date"]):
         problem(path, f"date {fm['date']!r} is not an ISO date")
-    tags = fm.get("tags")
-    if tags is not None and not (isinstance(tags, list) and all(isinstance(t, str) and t.strip() for t in tags)):
-        problem(path, "tags must be a list of non-empty strings")
+    for key in ("tags", "series"):
+        values = fm.get(key)
+        if values is not None and not (isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values)):
+            problem(path, f"{key} must be a list of non-empty strings")
+    if isinstance(fm.get("tags"), list):
+        for tag in fm["tags"]:
+            if isinstance(tag, str) and tag not in ALLOWED_TAGS:
+                problem(path, f"tag {tag!r} is not one of the site's tags (see ALLOWED_TAGS)")
     check_image(path, fm)
 
 
-SYNCED_KEYS = ("title", "date", "slug", "tags", "categories", "summary", "description", "image")
+SYNCED_KEYS = ("title", "date", "slug", "tags", "series", "summary", "description", "image")
 
 
 def normalised(value):

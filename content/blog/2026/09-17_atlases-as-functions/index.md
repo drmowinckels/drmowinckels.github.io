@@ -6,9 +6,7 @@ date: "2026-09-17"
 tags:
   - R
   - ggseg
-  - package-development
-  - namespaces
-  - api-design
+  - package development
 slug: atlases-as-functions
 description: |
   Why the ggseg atlases moved from lazy-loaded data objects to nullary

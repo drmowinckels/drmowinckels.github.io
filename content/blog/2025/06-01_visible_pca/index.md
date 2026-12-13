@@ -6,11 +6,12 @@ editor_options:
 title: "Unmasking Long Covid: PCA & Clustering Analysis of Symptom Syndromes"
 format: hugo-md
 date: 2025-06-02
-categories: []
 tags:
   - R
-  - health-data
+  - health data
   - longcovid
+series:
+  - Tracking long COVID with Visible
 slug: visible-pca
 image:
   path: index.markdown_strict_files/figure-markdown_strict/pca-sankey-1.png

@@ -6,12 +6,9 @@ editor_options:
 format: hugo-md
 title: Making your blog FAIR
 date: "2024-09-06"
-categories: []
 tags:
   - R
-  - FAIR
-  - Zenodo
-  - DOI
+  - open science
   - GitHub
 slug: fair-blog
 image:

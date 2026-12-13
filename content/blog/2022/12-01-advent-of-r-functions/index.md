@@ -2,11 +2,9 @@
 doi: 10.5281/zenodo.13273527
 title: Advent of R Functions
 date: '2022-12-01'
-categories: []
 tags:
-  - Advent calendar
+  - advent calendar
   - R
-  - R functions 2022
 image:
   path: 'featured.jpg'
   alt: "A small spruce tree wrapped in brown paper beside a brass bowl holding four purple candles and a glittery gold star, on a dark blue cloth."

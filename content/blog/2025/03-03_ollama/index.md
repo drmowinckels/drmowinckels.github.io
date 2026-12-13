@@ -6,12 +6,10 @@ editor_options:
 title: Harness Local LLMs and GitHub Copilot for Enhanced R Package Development
 format: hugo-md
 date: '2025-03-03'
-categories: []
 tags:
   - R
-  - Ollama
+  - AI
   - API
-  - LLM
 slug: ollama
 image:
   path: images/featured.jpg

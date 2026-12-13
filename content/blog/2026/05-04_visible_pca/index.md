@@ -11,11 +11,12 @@ execute:
   warning: false
   message: false
 date: '2026-05-04'
-categories: []
 tags:
   - R
-  - health-data
+  - health data
   - longcovid
+series:
+  - Tracking long COVID with Visible
 slug: visible-year-two
 image:
   path: index.markdown_strict_files/figure-markdown_strict/stability-calendar-1.png

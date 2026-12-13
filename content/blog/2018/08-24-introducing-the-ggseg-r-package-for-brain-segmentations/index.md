@@ -5,7 +5,11 @@ date: '2018-08-30'
 output:
   html_document:
     keep_md: yes
-tags: [plots, Packages, neuroimaging, R]
+tags:
+  - plotting
+  - package development
+  - neuroimaging
+  - R
 image:
   path: 'index_files/figure-html/featured-1.png'
   alt: "Desikan-Killany cortical atlas drawn with ggseg, left and right hemispheres stacked in lateral and medial views, each cortical region filled with a different colour."

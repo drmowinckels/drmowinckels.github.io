@@ -5,10 +5,10 @@ date: '2019-07-17'
 output:
   html_document:
     keep_md: yes
-categories:
-  - R for psychologists
-tags: 
+tags:
   - R
+series:
+  - R for Psychologists
 image:
   path: 'index_files/figure-html/featured-1.png'
   alt: "Spaghetti plots of confid, depress and fost over three time points, with faint grey participant lines and a regression line coloured differently per panel: red, green and blue."

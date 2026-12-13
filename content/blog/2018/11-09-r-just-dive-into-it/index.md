@@ -5,10 +5,10 @@ date: '2018-11-09'
 output:
   html_document:
     keep_md: yes
-categories:
-  - R for psychologists
-tags: 
+tags:
   - R
+series:
+  - R for Psychologists
 image:
   path: 'index_files/figure-html/featured-1.png'
   alt: "Line plot of depression score across three time points, one line per participant, each of the 30 participants in its own colour with a categorical legend."

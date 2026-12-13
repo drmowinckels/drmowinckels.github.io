@@ -6,7 +6,6 @@ editor_options:
 title: "Decoding OAuth2 M2M with httr2: Client Setup & API Testing"
 format: hugo-md
 date: "2025-07-01"
-categories: []
 tags:
   - R
   - API

@@ -5,7 +5,10 @@ date: '2018-05-25'
 output:
   html_document:
     keep_md: yes
-tags: [plots, neuroimaging, R]
+tags:
+  - plotting
+  - neuroimaging
+  - R
 image:
   path: 'index_files/figure-html/featured-1.png'
   alt: "Chord diagram of ten brain networks coloured by group, with a small axial brain slice placed outside the rim next to each network's section."

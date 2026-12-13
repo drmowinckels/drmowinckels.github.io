@@ -5,13 +5,10 @@ editor_options:
     wrap: sentence
 title: Positron IDE - A new IDE for data science
 date: '2024-08-01'
-categories: []
 tags:
   - R
-  - data science
   - IDE
-  - positron
-  - vscode
+  - Positron
 slug: "positron"
 image:
   path: images/positron-logo.png

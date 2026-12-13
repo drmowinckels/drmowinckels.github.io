@@ -2,10 +2,9 @@
 doi: 10.5281/zenodo.13273504
 title: Changing your Blogdown Workflow
 date: '2020-05-25'
-categories: []
 tags:
   - R
-  - hugo
+  - Hugo
   - blogdown
 output:
   html_document:

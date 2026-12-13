@@ -2,11 +2,11 @@
 doi: 10.5281/zenodo.13273524
 title: Let's Get Apply'ing
 date: '2022-11-07'
-categories: 
-  - apply-series
 tags:
   - R
   - apply
+series:
+  - The apply family
 image:
   path: blobby_bricks_TradingCard.jpg
   alt: "AI-generated card titled blobby bricks: a small glowing cube-shaped blob laying flat stones on a winding path through a green, tree-lined valley."

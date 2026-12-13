@@ -2,12 +2,9 @@
 doi: 10.5281/zenodo.17496544
 title: Neon Ghosts with ggplot2
 date: '2025-10-31'
-categories:
-  - fun
 tags:
   - R
-  - ggplot2
-  - halloween
+  - plotting
 slug: neon-ghosts
 image:
   path: index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png

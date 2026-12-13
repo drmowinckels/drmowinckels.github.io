@@ -2,11 +2,9 @@
 doi: 10.5281/zenodo.13273506
 title: The Linear Regression Family in R
 date: '2020-06-24'
-categories: []
 tags:
   - R
-  - Analysis
-  - Linear regression
+  - statistics
 output:
   html_document:
     keep_md: yes

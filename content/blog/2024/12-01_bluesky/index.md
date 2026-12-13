@@ -6,12 +6,10 @@ editor_options:
 format: hugo-md
 title: Posting to Bluesky from R
 date: '2024-12-02'
-categories: 
 tags:
   - R
   - GitHub
   - API
-  - Bluesky
 slug: bluesky
 image:
   path: images/drmowinckels_rstats.png

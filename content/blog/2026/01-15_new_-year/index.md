@@ -8,7 +8,7 @@ format:
       - ../../../../figure-to-markdown.lua
 tags:
   - R
-  - year-in-review
+  - reflections
 slug: year-in-review-2025
 summary: "A year of deliberate work despite post-COVID recovery: API explorations with httr2, the R Package Development Advent Calendar, ggseg improvements, and looking ahead to 2026."
 description: "A concise look back at 2025: tooling, a package‑dev advent calendar, teaching, and coping with post‑COVID recovery."

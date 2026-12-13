@@ -6,9 +6,7 @@ format: hugo-md
 date: "2026-11-26"
 tags:
   - R
-  - testthat
-  - package-development
-  - renviron
+  - package development
 slug: not-cran
 description: |
   How a global NOT_CRAN=TRUE in ~/.Renviron changes which testthat tests run,

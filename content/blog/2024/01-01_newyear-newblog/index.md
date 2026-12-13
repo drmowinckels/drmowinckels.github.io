@@ -2,10 +2,9 @@
 doi: 10.5281/zenodo.13273533
 title: New year, New blog
 date: '2024-01-01'
-categories: []
 tags:
   - reflections
-  - hugo
+  - Hugo
 slug: "newyear-newblog"
 summary: Reflecting on the past years, I've focused on significant career milestones, volunteer work, and a new website revamp. Highlights include leading a new Core Facility at the University of Oslo, attending Posit::conf 2023, contributing to R-Ladies, rOpenSci, and R-Hub communities. My new Hugo Igloo theme offers a fresh look for my website.
 description: Reflecting on career achievements and volunteer work in 2022 and 2023. New website revamp with Hugo Igloo theme. Highlights include leading a Core Facility at UiO, Posit::conf 2023, contributing to R-Ladies, rOpenSci, and R-Hub.

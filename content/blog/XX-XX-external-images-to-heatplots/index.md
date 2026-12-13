@@ -3,10 +3,9 @@ doi: 10.5281/zenodo.13273516
 title: External Images to Heatplots
 date: '2021-04-02'
 draft: true
-categories: []
 tags:
   - R
-  - plots
+  - plotting
 slug: "external-images-to-heatplots"
 aliases:
   - '/blog/2021-04-02-external-images-to-heatplots'

@@ -5,7 +5,9 @@ date: '2018-12-13'
 output:
   html_document:
     keep_md: yes
-tags: [R, plots]
+tags:
+  - R
+  - plotting
 image:
   path: 'index_files/figure-html/featured-1.gif' 
   alt: "Animated ggplot Christmas tree on a black background: a green two-tone triangle covered in red, gold and silver baubles of different shapes, a gold star on top and white snow falling."

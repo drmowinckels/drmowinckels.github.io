@@ -6,11 +6,12 @@ editor_options:
 title: A year with Visible Long-Covid Tracking
 format: hugo-md
 date: "2025-05-01"
-categories: []
 tags:
   - R
-  - health-data
+  - health data
   - longcovid
+series:
+  - Tracking long COVID with Visible
 slug: visible
 image:
   path: index.markdown_strict_files/figure-markdown_strict/featured-1.png
