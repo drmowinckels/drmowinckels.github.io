@@ -12,7 +12,6 @@ GOOD_POST = """\
 ---
 title: A post
 date: '2025-01-01'
-author: Someone
 tags: [R]
 slug: a-post
 summary: What it is about.
@@ -54,6 +53,7 @@ class Site:
     def check_source(self):
         checker.ROOT, checker.CONTENT, checker.DATA = self.root, self.root / "content", self.root / "data"
         checker.problems.clear()
+        checker.warnings.clear()
         checker.check_source()
         return [message for _, message in checker.problems]
 
@@ -88,6 +88,15 @@ class SourceChecks(unittest.TestCase):
     def test_an_image_needs_alt_text_and_a_file(self):
         self.site.post(GOOD_POST.replace("  path: featured.png\n  alt: A bar chart.\n", "  path: gone.png\n"))
         self.assertCountEqual(self.site.check_source(), ["image 'gone.png' does not exist", "image has no alt describing it"])
+
+    def test_a_long_description_warns_without_failing(self):
+        self.site.post(GOOD_POST.replace("description: What it is about, for search.", "description: " + "word " * 40))
+        self.assertEqual(self.site.check_source(), [])
+        self.assertEqual([m for _, m in checker.warnings], ["description is 199 characters; search results cut it at about 160"])
+
+    def test_keys_the_site_no_longer_uses_are_caught(self):
+        self.site.post(GOOD_POST.replace("slug: a-post\n", "slug: a-post\nauthor: Someone\n"))
+        self.assertEqual(self.site.check_source(), ["unknown frontmatter key 'author' (a typo, or add it to BLOG_KEYS)"])
 
     def test_a_bad_date_is_caught(self):
         self.site.post(GOOD_POST.replace("'2025-01-01'", "'first of May'"))

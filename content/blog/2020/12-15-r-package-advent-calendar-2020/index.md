@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273508
 title: 'R-Package Advent Calendar 2020'
-author: "Athanasia M. Mowinckel"
 date: '2020-12-25'
 categories: []
 tags:
@@ -15,7 +14,6 @@ always_allow_html: yes
 image:
   path: "featured.png"
   alt: "Disney's Chip and Dale hugging happily on a Christmas tree branch, surrounded by baubles, tinsel and a candy cane."
-type: blog
 slug: "r-package-advent-calendar"
 aliases:
   - '/blog/2020-12-15-r-package-advent-calendar-2020'

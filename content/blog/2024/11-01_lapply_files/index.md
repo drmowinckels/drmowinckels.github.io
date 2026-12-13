@@ -5,7 +5,6 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Reading in multiple files without loops
-author: "Athanasia M. Mowinckel"
 date: "2024-11-01"
 categories:
   - apply-series

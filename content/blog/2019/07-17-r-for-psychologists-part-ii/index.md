@@ -1,8 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273492
 title: "R for Psychologists - part II"
-subtitle: "ggplotting and long data"
-author: "Athanasia M. Mowinckel"
 date: '2019-07-17'
 output:
   html_document:

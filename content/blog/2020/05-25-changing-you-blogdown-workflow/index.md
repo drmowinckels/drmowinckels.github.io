@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273504
 title: Changing your Blogdown Workflow
-author: "Athanasia M. Mowinckel"
 date: '2020-05-25'
 categories: []
 tags:
@@ -11,7 +10,6 @@ tags:
 output:
   html_document:
     keep_md: yes
-draft: false
 image:
   path: "lucille_sassy.gif"
   alt: "Black-and-white clip of Lucille Ball in I Love Lucy, standing with hands on hips and a sassy expression."

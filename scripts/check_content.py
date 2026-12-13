@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 
-BLOG_REQUIRED = ("title", "date", "author", "tags", "slug", "summary", "description")
+BLOG_REQUIRED = ("title", "date", "tags", "slug", "summary", "description")
+DESCRIPTION_MAX = 160
 BLOG_KEYS = set(BLOG_REQUIRED) | {
     "aliases",
     "allow_html",
@@ -32,7 +33,6 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
     "code-fold",
     "code-summary",
     "doi",
-    "description",
     "doi2",
     "draft",
     "editor_options",
@@ -40,9 +40,7 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
     "format",
     "image",
     "output",
-    "subtitle",
     "toc",
-    "type",
 }
 
 DATA_SCHEMAS = {
@@ -67,10 +65,19 @@ DATA_SCHEMAS = {
 FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
 
 problems = []
+warnings = []
+
+
+def relative(path):
+    return Path(path).relative_to(ROOT) if Path(path).is_absolute() else path
 
 
 def problem(path, message):
-    problems.append((Path(path).relative_to(ROOT) if Path(path).is_absolute() else path, message))
+    problems.append((relative(path), message))
+
+
+def warning(path, message):
+    warnings.append((relative(path), message))
 
 
 def frontmatter(path):
@@ -127,6 +134,9 @@ def check_post(path, fm):
             problem(path, f"frontmatter is missing {key}")
     for key in sorted(set(fm) - BLOG_KEYS):
         problem(path, f"unknown frontmatter key {key!r} (a typo, or add it to BLOG_KEYS)")
+    description = " ".join(str(fm.get("description") or "").split())
+    if len(description) > DESCRIPTION_MAX:
+        warning(path, f"description is {len(description)} characters; search results cut it at about {DESCRIPTION_MAX}")
     if "date" in fm and not is_date(fm["date"]):
         problem(path, f"date {fm['date']!r} is not an ISO date")
     tags = fm.get("tags")
@@ -262,9 +272,11 @@ def main():
         check_built(Path(sys.argv[2]))
     else:
         sys.exit(__doc__)
+    for path, message in warnings:
+        print(f"::warning file={path}::{message}")
     for path, message in problems:
         print(f"::error file={path}::{message}")
-    print(f"{len(problems)} problem(s)", file=sys.stderr)
+    print(f"{len(problems)} problem(s), {len(warnings)} warning(s)", file=sys.stderr)
     sys.exit(1 if problems else 0)
 
 

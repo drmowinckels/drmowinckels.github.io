@@ -5,7 +5,6 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Making your blog FAIR
-author: "Athanasia M. Mowinckel"
 date: "2024-09-06"
 categories: []
 tags:

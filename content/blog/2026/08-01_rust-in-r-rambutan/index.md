@@ -2,7 +2,6 @@
 doi: 10.5281/zenodo.21739201
 title: A Rust Crate, an R Package, and One Very Stubborn Windows Crash
 format: hugo-md
-author: "Athanasia M. Mowinckel"
 date: '2026-08-01'
 tags:
   - R

@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273512
 title: New {ggseg} with Geom!
-author: "Athanasia M. Mowinckel"
 date: '2021-03-14'
 categories: []
 tags:

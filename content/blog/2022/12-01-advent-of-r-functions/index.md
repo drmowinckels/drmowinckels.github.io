@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273527
 title: Advent of R Functions
-author: "Athanasia M. Mowinckel"
 date: '2022-12-01'
 categories: []
 tags:

@@ -1,11 +1,7 @@
 ---
 doi: 10.5281/zenodo.19369483
 title: Norway's New ME/CFS Guidelines Got It Backwards
-format:
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
-author: "Athanasia M. Mowinckel"
+format: hugo-md
 date: '2026-04-01'
 tags:
   - mecfs

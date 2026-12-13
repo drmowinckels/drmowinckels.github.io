@@ -5,7 +5,6 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Creating post summary with AI from Hugging Face
-author: "Athanasia M. Mowinckel"
 date: '2024-10-07'
 tags:
   - R

@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13271548
 title: Circular plots in R and adding images
-author: "Athanasia M. Mowinckel"
 date: '2018-05-25'
 output:
   html_document:

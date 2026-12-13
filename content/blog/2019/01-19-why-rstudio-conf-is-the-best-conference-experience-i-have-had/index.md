@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273487
 title: Why RStudio::conf is the best conference experience I have had
-author: "Athanasia M. Mowinckel"
 date: '2019-01-19'
 output:
   html_document:

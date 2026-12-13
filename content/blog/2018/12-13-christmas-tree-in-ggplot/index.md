@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273483
 title: Christmas tree in ggplot
-author: "Athanasia M. Mowinckel"
 date: '2018-12-13'
 output:
   html_document:

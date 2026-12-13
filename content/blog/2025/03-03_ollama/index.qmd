@@ -5,7 +5,6 @@ editor_options:
     wrap: sentence
 title: Harness Local LLMs and GitHub Copilot for Enhanced R Package Development
 format: hugo-md
-author: "Athanasia M. Mowinckel"
 date: '2025-03-03'
 categories: []
 tags:

@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.18462875
 title: Why Every R Package Wrapping External Tools Needs a sitrep() Function
-author: "Athanasia M. Mowinckel"
 date: '2026-02-02'
 format:
   hugo-md:

@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13274239
 title: Improving your GitHub Profile
-author: "Athanasia M. Mowinckel"
 date: '2024-07-01'
 categories: []
 tags:

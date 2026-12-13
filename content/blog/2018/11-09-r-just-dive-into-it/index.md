@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273479
 title: R for psychologists - just dive into it!
-author: "Athanasia M. Mowinckel"
 date: '2018-11-09'
 output:
   html_document:

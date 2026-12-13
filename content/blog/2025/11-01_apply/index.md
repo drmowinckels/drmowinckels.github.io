@@ -1,12 +1,8 @@
 ---
 doi: 10.5281/zenodo.17501184
 title: 'Mastering Apply: From Matrices to Multidimensional Neuroimaging Data'
-author: "Athanasia M. Mowinckel"
 date: '2025-11-01'
-format:
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
+format: hugo-md
 categories:
   - apply-series
 tags:

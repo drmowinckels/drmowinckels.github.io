@@ -23,7 +23,6 @@ Posts live in `content/blog/YYYY/MM-DD_slug/index.md` with frontmatter:
 ```yaml
 ---
 title: Post Title
-author: Dr. Mowinckel
 date: 'YYYY-MM-DD'
 tags: [R, topic]
 slug: "url-slug"

@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.13273531
 title: 'Reorganising Hugo Content and Aliasing'
-author: "Athanasia M. Mowinckel"
 date: '2023-11-03'
 format: hugo-md
 slug: reorganising-hugo
