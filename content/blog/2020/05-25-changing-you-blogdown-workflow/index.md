@@ -41,7 +41,7 @@ So let's get to it!
 
 ## 1. alter my workflow from knitting `.html` to knitting `.md` 
 
-![Black-and-white I Love Lucy clip of Lucy pacing a living room while another woman sits on the sofa, introducing the first big change: knitting md instead of html.](https://media.giphy.com/media/3o7TKtZ6eYyq506j04/giphy.gif)<!-- -->
+{{< giphy id="3o7TKtZ6eYyq506j04" alt="Black-and-white I Love Lucy clip of Lucy pacing a living room and giving up while another woman sits on the sofa, introducing the first big change: knitting md instead of html." >}}
 
 This was a major change to how I work. 
 After discussions with [Maëlle Salmon](https://twitter.com/ma_salmon) and [Steph Locke](https://twitter.com/TheStephLocke) about the caveats of blogdown rendering directly from `.Rmd` to `.html`, I decided to follow their advice and change the way I make content for my webpage. 
@@ -264,7 +264,7 @@ In my `config.toml` I added:
 
 and presto! site was also rendering html content and widgets!
 
-![Black-and-white I Love Lucy clip of Lucy in an evening gown and pearls, grinning behind cocktail glasses, celebrating that the site finally renders html content and widgets.](https://media.giphy.com/media/l8XYZYdlOHSrS/giphy.gif)<!-- -->
+{{< giphy id="l8XYZYdlOHSrS" alt="Lucille Ball from I Love Lucy in a fancy gown and flashy jewellery, excitedly and haphazardly pouring champagne over the glasses and the table: the site finally renders html content and widgets." >}}
 
 ## 2. locate theme changes breaking the webpage  
  
