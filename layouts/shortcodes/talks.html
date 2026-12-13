@@ -1,4 +1,6 @@
-{{/* The talks in data/talks.json carrying a tag, newest first.
+{{/* The talks in data/talks.json carrying a tag, newest first, on the
+     theme's CV spine: month and year in the left column, the talk beside
+     its node.
 
        {{< talks tag="ggseg" >}} */}}
 {{- $tag := .Get "tag" -}}
@@ -6,12 +8,23 @@
   {{- errorf "talks shortcode: no %q parameter (%s)" "tag" .Position -}}
 {{- end -}}
 {{- $talks := where hugo.Data.talks "tags" "intersect" (slice $tag) -}}
-<ul class="talk-list">
+{{- if not $talks -}}
+  {{- errorf "talks shortcode: no talk in data/talks.json is tagged %q (%s)" $tag .Position -}}
+{{- end -}}
+<div class="timeline talk-timeline">
   {{- range sort $talks "date" "desc" }}
     {{- $date := time.AsTime .date }}
-    <li>
-      <time datetime="{{ $date.Format "2006-01-02" }}">{{ partial "dates.html" $date }}</time>
-      · <a href="{{ .url }}">{{ .title }}</a>{{ with .summary }}: {{ . }}{{ end }}
-    </li>
+    <div class="tl-entry">
+      <div class="tl-years tnum">
+        <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "Jan 2006" }}</time>
+      </div>
+      <div class="tl-node">
+        {{ partial "hex.html" (dict "size" "xs" "frame" "none") }}
+      </div>
+      <div class="tl-content">
+        <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+        {{- with .summary }}<p class="detail">{{ . }}</p>{{ end }}
+      </div>
+    </div>
   {{- end }}
-</ul>
+</div>
