@@ -14,12 +14,13 @@ tags:
   - API
   - LLM
 slug: ollama
-image: images/featured.jpg
-image_alt: >-
-  A digital illustration combining the Ollama logo and the R statistical
-  software logo. The design features a clean and sleek integration of both
-  logos. The color scheme is tech-inspired, with smooth gradients and modern
-  aesthetics, ensuring a blend of the two logos.
+image:
+  path: images/featured.jpg
+  alt: >-
+    A digital illustration combining the Ollama logo and the R statistical
+    software logo. The design features a clean and sleek integration of both
+    logos. The color scheme is tech-inspired, with smooth gradients and modern
+    aesthetics, ensuring a blend of the two logos.
 summary: >-
   In this post I explore local large language models (LLMs) with R for code
   assistance, using tools like chores, ensure, gander, and continue in Positron.
@@ -27,7 +28,7 @@ summary: >-
   settings to optimize performance. Lastly, I switch to GitHub Copilot for
   better results, encountering rate limits but finding workarounds to control
   autocomplete triggers.
-seo: >-
+description: >-
   Unlocking code assistance with local LLMs & GitHub Copilot! Discover R
   optimization & streamline your workflow.
 ---

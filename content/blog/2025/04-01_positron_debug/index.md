@@ -14,11 +14,12 @@ tags:
   - IDE
   - debugging
 slug: "positron-debugging"
-image: img/featured.png
-image_alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."
+image:
+  path: img/featured.png
+  alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."
 summary: |
   After 6 months, Positron's modern interface, polyglot support, & viewers are loved. Debugger quirks persist: console hangs, history issues, & tab focus. Data viewer lacks list support & labeled data. Despite pains, Positron's potential shines.
-seo: "Positron's pros & cons. From improved workflow transparency, to growing debugging pains."
+description: "Positron's pros & cons. From improved workflow transparency, to growing debugging pains."
 ---
 
 _This post was featured on [R Weekly](https://rweekly.org/2025-W15.html)_

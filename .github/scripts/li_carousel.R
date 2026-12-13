@@ -31,7 +31,7 @@ generate_md_carousel <- function(
 
     sprintf(
       "        data-background-image: %s",
-      file.path(url, frontmatter$image)
+      file.path(url, frontmatter$image$path)
     ),
     "        data-background-size: cover",
     "        data-background-opacity: '0.3'",

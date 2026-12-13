@@ -10,7 +10,7 @@ tags:
   - reciprocal
 slug: "teaching-unlocks"
 summary: Teaching is rewarding, especially in coding workshops. Reflecting on experiences from Digital Scholarship Days at the University of Oslo, I learned valuable lessons from learners about Quarto slides, project management, and teaching challenges. Continuous improvement in teaching methods benefits both instructors and learners.
-seo: Reflecting on learned from teaching coding workshops at Digital Scholarship Days. Insights into Quarto slides, project management, and improving teaching methods.
+description: Reflecting on learned from teaching coding workshops at Digital Scholarship Days. Insights into Quarto slides, project management, and improving teaching methods.
 ---
 
 *This post was featured on the [R Weekly highlights podcast](https://serve.podhome.fm/episodepage/r-weekly-highlights/issue-2024-w06-highlights) hosted by Eric Nantz and Mike Thomas.*

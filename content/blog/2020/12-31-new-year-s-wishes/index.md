@@ -11,13 +11,14 @@ output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: 'index_files/figure-html/featured-1.png'
-image_alt: "Blurry red and yellow bokeh circles on a black background with Happy New Year and Adios 2020! written in white script"
+image:
+  path: 'index_files/figure-html/featured-1.png'
+  alt: "Blurry red and yellow bokeh circles on a black background with Happy New Year and Adios 2020! written in white script"
 slug: "new-year-s-wishes"
 aliases:
   - '/blog/2020-12-31-new-year-s-wishes'
 summary: Here's a ggplot2 holiday card wishing you a better 2021! Explore how to create a festive holiday plot in R with ggplot2. Understanding the preparation of data for plotting, using `geom_circle`, adding blur effects, and customizing text. This exercise enhances your skills in working with ggplot2 and thinking critically about data structures and visual outputs.
-seo: Create a festive holiday card with ggplot2 in R. Learn to plot with `geom_circle`, add blur effects, and customize text for a fun and visually appealing plot.
+description: Create a festive holiday card with ggplot2 in R. Learn to plot with `geom_circle`, add blur effects, and customize text for a fun and visually appealing plot.
 ---
 
 

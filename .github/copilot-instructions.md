@@ -27,9 +27,10 @@ author: Dr. Mowinckel
 date: 'YYYY-MM-DD'
 tags: [R, topic]
 slug: "url-slug"
-image: featured.png
-image_alt: "alt text for image"
-seo: Short SEO description, max 155 characters.
+image:
+  path: featured.png
+  alt: "alt text for image"
+description: Short SEO description, max 155 characters.
 summary: Brief Summary of the post, longer than SEO, narrative form.
 ---
 ```

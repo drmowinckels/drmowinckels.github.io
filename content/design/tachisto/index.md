@@ -12,7 +12,8 @@ links:
   - text: Tachisto
     url: https://capro.dev/tachisto/
     icon: website
-image_alt: "The tachisto wordmark on warm paper: the first t drawn as a vermilion fixation cross on a dark hooked tail, followed by 'achisto' in dark geometric sans."
+image:
+  alt: "The tachisto wordmark on warm paper: the first t drawn as a vermilion fixation cross on a dark hooked tail, followed by 'achisto' in dark geometric sans."
 ---
 
 Tachisto builds jsPsych experiments without code.

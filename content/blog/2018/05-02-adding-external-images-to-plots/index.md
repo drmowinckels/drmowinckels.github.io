@@ -7,13 +7,14 @@ tags: [R]
 output:
   html_document:
     keep_md: yes
-image: 'index_files/figure-html/unnamed-chunk-16-1.png'
-image_alt: "Bar chart of random values for the brain networks scoring 60 or more, with a large axial brain slice showing each network's activation beneath its bar."
+image:
+  path: 'index_files/figure-html/unnamed-chunk-16-1.png'
+  alt: "Bar chart of random values for the brain networks scoring 60 or more, with a large axial brain slice showing each network's activation beneath its bar."
 slug: "adding-external-images-to-plots"
 aliases:
   - '/blog/2018-05-02-adding-external-images-to-plots'
 summary: Learn how to add external images to your ggplot visualizations in R. This tutorial covers steps to read images and plot them alongside your data, useful for enhancing interpretation and presentation in fields like neuroimaging. Discover how to use functions like `readPNG`, `rasterGrob`, and `annotation_custom` for integrating images with your plots.
-seo: Add external images to your ggplot visualizations in R for enhanced interpretation. Tutorial on using `readPNG`, `rasterGrob`, and `annotation_custom`.
+description: Add external images to your ggplot visualizations in R for enhanced interpretation. Tutorial on using `readPNG`, `rasterGrob`, and `annotation_custom`.
 ---
 
 Two weeks ago we had out first R-Ladies Oslo meetup! It was such a great turnout, and I had so much fun presenting to the group of lovely folks! 

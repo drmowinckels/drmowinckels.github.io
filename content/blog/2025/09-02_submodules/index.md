@@ -11,16 +11,17 @@ tags:
   - web development
   - R
 slug: submodules
-image: featured.webp
-image_alt: >-
-  Two folders are labeled "Hugo Modules" and "Git Submodules," surrounded by
-  floating islands with code snippets, gears, and file icons, all connected by
-  glowing lines.
+image:
+  path: featured.webp
+  alt: >-
+    Two folders are labeled "Hugo Modules" and "Git Submodules," surrounded by
+    floating islands with code snippets, gears, and file icons, all connected by
+    glowing lines.
 summary: >
   Explore the dynamics of Hugo modules and Git submodules in managing site
   dependencies efficiently. I go through their features, advantages, and practical 
   applications in web development, centering on my experience with Hugo and Git.
-seo: >
+description: >
   Learn how Hugo modules and Git submodules enhance design and site
   management, offering streamlined solutions for web development.
 ---

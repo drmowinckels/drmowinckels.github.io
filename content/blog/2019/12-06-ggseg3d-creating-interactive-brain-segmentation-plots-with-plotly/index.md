@@ -8,13 +8,14 @@ output:
     keep_md: yes
 allow_html: true
 tags: [Packages, neuroimaging, plots, R]
-image: "ggseg3d_still.png"
-image_alt: "3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region."
+image:
+  path: "ggseg3d_still.png"
+  alt: "3D plotly mesh of a cortical hemisphere tilted on its axes, with Desikan-Killiany atlas regions in distinct colours and a hover label for the rostral middle frontal region."
 slug: "ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly"
 aliases:
   - '/blog/2019-12-06-ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly'
 summary: Discover how to create interactive 3D brain atlas plots using the ggseg3d package in R. Learn to visualize neuroimaging data with plotly, including setting up and customizing brain atlas plots. Ideal for neuroscientists and data scientists working with brain segmentation data.
-seo: Create interactive 3D brain atlas plots in R with ggseg3d. Learn visualizing neuroimaging data using plotly for dynamic and customizable brain segmentation plots.
+description: Create interactive 3D brain atlas plots in R with ggseg3d. Learn visualizing neuroimaging data using plotly for dynamic and customizable brain segmentation plots.
 ---
 
 

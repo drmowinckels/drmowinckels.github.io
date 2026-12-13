@@ -12,7 +12,8 @@ links:
   - text: samkoma.org
     url: https://samkoma.org/
     icon: website
-image_alt: "The Samkoma app icon: a three-by-three grid of rounded squares in shades of pale teal on a deep teal tile, with the centre square bright white."
+image:
+  alt: "The Samkoma app icon: a three-by-three grid of rounded squares in shades of pale teal on a deep teal tile, with the centre square bright white."
 ---
 
 Samkoma helps a group find a time to meet, and its name is Old Norse and Icelandic for a gathering.

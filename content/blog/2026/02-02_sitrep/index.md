@@ -13,7 +13,7 @@ tags:
   - debugging
   - wrappers
 slug: sitrep-functions
-seo: >-
+description: >-
   Discover how the sitrep() pattern simplifies R package maintenance and surfaces configuration errors in one go.
 summary: >-
   Stop playing "diagnostics ping-pong" with your users. This post explores why
@@ -22,16 +22,17 @@ summary: >-
   how to build structured validation functions that power both early
   error-handling and comprehensive system reports, featuring real-world
   implementation examples from the meetupr and freesurfer packages.
-image: image.png
-image_alt: >
-  A close-up view of a computer monitor in a dimly lit room, showing a terminal
-  console. The terminal displays the output of an R function called
-  meetupr_sitrep(). The report shows green checkmarks for "Active
-  Authentication" and "Cached Token," and a blue information icon for package
-  settings. At the bottom, a red "X" marks a failed "API Connectivity Test,"
-  illustrating a diagnostic situation report in action. In the foreground, a
-  coffee mug and a person’s hand on a keyboard are visible but slightly out of
-  focus.
+image:
+  path: image.png
+  alt: >
+    A close-up view of a computer monitor in a dimly lit room, showing a terminal
+    console. The terminal displays the output of an R function called
+    meetupr_sitrep(). The report shows green checkmarks for "Active
+    Authentication" and "Cached Token," and a blue information icon for package
+    settings. At the bottom, a red "X" marks a failed "API Connectivity Test,"
+    illustrating a diagnostic situation report in action. In the foreground, a
+    coffee mug and a person’s hand on a keyboard are visible but slightly out of
+    focus.
 ---
 
 

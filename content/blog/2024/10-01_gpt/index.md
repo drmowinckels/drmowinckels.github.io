@@ -13,10 +13,11 @@ tags:
   - AI
   - API
 slug: ai-blog-summary
-image: images/hf-logo.png
-image_alt: "Hugging Face logo: a smiling yellow emoji face with both hands raised as if for a hug."
+image:
+  path: images/hf-logo.png
+  alt: "Hugging Face logo: a smiling yellow emoji face with both hands raised as if for a hug."
 summary: Optimize your blog's SEO and Zenodo metadata with automated summaries using Hugging Face's text summarization models. Learn how to connect to the Hugging Face API, prepare content, and integrate summaries into your markdown files using R and the httr2 package.
-seo: Enhance your blog's SEO and Zenodo metadata with automated summaries via Hugging Face API. Step-by-step guide using R and httr2.
+description: Enhance your blog's SEO and Zenodo metadata with automated summaries via Hugging Face API. Step-by-step guide using R and httr2.
 ---
 
 

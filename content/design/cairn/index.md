@@ -12,7 +12,8 @@ links:
   - text: cairn.drmowinckels.io
     url: http://cairn.drmowinckels.io/
     icon: website
-image_alt: "The Cairn mark on cream: four rounded stones stacked into a cairn, a coral one on top above three in deepening blue-grey."
+image:
+  alt: "The Cairn mark on cream: four rounded stones stacked into a cairn, a coral one on top above three in deepening blue-grey."
 ---
 
 Cairn is a quiet, local-first time tracker that watches your work signals so you don't have to.

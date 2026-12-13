@@ -7,13 +7,14 @@ output:
   html_document:
     keep_md: yes
 tags: [plots, Packages, neuroimaging, R]
-image: 'index_files/figure-html/featured-1.png'
-image_alt: "Desikan-Killany cortical atlas drawn with ggseg, left and right hemispheres stacked in lateral and medial views, each cortical region filled with a different colour."
+image:
+  path: 'index_files/figure-html/featured-1.png'
+  alt: "Desikan-Killany cortical atlas drawn with ggseg, left and right hemispheres stacked in lateral and medial views, each cortical region filled with a different colour."
 slug: "introducing-the-ggseg-r-package-for-brain-segmentations"
 aliases:
   - '/blog/2018-08-24-introducing-the-ggseg-r-package-for-brain-segmentations'
 summary: Discover ggseg, an R package designed for plotting brain segmentations directly in R with ggplot2. Learn how to visualize results from different brain atlases, customize plots, and integrate your own data. Ideal for neuroimaging researchers needing to plot segmented brain data efficiently.
-seo: Learn to plot brain segmentations in R using ggseg and ggplot2. Visualize neuroimaging results with customizable plots from different brain atlases.
+description: Learn to plot brain segmentations in R using ggseg and ggplot2. Visualize neuroimaging results with customizable plots from different brain atlases.
 --- 
 
 **Edit**: Though posted only a week ago, we have discovered another R package called `ggBrain` which has slightly different functions than what our package has. Because of this, we have altered the name of our package to `ggseg` short for `ggsegmentation` which is a better description of what our package does.

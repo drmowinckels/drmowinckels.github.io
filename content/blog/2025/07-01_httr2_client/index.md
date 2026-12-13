@@ -12,13 +12,14 @@ tags:
   - R
   - API
 slug: httr2_client
-image: httr2_cassette.png
-image_alt: >
-  A stylized graphic featuring the white 'httr2' text in the foreground. Behind
-  and slightly above it, a colorful, retro-style audio cassette tape is depicted
-  with vibrant pink, blue, and teal accents. A small, pink mockingbird is
-  perched on the upper left edge of the cassette tape. The background is a solid
-  dark purple.
+image:
+  path: httr2_cassette.png
+  alt: >
+    A stylized graphic featuring the white 'httr2' text in the foreground. Behind
+    and slightly above it, a colorful, retro-style audio cassette tape is depicted
+    with vibrant pink, blue, and teal accents. A small, pink mockingbird is
+    perched on the upper left edge of the cassette tape. The background is a solid
+    dark purple.
 summary: >
   This post details the process of setting up an OAuth2 Machine-to-Machine (M2M)
   client using the httr2 package in R. 
@@ -26,7 +27,7 @@ summary: >
   handling authentication flows, and comprehensively testing API calls using the
   vcr package for request recording and testthat for mocking functions to ensure
   robust and reliable package development.
-seo: >-
+description: >-
   Setting up httr2 OAuth2 M2M client in R, with testing using vcr and mocking mocking.
 ---
 

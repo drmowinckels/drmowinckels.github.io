@@ -7,13 +7,14 @@ output:
   html_document:
     keep_md: yes
 tags: [R, neuroimaging, plots]
-image: 'index_files/figure-html/featured-1.png'
-image_alt: "ggseg plot of the Desikan-Killiany atlas: lateral and medial views of the left and right hemispheres, each region filled with its own colour and outlined in black."
+image:
+  path: 'index_files/figure-html/featured-1.png'
+  alt: "ggseg plot of the Desikan-Killiany atlas: lateral and medial views of the left and right hemispheres, each region filled with its own colour and outlined in black."
 slug: "using-freesurfer-annotation-files-to-plot-in-r"
 aliases:
   - '/blog/2020-04-30-using-freesurfer-annotation-files-to-plot-in-r'
 summary: For neuroimaging, toggling between R and imaging software like FSL or Freesurfer is common. We segment large 3D brain data into meaningful regions. Our ggseg and ggseg3d packages visualize the brain's Desikan-Killany atlas in 2D and 3D. Learn the steps to convert Freesurfer annotation files to mesh files using the ggsegExtra package for enhanced brain data visualization.
-seo: Convert Freesurfer annotation files to mesh files with ggsegExtra for enhanced brain visualization in R. Visualize brain data in 3D with ggseg3d.
+description: Convert Freesurfer annotation files to mesh files with ggsegExtra for enhanced brain visualization in R. Visualize brain data in 3D with ggseg3d.
 ---
 
 

@@ -12,7 +12,8 @@ links:
   - text: Theme demo
     url: https://drmowinckels.io/hugo-igloo/
     icon: website
-image_alt: "The Igloo logo: a faceted igloo in pale ice blues and teals with a dark doorway, on deep blue."
+image:
+  alt: "The Igloo logo: a faceted igloo in pale ice blues and teals with a dark doorway, on deep blue."
 ---
 
 The logo for [Igloo](/projects/hugo-igloo/), the Hugo theme that ran this site until the 2027 relaunch.

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 
-BLOG_REQUIRED = ("title", "date", "author", "tags", "slug", "summary", "seo")
+BLOG_REQUIRED = ("title", "date", "author", "tags", "slug", "summary", "description")
 BLOG_KEYS = set(BLOG_REQUIRED) | {
     "aliases",
     "allow_html",
@@ -32,13 +32,13 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
     "code-fold",
     "code-summary",
     "doi",
+    "description",
     "doi2",
     "draft",
     "editor_options",
     "execute",
     "format",
     "image",
-    "image_alt",
     "output",
     "subtitle",
     "toc",
@@ -99,14 +99,26 @@ def is_date(value):
         return False
 
 
+BUNDLE_IMAGE = re.compile(r"(featured|cover|thumbnail|logo)\.[a-z]+$")
+
+
 def check_image(path, fm):
+    """image is a map of path and alt; alt alone describes a bundle image found by name."""
     image = fm.get("image")
-    if not image:
+    if "image_alt" in fm:
+        problem(path, "image_alt is no longer read; move it under image as alt")
+    if image is None:
         return
-    if not (path.parent / image).is_file() and not (ROOT / "static" / str(image).lstrip("/")).is_file():
-        problem(path, f"image {image!r} does not exist")
-    if not str(fm.get("image_alt") or "").strip():
-        problem(path, "has an image but no image_alt describing it")
+    if not isinstance(image, dict) or set(image) - {"path", "alt"}:
+        problem(path, f"image should be a map of path and alt, got {image!r}")
+        return
+    src = image.get("path")
+    if src and not (path.parent / src).is_file() and not (ROOT / "static" / str(src).lstrip("/")).is_file():
+        problem(path, f"image {src!r} does not exist")
+    if not src and not any(BUNDLE_IMAGE.match(f.name) for f in path.parent.iterdir()):
+        problem(path, "image has an alt but no path, and the bundle has no featured/cover/thumbnail/logo image")
+    if not str(image.get("alt") or "").strip():
+        problem(path, "image has no alt describing it")
 
 
 def check_post(path, fm):
@@ -123,7 +135,7 @@ def check_post(path, fm):
     check_image(path, fm)
 
 
-SYNCED_KEYS = ("title", "date", "slug", "tags", "categories", "summary", "seo", "image", "image_alt")
+SYNCED_KEYS = ("title", "date", "slug", "tags", "categories", "summary", "description", "image")
 
 
 def normalised(value):
@@ -133,6 +145,8 @@ def normalised(value):
         return value.isoformat()[:10]
     if isinstance(value, list):
         return [normalised(v) for v in value]
+    if isinstance(value, dict):
+        return {k: normalised(v) for k, v in value.items()}
     return value
 
 
@@ -163,7 +177,7 @@ def check_source():
         if path.name == "index.md" and path.is_relative_to(CONTENT / "blog"):
             check_post(path, fm)
             check_sync(path, fm)
-        elif path.is_relative_to(CONTENT / "projects"):
+        elif path.is_relative_to(CONTENT / "projects") or path.is_relative_to(CONTENT / "design"):
             check_image(path, fm)
         aliases_here = fm.get("aliases") or []
         for alias in [aliases_here] if isinstance(aliases_here, str) else aliases_here:

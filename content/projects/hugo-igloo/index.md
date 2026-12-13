@@ -3,8 +3,9 @@ eyebrow: "Hugo theme"
 lead: "My first theme for the [Hugo](https://gohugo.io/) static site generator, built with UIkit 3. It was the theme of this website until the 2027 relaunch."
 title: "Hugo Igloo theme"
 mark: igloo
-image: "theme.png"
-image_alt: "Flat illustration of an igloo built from pale turquoise ice blocks with a dark arched entrance."
+image:
+  path: "theme.png"
+  alt: "Flat illustration of an igloo built from pale turquoise ice blocks with a dark arched entrance."
 date: 2024-01-01
 tags:
   - hugo

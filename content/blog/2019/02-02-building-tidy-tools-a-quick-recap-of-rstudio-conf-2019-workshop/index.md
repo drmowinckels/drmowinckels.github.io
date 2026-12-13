@@ -7,13 +7,14 @@ output:
   html_document:
     keep_md: yes
 tags: [R]
-image: 'check_1.png' 
-image_alt: "R CMD check results for mypackage in a dark console: 0 errors, 1 warning about a non-standard license specification, 0 notes."
+image:
+  path: 'check_1.png' 
+  alt: "R CMD check results for mypackage in a dark console: 0 errors, 1 warning about a non-standard license specification, 0 notes."
 slug: "building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop"
 aliases:
   - '/blog/2019-02-02-building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop'
 summary: Discover the key steps to building R packages effectively with insights from the "Building tidy tools" workshop at RStudio::conf. Learn about package setup, unit testing, documentation, naming conventions, and using essential tools like `usethis`, `testthat`, and `pkgdown`. Create your first package with practical examples and improve your package development workflow.
-seo: Learn to build R packages with tips from the "Building tidy tools" workshop. Setup, unit testing, documentation, and essential tools for package development.
+description: Learn to build R packages with tips from the "Building tidy tools" workshop. Setup, unit testing, documentation, and essential tools for package development.
 ---
 
 

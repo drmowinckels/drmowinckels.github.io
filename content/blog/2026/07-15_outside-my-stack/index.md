@@ -11,10 +11,11 @@ tags:
   - design
   - desktop-apps
 slug: "outside-my-stack"
-image: "featured.jpg"
-image_alt: |
-  A modern minimalist desk setup in warm, natural light. On a light wooden surface, a stylized cairn of stacked stones glows with digital, circuit-board patterns. Next to it, an open silver laptop displays a dark-mode productivity dashboard with charts and UI elements labeled "Cairn." A blurred succulent sits in the background.
-seo: |
+image:
+  path: "featured.jpg"
+  alt: |
+    A modern minimalist desk setup in warm, natural light. On a light wooden surface, a stylized cairn of stacked stones glows with digital, circuit-board patterns. Next to it, an open silver laptop displays a dark-mode productivity dashboard with charts and UI elements labeled "Cairn." A blurred succulent sits in the background.
+description: |
   How I built two cross-platform desktop apps — Entracte and Cairn — in Tauri,
   Rust, and React, despite being an R person.
 summary: |

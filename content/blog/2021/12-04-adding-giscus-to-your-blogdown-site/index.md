@@ -10,13 +10,14 @@ output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: jackson_popcorn.jpeg
-image_alt: "Meme of Michael Jackson eating popcorn in a cinema, captioned: I just came here to read the comments."
+image:
+  path: jackson_popcorn.jpeg
+  alt: "Meme of Michael Jackson eating popcorn in a cinema, captioned: I just came here to read the comments."
 slug: "adding-giscus-to-your-blogdown-site"
 aliases:
   - '/blog/2021-12-04-adding-giscus-to-your-blogdown-site'
 summary: Switch from Disqus to Giscus for comments on your Hugo site using blogdown. This guide shows how to integrate Giscus, a GitHub discussions-based comment section, into your blog seamlessly. Learn how to set up Giscus, modify your theme, and customize the comment section for a streamlined experience.
-seo: Switch from Disqus to Giscus on Hugo with blogdown. Integrate GitHub discussions for comments and customize your theme.
+description: Switch from Disqus to Giscus on Hugo with blogdown. Integrate GitHub discussions for comments and customize your theme.
 ---
 
 This is going to be a short one.

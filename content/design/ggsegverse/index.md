@@ -8,7 +8,8 @@ year: 2026
 client: "The ggsegverse"
 medium: "Hex sticker, logo and wordmark"
 tools: ["Inkscape"]
-image_alt: "The ggsegverse hex sticker: a brain on dark navy, its left half a pale wireframe mesh and its right half coloured atlas regions, above the name in a light serif."
+image:
+  alt: "The ggsegverse hex sticker: a brain on dark navy, its left half a pale wireframe mesh and its right half coloured atlas regions, above the name in a light serif."
 ---
 
 The logo for the [ggsegverse](/projects/ggsegverse/), the family of R packages for plotting brain atlases.

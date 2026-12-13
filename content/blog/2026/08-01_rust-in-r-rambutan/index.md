@@ -11,13 +11,14 @@ tags:
   - cran
   - package-development
 slug: rust-in-r-rambutan
-image: featured.png
-image_alt: >
-  The rambutan R package hex logo. Three spiky rambutan fruits in shades of
-  maroon and dusty pink sit inside a pale pink hexagon; the largest is
-  half-peeled to reveal a smiling white face. The word "rambutan" runs across
-  the bottom in rounded dark red letters.
-seo: |
+image:
+  path: featured.png
+  alt: >
+    The rambutan R package hex logo. Three spiky rambutan fruits in shades of
+    maroon and dusty pink sit inside a pale pink hexagon; the largest is
+    half-peeled to reveal a smiling white face. The word "rambutan" runs across
+    the bottom in rounded dark red letters.
+description: |
   Wrapping the Rust lychee crate in an R package with extendr — deciding to
   start outside CRAN, embedding a Tokio runtime in R, and the Windows exit crash
   that took four attempts to fix.

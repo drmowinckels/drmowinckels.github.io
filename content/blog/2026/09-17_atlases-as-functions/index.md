@@ -11,14 +11,15 @@ tags:
   - namespaces
   - api-design
 slug: atlases-as-functions
-seo: |
+description: |
   Why the ggseg atlases moved from lazy-loaded data objects to nullary
   functions: R cannot re-export a dataset from one package's namespace into
   another, and the whole ggsegverse depends on being able to.
 summary: >
   Re-exporting lazy-loaded datasets is not possible in R-packages, since they don't exist in a package's namespace. This created a conundrum for me as I was reinventing how the ggseg-ecosystem would look like in the future. Here, I walk through the problem and solution I ended up with, with the help of good colleagues in rOpenSci.
-image: data_door.png
-image_alt: A 3D minimalist illustration comparing an open doorway to a bricked-off door. On the left, an open door glows with teal light, flanked by a giant pair of curved parentheses. Inside the doorway sits a glowing pedestal with a stylized brain outline and a small tag reading "dk()". On the right, a second door is completely walled off with grey bricks and a nameplate reading "dk". Below the doors, code text reads "ggplot() + geom_brain(atlas = dk())
+image:
+  path: data_door.png
+  alt: A 3D minimalist illustration comparing an open doorway to a bricked-off door. On the left, an open door glows with teal light, flanked by a giant pair of curved parentheses. Inside the doorway sits a glowing pedestal with a stylized brain outline and a small tag reading "dk()". On the right, a second door is completely walled off with grey bricks and a nameplate reading "dk". Below the doors, code text reads "ggplot() + geom_brain(atlas = dk())
 ---
 
 A little while ago, I started doing quite some substantial work on ggseg-packages.

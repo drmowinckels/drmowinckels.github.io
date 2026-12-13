@@ -12,13 +12,14 @@ output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: "index_files/figure-html/featured-1.png"
-image_alt: "Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change."
+image:
+  path: "index_files/figure-html/featured-1.png"
+  alt: "Box plots with jittered points of depression difference between baseline and end of study for four sex-by-group combinations; females in group 2 show the largest and most spread-out change."
 slug: "the-linear-regression-family-in-r"
 aliases:
   - '/blog/2020-06-24-the-linear-regression-family-in-r'
 summary: Linear regression is essential in psychology, often disguised as t-tests or ANOVAs. This guide explains running linear models in R, comparing t-tests, Pearson correlations, ANOVAs, ANCOVAs, and more. Understand how to specify models, run tests, and interpret them with real data examples. Gain confidence in translating your hypotheses into linear models and applying statistical methods effectively.
-seo: Learn linear regression for psychology. Compare t-tests, ANOVAs, and more in R. Translate hypotheses into models and apply stats effectively.
+description: Learn linear regression for psychology. Compare t-tests, ANOVAs, and more in R. Translate hypotheses into models and apply stats effectively.
 ---
 
 

@@ -12,7 +12,8 @@ links:
   - text: capro.dev
     url: https://capro.dev/
     icon: website
-image_alt: "The CAPRO logo: a dark grey ibex leaping inside a hexagon outline, crossed by a red line chart that rises like a mountain ridge, beside 'CAPRO' in red and 'UiO: Life science' in grey."
+image:
+  alt: "The CAPRO logo: a dark grey ibex leaping inside a hexagon outline, crossed by a red line chart that rises like a mountain ridge, beside 'CAPRO' in red and 'UiO: Life science' in grey."
 ---
 
 CAPRO is a team at the Department of Psychology, University of Oslo, that helps social science and humanities projects capture and process large data.

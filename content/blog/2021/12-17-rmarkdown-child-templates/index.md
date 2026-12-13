@@ -11,13 +11,14 @@ output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: parent-and-child-md.png
-image_alt: "Grey paper-cut silhouette of a mother and a small child sitting together under an arch of leafy, fruit-laden branches."
+image:
+  path: parent-and-child-md.png
+  alt: "Grey paper-cut silhouette of a mother and a small child sitting together under an arch of leafy, fruit-laden branches."
 slug: "rmarkdown-child-templates"
 aliases:
   - '/blog/2021-12-17-rmarkdown-child-templates'
 summary: Generate automated reports in Rmarkdown by creating reusable child templates. Learn to call child documents from a main Rmd using knitr and environment variables, enabling efficient and flexible report generation for survey data analysis. Follow this guide to streamline your workflow and reduce repetitive code.
-seo: Automate Rmarkdown reports with reusable child templates. Learn to use knitr for efficient and flexible report generation.
+description: Automate Rmarkdown reports with reusable child templates. Learn to use knitr for efficient and flexible report generation.
 ---
 
 I have recently been working on a set of analyses from a survey at work.

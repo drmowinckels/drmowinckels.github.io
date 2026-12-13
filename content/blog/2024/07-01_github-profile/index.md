@@ -10,7 +10,7 @@ tags:
   - GitHub Actions
 slug: "github-profile"
 summary: Improve your GitHub profile with these tips. Learn how to create a repository with your username, add stats, coding skills, preferred IDEs, blog stats, and more. Customize your profile to make it engaging and showcase your skills and interests effectively.
-seo: Improve your GitHub profile with these tips. Learn to add GitHub stats, coding skills, preferred IDEs, and blog stats. Customize your profile to showcase your skills and interests.
+description: Improve your GitHub profile with these tips. Learn to add GitHub stats, coding skills, preferred IDEs, and blog stats. Customize your profile to showcase your skills and interests.
 ---
 
 I've been meaning to improve my GitHub profile for a while, but I never got around to it.

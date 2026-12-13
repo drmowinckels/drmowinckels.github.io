@@ -16,9 +16,10 @@ author: Someone
 tags: [R]
 slug: a-post
 summary: What it is about.
-seo: What it is about, for search.
-image: featured.png
-image_alt: A bar chart.
+description: What it is about, for search.
+image:
+  path: featured.png
+  alt: A bar chart.
 ---
 
 Body.
@@ -75,8 +76,8 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(self.site.check_source(), [])
 
     def test_a_missing_required_key_is_named(self):
-        self.site.post(GOOD_POST.replace("seo: What it is about, for search.\n", ""))
-        self.assertEqual(self.site.check_source(), ["frontmatter is missing seo"])
+        self.site.post(GOOD_POST.replace("description: What it is about, for search.\n", ""))
+        self.assertEqual(self.site.check_source(), ["frontmatter is missing description"])
 
     def test_a_misspelt_key_is_caught(self):
         self.site.post(GOOD_POST.replace("summary:", "ssummary:"))
@@ -85,10 +86,8 @@ class SourceChecks(unittest.TestCase):
         self.assertTrue(any("'ssummary'" in p for p in problems))
 
     def test_an_image_needs_alt_text_and_a_file(self):
-        self.site.post(GOOD_POST.replace("image: featured.png\nimage_alt: A bar chart.\n", "image: gone.png\n"))
-        problems = self.site.check_source()
-        self.assertIn("image 'gone.png' does not exist", problems)
-        self.assertIn("has an image but no image_alt describing it", problems)
+        self.site.post(GOOD_POST.replace("  path: featured.png\n  alt: A bar chart.\n", "  path: gone.png\n"))
+        self.assertCountEqual(self.site.check_source(), ["image 'gone.png' does not exist", "image has no alt describing it"])
 
     def test_a_bad_date_is_caught(self):
         self.site.post(GOOD_POST.replace("'2025-01-01'", "'first of May'"))
@@ -107,6 +106,7 @@ class SourceChecks(unittest.TestCase):
     def test_folded_and_single_line_text_count_as_the_same(self):
         self.site.post()
         folded = GOOD_POST.replace("summary: What it is about.", "summary: >-\n  What it\n  is about.")
+        folded = folded.replace("  alt: A bar chart.", "  alt: >\n    A bar\n    chart.")
         self.site.write("content/blog/2025/a-post/index.Rmd", folded)
         self.assertEqual(self.site.check_source(), [])
 
@@ -130,8 +130,27 @@ class SourceChecks(unittest.TestCase):
     def test_project_pages_need_alt_text_for_their_image(self):
         self.site.post()
         self.site.write("content/projects/p/logo.png", b"png")
-        self.site.write("content/projects/p/index.md", "---\ntitle: P\nimage: logo.png\n---\n")
-        self.assertEqual(self.site.check_source(), ["has an image but no image_alt describing it"])
+        self.site.write("content/projects/p/index.md", "---\ntitle: P\nimage:\n  path: logo.png\n---\n")
+        self.assertEqual(self.site.check_source(), ["image has no alt describing it"])
+
+    def test_an_alt_alone_describes_the_bundle_image_found_by_name(self):
+        self.site.post()
+        self.site.write("content/design/d/featured.jpg", b"jpg")
+        self.site.write("content/design/d/index.md", "---\ntitle: D\nimage:\n  alt: A poster.\n---\n")
+        self.site.write("content/design/e/index.md", "---\ntitle: E\nimage:\n  alt: A poster.\n---\n")
+        problems = self.site.check_source()
+        self.assertEqual(problems, ["image has an alt but no path, and the bundle has no featured/cover/thumbnail/logo image"])
+
+    def test_the_flat_image_keys_are_caught(self):
+        self.site.post(GOOD_POST.replace("image:\n  path: featured.png\n  alt: A bar chart.\n", "image: featured.png\nimage_alt: A bar chart.\n"))
+        problems = self.site.check_source()
+        self.assertIn("image_alt is no longer read; move it under image as alt", problems)
+        self.assertIn("image should be a map of path and alt, got 'featured.png'", problems)
+
+    def test_the_image_map_must_match_its_source(self):
+        self.site.post()
+        self.site.write("content/blog/2025/a-post/index.qmd", GOOD_POST.replace("alt: A bar chart.", "alt: A line chart."))
+        self.assertEqual(self.site.check_source(), ["image differs from index.qmd; re-render, or copy it across"])
 
     def test_a_single_string_alias_counts_as_one_alias(self):
         self.site.post(GOOD_POST.replace("slug: a-post\n", "slug: a-post\naliases: /old/\n"))

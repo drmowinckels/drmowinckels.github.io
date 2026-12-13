@@ -19,11 +19,12 @@ tags:
   - lua
   - blogging
 slug: quarto-hugo-figures
-image: figure_filter.png
-image_alt: >-
-  A simplified diagram showing a Quarto qmd document on the left flowing through
-  a Lua filter labelled figure-to-markdown into a Hugo theme on the right, with
-  the figure being converted from HTML to a clean markdown image syntax.
+image:
+  path: figure_filter.png
+  alt: >-
+    A simplified diagram showing a Quarto qmd document on the left flowing through
+    a Lua filter labelled figure-to-markdown into a Hugo theme on the right, with
+    the figure being converted from HTML to a clean markdown image syntax.
 summary: >
   My Hugo blog renders Quarto-generated figures with my own theme's image render
   hook, which means I want figures to come out as plain markdown image syntax —
@@ -32,7 +33,7 @@ summary: >
   filter does, how to wire it up either per-document or project-wide via
   `_quarto.yml`, and the small caption convention that makes it work cleanly
   with most Hugo themes.
-seo: >-
+description: >-
   How to convert Quarto figures to clean markdown image syntax for Hugo themes
   using a small Lua filter and _quarto.yml configuration.
 ---

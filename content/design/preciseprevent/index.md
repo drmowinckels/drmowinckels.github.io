@@ -8,7 +8,8 @@ year: 2025
 client: "LCBC, University of Oslo"
 medium: "Logo, in four lockups"
 tools: ["Inkscape"]
-image_alt: "The PrecisePrevent logo: a brain resting above an open hand inside a ring that shades from teal to gold, above 'PrecisePrevent' in teal and gold and the tagline 'Optimizing brain health with lifestyle' in grey."
+image:
+  alt: "The PrecisePrevent logo: a brain resting above an open hand inside a ring that shades from teal to gold, above 'PrecisePrevent' in teal and gold and the tagline 'Optimizing brain health with lifestyle' in grey."
 ---
 
 A logo for PrecisePrevent, a project at the Center for Lifespan Changes in Brain and Cognition about optimizing brain health with lifestyle.

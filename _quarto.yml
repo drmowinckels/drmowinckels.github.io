@@ -7,6 +7,10 @@ project:
     - "!renv/"
     - "!node_modules/"
 
+# Quarto's schema wants `image` to be a string; the theme reads an image map
+# with path and alt. scripts/check_content.py checks post frontmatter instead.
+validate-yaml: false
+
 editor_options:
   markdown:
     wrap: sentence

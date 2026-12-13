@@ -12,7 +12,8 @@ links:
   - text: Origo Cogito at LCBC
     url: https://www.lcbc.uio.no/english/origo-cogito/
     icon: website
-image_alt: "The Origo Cogito logo: concentric blue, grey and orange lines in the shape of a brain around an orange dot, above 'OrigoCogito' in orange and blue serif and the tagline 'Origins of brain health across the lifespan'."
+image:
+  alt: "The Origo Cogito logo: concentric blue, grey and orange lines in the shape of a brain around an orange dot, above 'OrigoCogito' in orange and blue serif and the tagline 'Origins of brain health across the lifespan'."
 ---
 
 A logo for Origo Cogito, a project at the Center for Lifespan Changes in Brain and Cognition about the origins of brain health across the lifespan.

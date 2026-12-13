@@ -3,8 +3,9 @@ eyebrow: "R packages"
 lead: "A set of R packages for brain region visualisation, built on ggplot2."
 title: The ggsegverse
 mark: ggsegverse
-image: "ggseg.png"
-image_alt: "ggseg hex sticker: a lateral view of the brain with cortical regions in distinct colours above the word ggseg."
+image:
+  path: "ggseg.png"
+  alt: "ggseg hex sticker: a lateral view of the brain with cortical regions in distinct colours above the word ggseg."
 date: 2020-07-01
 weight: 1
 aliases:

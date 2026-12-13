@@ -7,13 +7,14 @@ output:
   html_document:
     keep_md: yes
 tags: [Packages, neuroimaging, R]
-image: 'index_files/figure-html/featured-1.gif' 
-image_alt: "Brain atlas with lateral and medial views of both hemispheres, regions coloured by made-up cortical thickness on a blue to red to gold scale, titled Age: 5."
+image:
+  path: 'index_files/figure-html/featured-1.gif' 
+  alt: "Brain atlas with lateral and medial views of both hemispheres, regions coloured by made-up cortical thickness on a blue to red to gold scale, titled Age: 5."
 slug: "get-the-brain-animated"
 aliases:
   - '/blog/2018-10-01-get-the-brain-animated'
 summary: Explore how to create animated visualizations of brain data using the ggseg and gganimate packages in R. Learn to prepare data for animations, customize plots, and generate smooth transitions to visualize changes across different conditions such as age.
-seo: Create animated brain data visualizations in R using ggseg and gganimate. Learn data preparation, plot customization, and generating animations with smooth transitions.
+description: Create animated brain data visualizations in R using ggseg and gganimate. Learn data preparation, plot customization, and generating animations with smooth transitions.
 ---
 
 

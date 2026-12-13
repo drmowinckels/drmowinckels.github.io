@@ -13,13 +13,14 @@ tags:
   - health-data
   - longcovid
 slug: visible
-image: index.markdown_strict_files/figure-markdown_strict/featured-1.png
-image_alt: >-
-  A line graph shows a score fluctuating over time from May 2024 to April 2025.
-  The score starts at 2.9, dips to 2 in June 2024, then gradually increases and
-  plateaus around 2.6 until late December 2024. It then rises to 2.9, 2.8, 3.3,
-  3.1, 3.2, and ends at 3.2. The points on the line are colored on a gradient
-  from dark purple (low score) to bright yellow (high score).
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/featured-1.png
+  alt: >-
+    A line graph shows a score fluctuating over time from May 2024 to April 2025.
+    The score starts at 2.9, dips to 2 in June 2024, then gradually increases and
+    plateaus around 2.6 until late December 2024. It then rises to 2.9, 2.8, 3.3,
+    3.1, 3.2, and ends at 3.2. The points on the line are colored on a gradient
+    from dark purple (low score) to bright yellow (high score).
 summary: >-
   This post dives into a year of tracking Long Covid symptoms and progress using
   the Visible app. Dr. Mowinckel, a quantitative scientist, shares their
@@ -30,7 +31,7 @@ summary: >-
   meaningful clusters of interconnected symptoms and experiences. Explore the
   journey of living with and managing Long Covid through the lens of personal
   health data.
-seo: >-
+description: >-
   Tracking Long Covid with Visible app: 1 year of health data. Insights & pacing
   strategies.
 ---

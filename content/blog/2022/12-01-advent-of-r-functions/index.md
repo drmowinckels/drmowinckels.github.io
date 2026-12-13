@@ -8,14 +8,15 @@ tags:
   - Advent calendar
   - R
   - R functions 2022
-image: 'featured.jpg'
-image_alt: "A small spruce tree wrapped in brown paper beside a brass bowl holding four purple candles and a glittery gold star, on a dark blue cloth."
+image:
+  path: 'featured.jpg'
+  alt: "A small spruce tree wrapped in brown paper beside a brass bowl holding four purple candles and a glittery gold star, on a dark blue cloth."
 toc: true
 slug: "advent-of-r-functions"
 aliases:
   - '/blog/2022-12-01-advent-of-r-functions'
 summary: Explore 15 essential pieces of R code to streamline your data analysis and visualization workflow. From creating directories and handling files to customizing ggplot and working with logit scales, these snippets can help you enhance your programming efficiency and maintain cleaner scripts.
-seo: Boost your R programming efficiency with 15 essential code snippets. Learn to handle files, customize ggplot, and more.
+description: Boost your R programming efficiency with 15 essential code snippets. Learn to handle files, customize ggplot, and more.
 ---
 
 

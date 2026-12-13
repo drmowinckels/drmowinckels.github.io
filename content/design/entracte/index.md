@@ -12,7 +12,8 @@ links:
   - text: entracte.drmowinckels.io
     url: https://entracte.drmowinckels.io/
     icon: website
-image_alt: "The Entracte mark on cream: a dark teal stepped arch, like a theatre proscenium, with an open doorway beneath."
+image:
+  alt: "The Entracte mark on cream: a dark teal stepped arch, like a theatre proscenium, with an open doorway beneath."
 ---
 
 Entracte is a break reminder, named after the interval between two acts at the theatre.

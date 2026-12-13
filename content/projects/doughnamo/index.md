@@ -3,8 +3,9 @@ eyebrow: "Website"
 lead: "A companion for sourdough baking: recipes, guides and calculators."
 title: "Doughnamo"
 mark: doughnamo
-image: "logo.png"
-image_alt: "The Doughnamo logo: a warm grey line drawing of a round sourdough loaf with a swirl on top, on near-black."
+image:
+  path: "logo.png"
+  alt: "The Doughnamo logo: a warm grey line drawing of a round sourdough loaf with a swirl on top, on near-black."
 date: 2025-03-26
 tags:
   - hugo

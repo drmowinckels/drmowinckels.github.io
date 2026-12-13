@@ -3,8 +3,9 @@ eyebrow: "Desktop app"
 lead: "A quiet, local-first time tracker that watches your work signals so you don't have to."
 title: "Cairn"
 mark: cairn
-image: "logo.png"
-image_alt: "The Cairn mark: four rounded stones stacked into a cairn, a coral one on top."
+image:
+  path: "logo.png"
+  alt: "The Cairn mark: four rounded stones stacked into a cairn, a coral one on top."
 date: 2026-05-22
 tags:
   - desktop-app

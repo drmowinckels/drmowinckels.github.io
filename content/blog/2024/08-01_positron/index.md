@@ -14,10 +14,11 @@ tags:
   - positron
   - vscode
 slug: "positron"
-image: images/positron-logo.png
-image_alt: "Positron logo: a white rounded letter P with a dot at its base on a blue rounded square."
+image:
+  path: images/positron-logo.png
+  alt: "Positron logo: a white rounded letter P with a dot at its base on a blue rounded square."
 summary: Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it's a promising tool for data scientists.
-seo: Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio. Learn how to customize Positron and make it work for your projects.
+description: Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio. Learn how to customize Positron and make it work for your projects.
 ---
 
 *This post was featured on [What's New in R](https://rfortherestofus.com/2024/09/whats-new-in-r-september-9-2024) by [R for the Rest of Us](https://rfortherestofus.com/).*

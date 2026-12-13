@@ -14,10 +14,11 @@ tags:
   - API
   - Bluesky
 slug: bluesky
-image: images/drmowinckels_rstats.png
-image_alt: "Banner reading Join the conversation, Dr. Mowinckel's rstats picks on Bluesky, with a row of circular profile photos of R community members."
+image:
+  path: images/drmowinckels_rstats.png
+  alt: "Banner reading Join the conversation, Dr. Mowinckel's rstats picks on Bluesky, with a row of circular profile photos of R community members."
 summary: With the recent mass exodus from Xitter, Bluesky has emerged as a new home for the R community. Discover how to join the community with starter packs and automate posting to Bluesky from R using GitHub Actions. Explore detailed steps for setup and automation, making it easy to share your latest blog posts on social media platforms.
-seo: Learn to automate posting to Bluesky from R using GitHub Actions. Join the R community on Bluesky and discover starter packs for easy connections.
+description: Learn to automate posting to Bluesky from R using GitHub Actions. Join the R community on Bluesky and discover starter packs for easy connections.
 ---
 
 *This post was featured on the [This week in R](https://www.linkedin.com/pulse/week-r-2024-12-06-chris-brownlie-c2rge/?trackingId=0bbreZVDQ1WnlfTCArEo7A%3D%3D) written by [Chris Brownlie

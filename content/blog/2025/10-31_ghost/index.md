@@ -10,13 +10,14 @@ tags:
   - ggplot2
   - halloween
 slug: neon-ghosts
-image: index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png
-image_alt: A neon green ghost with glowing eyes and a wiggly mouth on a black background, created using ggplot2 in R.
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png
+  alt: A neon green ghost with glowing eyes and a wiggly mouth on a black background, created using ggplot2 in R.
 format: hugo-md
 summary: >-
   Make your own glowing, wiggly ghosts in R with a dash of randomness and a lot
   of neon.
-seo: Draw glowing, wiggly neon ghosts in R with ggplot2, using a random shape generator and layered neon glows for a Halloween plot.
+description: Draw glowing, wiggly neon ghosts in R with ggplot2, using a random shape generator and layered neon glows for a Halloween plot.
 ---
 
 

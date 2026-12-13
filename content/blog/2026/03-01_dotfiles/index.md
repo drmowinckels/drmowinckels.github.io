@@ -10,10 +10,11 @@ tags:
   - Claude Code
   - OpenCode
 slug: dotfiles-coding-agents
-image: image.png
-image_alt: >- 
-  A minimalist isometric 3D illustration on a dark background showing a central glowing cube labeled ".dotfiles" with a git icon. Glowing neon lines radiate from the cube to icons representing "Shell Config," "Editor & Tooling," and "AI Agents (Claude & OpenCode)." A sidebar labeled "Skills Marketplace" displays specialized icons for R, Shiny, Quarto, and writing voices, illustrating a unified development environment.
-seo: >-
+image:
+  path: image.png
+  alt: >- 
+    A minimalist isometric 3D illustration on a dark background showing a central glowing cube labeled ".dotfiles" with a git icon. Glowing neon lines radiate from the cube to icons representing "Shell Config," "Editor & Tooling," and "AI Agents (Claude & OpenCode)." A sidebar labeled "Skills Marketplace" displays specialized icons for R, Shiny, Quarto, and writing voices, illustrating a unified development environment.
+description: >-
   How to manage dotfiles for consistent development environments, with a focus on configuring AI coding agents like Claude Code and OpenCode.
 summary: >
   My dotfiles repo has evolved from basic shell configs to a full system that keeps my AI coding agents in sync. Here's how I structure it, how the skill marketplace fits in, and how symlinks tie everything together.
