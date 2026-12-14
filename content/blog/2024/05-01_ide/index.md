@@ -14,11 +14,11 @@ summary: Explore my programming IDE journey, from MATLAB and gedit to RStudio an
 description: Discover the best programming IDE for your needs. Compare MATLAB, gedit, vi, RStudio, and VSCode, and learn when to use each for different languages and tasks.
 ---
 
-## My previous experience with programming IDEs
-
 I thought it would be nice to start this post with a little history of my experience with IDEs.
 Which, to be honest, is not that long, but I have used a few different ones.
 I've probably tried several more that I can't even remember much of, but these are the ones that have stuck with me.
+
+## My previous experience with programming IDEs
 
 ### MATLAB
 
