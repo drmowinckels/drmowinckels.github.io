@@ -34,10 +34,7 @@ summary: >
   phase-by-phase look at how my morning stability score moves across the
   menstrual cycle all make an appearance, alongside a quick check on whether
   last year's symptom clusters still hold up.
-description: >-
-  Two years of Long Covid data with the Visible app — calendar heatmaps,
-  ridgeline plots, change-point detection, and stability score across menstrual
-  cycle phases.
+description: "Two years of Long Covid data with the Visible app: calendar heatmaps, ridgeline plots, change-point detection, and stability across menstrual cycle phases."
 ---
 
 

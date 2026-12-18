@@ -16,7 +16,7 @@ slug: "r-for-psychologists-part-ii"
 aliases:
   - '/blog/2019-07-17-r-for-psychologists-part-ii'
 summary: Improve your data visualization skills in R with this comprehensive guide on creating plots using ggplot2. Learn to wrangle data, create long-format datasets, and produce various types of plots, including histograms, scatter plots, and regression lines. Ideal for psychologists transitioning from SPSS to R.
-description: Enhance your R data visualization with ggplot2. Learn to wrangle data and create histograms, scatter plots, and regression lines. Perfect for psychologists moving from SPSS to R.
+description: "Wrangle data and create histograms, scatter plots, and regression lines with ggplot2. For psychologists moving from SPSS to R."
 ---
 
 

@@ -25,8 +25,6 @@ Last year I made a [Christmas tree ggplot](/blog/2018/christmas-tree-in-ggplot/)
 That was a lot of fun, and I decided I wanted to do something similar this year too.
 But this year we're going to build a snowman.
 
-![Meme from Disney's Frozen, Anna singing towards a door with the caption 'Do you wanna build a snowman'.](https://pics.me.me/do-you-wanna-build-a-snowman-13927884.png)<!-- -->
-
 ## Body 
 A snowman needs a body, so lets start with that!
 Let's go for a two large body ball's, and a head.

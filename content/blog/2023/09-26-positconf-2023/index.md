@@ -53,7 +53,7 @@ The talk has space journeys, wormholes, a lot of personal growth and presentatio
 ## Workshops
 
 I was lucky enough to attend two workshops this year.
-[What they forgot to teach you about R (WTF)](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?search=%22Shannon%20Pileggi%22&search.sessiontype=1675316728702001wr6r) and [Package Development Masterclass](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?search=%22Package%20Development%20Masterclass%22&search.sessiontype=1675316728702001wr6r)
+[What they forgot to teach you about R (WTF)](https://github.com/posit-conf-2023/wtf) and [Package Development Masterclass](https://github.com/posit-conf-2023/pkg-dev-masterclass)
 
 I had two very different reasons to attend each.
 

@@ -14,7 +14,7 @@ image:
   path: images/positron-logo.png
   alt: "Positron logo: a white rounded letter P with a dot at its base on a blue rounded square."
 summary: Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it's a promising tool for data scientists.
-description: Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio. Learn how to customize Positron and make it work for your projects.
+description: "Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio, and customize it for your projects."
 ---
 
 *This post was featured on [What's New in R](https://rfortherestofus.com/2024/09/whats-new-in-r-september-9-2024) by [R for the Rest of Us](https://rfortherestofus.com/).*
@@ -257,7 +257,7 @@ It will have some bugs and issues, and it's not going to be perfect.
 But the team developing it are very resposive and seem genuinely happy for feedback and ideas, so I'm absolutely sure it will become a brilliant product.
 It's already half way there.
 
-If you want to learn more about Positron, there is a [session](https://reg.conf.posit.co/flow/posit/positconf24/publiccatalog/page/publiccatalog/session/1712707493462001KPj8) at this year's posit::conf about it, and I'm sure it will be very interesting.
+If you want to learn more about Positron, there is a [session](https://web.archive.org/web/20250925142831/https://reg.conf.posit.co/flow/posit/positconf24/publiccatalog/page/publiccatalog/session/1712707493462001KPj8) at this year's posit::conf about it, and I'm sure it will be very interesting.
 You can even attend [virtually](https://posit.co/blog/posit-conf-2024-virtual-experience-registration/) for really good prices (or even free given the right circumstances).
 
 And there are several others who have written about this new IDE already, so you can read more about it from [Appsilon](https://www.appsilon.com/post/introducing-positron), [Andrew Heiss](https://www.andrewheiss.com/blog/2024/07/08/fun-with-positron/), and [InfoWorld](https://www.infoworld.com/article/2510428/maker-of-rstudio-launches-new-r-and-python-ide.html).

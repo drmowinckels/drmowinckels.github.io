@@ -17,7 +17,7 @@ slug: "plotting-gamm-interactions-with-ggplot2"
 aliases:
   - '/blog/2019-11-16-plotting-gamm-interactions-with-ggplot2'
 summary: Discover how to visualize Generalized Additive Mixed Models (GAMMs) with interactions in R using ggplot2 and mgcv. This tutorial covers numeric and factor interactions, creating prediction datasets, and generating smooth plots. Ideal for enhancing your data analysis and visualization skills.
-description: Learn to visualize GAMMs with interactions in R using ggplot2 and mgcv. This guide covers prediction datasets and smooth plots for numeric and factor interactions.
+description: "Visualize GAMMs with interactions in R using ggplot2 and mgcv. Covers prediction datasets and smooth plots for numeric and factor interactions."
 ---
 
 

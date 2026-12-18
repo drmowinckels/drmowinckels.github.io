@@ -20,7 +20,7 @@ facts:
     value: "Stays on your machine"
 links:
   - text: Website
-    url: http://cairn.drmowinckels.io/
+    url: https://cairn.drmowinckels.io/
     icon: website
   - text: Source
     url: https://github.com/drmowinckels/cairn

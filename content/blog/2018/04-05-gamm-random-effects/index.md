@@ -17,7 +17,7 @@ slug: "gamm-random-effects"
 aliases:
   - '/blog/2018-04-05-gamm-random-effects'
 summary: Explore the use of Generalized Additive Mixed Models (GAMMs) with random effects using `mgcv` in R. This blog post covers the differences between specifying random effects in `mgcv` compared to other packages like `lme4` and walks through a detailed example with simulated data. Learn about `gamm` model output, interpreting random effects, and plot comparisons of different model specifications.
-description: Learn to specify and interpret random effects in Generalized Additive Mixed Models (GAMMs) using `mgcv` in R. Detailed example with simulated data and model comparisons.
+description: "Specify and interpret random effects in Generalized Additive Mixed Models (GAMMs) using `mgcv` in R, with simulated data and model comparisons."
 ---
 
 

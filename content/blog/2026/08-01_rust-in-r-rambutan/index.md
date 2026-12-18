@@ -15,10 +15,7 @@ image:
     maroon and dusty pink sit inside a pale pink hexagon; the largest is
     half-peeled to reveal a smiling white face. The word "rambutan" runs across
     the bottom in rounded dark red letters.
-description: |
-  Wrapping the Rust lychee crate in an R package with extendr — deciding to
-  start outside CRAN, embedding a Tokio runtime in R, and the Windows exit crash
-  that took four attempts to fix.
+description: "Wrapping the Rust lychee crate in an R package with extendr: starting outside CRAN, a Tokio runtime in R, and a Windows exit crash that took four fixes."
 summary: >
   I had never ported a Rust crate to R, and I wanted more control over link
   checking than I was getting. So I wrapped lychee with extendr. This is the

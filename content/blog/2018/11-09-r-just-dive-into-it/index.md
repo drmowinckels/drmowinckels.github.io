@@ -16,7 +16,7 @@ slug: "r-just-dive-into-it"
 aliases:
   - '/blog/2018-11-09-r-just-dive-into-it'
 summary: Learn the basics of using R and RStudio for psychologists. This tutorial covers reading SPSS data, recoding variables, using pipes, creating simple plots, transforming data to a tall format, and running linear models. Discover how to transition from SPSS to R and take advantage of its powerful data analysis capabilities.
-description: Transition from SPSS to R for psychology research. Learn to read SPSS data, recode variables, create plots, transform data, and run linear models in R and RStudio.
+description: "Transition from SPSS to R for psychology research. Read SPSS data, recode variables, create plots, transform data, and run linear models in R."
 ---
 
 

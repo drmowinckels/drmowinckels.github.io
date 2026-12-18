@@ -13,10 +13,7 @@ image:
     A lollipop chart showing patient-reported treatment outcomes in ME/CFS and
     Long COVID. Pacing has the highest net assessment score at +75.2, while graded
     exercise therapy has the lowest at -72.2.
-description: >-
-  Norway's draft ME/CFS guidelines recommend graded activity over pacing,
-  contradicting NICE 2021 and the biomedical evidence. Here's why that matters
-  and what my consultation response says.
+description: "Norway's draft ME/CFS guidelines recommend graded activity over pacing, contradicting NICE 2021 and the biomedical evidence. Why that matters."
 summary: >
   The Norwegian Directorate of Health published draft guidelines for ME/CFS that
   recommend graded activity over pacing — the opposite of what NICE 2021

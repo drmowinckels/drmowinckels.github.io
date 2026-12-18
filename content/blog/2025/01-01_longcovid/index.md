@@ -10,7 +10,7 @@ image:
   path: DALLE-forest.png
   alt: "AI-generated painting of a lone figure resting on a bench beside a wooden path through a misty autumn forest lit by golden sunlight."
 summary: A deeply personal reflection on a challenging year with long COVID, highlighting the journey through illness, rehab, support from loved ones, and small victories. Despite physical limitations, resilience shines through monthly blog updates, a newsletter, and plans for gradual recovery in the coming year.
-description: A heartfelt recount of coping with long COVID, emphasizing recovery, resilience, and the role of support. Achievements include consistent blogging and community engagement.
+description: "A heartfelt recount of coping with long COVID: recovery, resilience, the role of support, and keeping up blogging and community engagement."
 ---
 
 My blog from [last year](/blog/2024/newyear-newblog) was full of optimism and the fun things I was expecting to happen in the year to come, as well as some milestones for the year that was.

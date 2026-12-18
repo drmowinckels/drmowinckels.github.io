@@ -10,7 +10,7 @@ medium: "Logo, app icon and website"
 tools: ["Inkscape"]
 links:
   - text: cairn.drmowinckels.io
-    url: http://cairn.drmowinckels.io/
+    url: https://cairn.drmowinckels.io/
     icon: website
 image:
   alt: "The Cairn mark on cream: four rounded stones stacked into a cairn, a coral one on top above three in deepening blue-grey."

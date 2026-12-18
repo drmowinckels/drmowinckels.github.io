@@ -16,7 +16,7 @@ slug: "get-the-brain-animated"
 aliases:
   - '/blog/2018-10-01-get-the-brain-animated'
 summary: Explore how to create animated visualizations of brain data using the ggseg and gganimate packages in R. Learn to prepare data for animations, customize plots, and generate smooth transitions to visualize changes across different conditions such as age.
-description: Create animated brain data visualizations in R using ggseg and gganimate. Learn data preparation, plot customization, and generating animations with smooth transitions.
+description: "Create animated brain data visualizations in R using ggseg and gganimate: data preparation, plot customization, and smooth transitions."
 ---
 
 
