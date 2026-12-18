@@ -14,7 +14,7 @@ slug: "adding-external-images-to-plots"
 aliases:
   - '/blog/2018-05-02-adding-external-images-to-plots'
 summary: Learn how to add external images to your ggplot visualizations in R. This tutorial covers steps to read images and plot them alongside your data, useful for enhancing interpretation and presentation in fields like neuroimaging. Discover how to use functions like `readPNG`, `rasterGrob`, and `annotation_custom` for integrating images with your plots.
-description: Add external images to your ggplot visualizations in R for enhanced interpretation. Tutorial on using `readPNG`, `rasterGrob`, and `annotation_custom`.
+description: Add external images to your ggplot visualizations in R for enhanced interpretation. Tutorial on using readPNG, rasterGrob, and annotation_custom.
 ---
 
 Two weeks ago we had out first R-Ladies Oslo meetup!

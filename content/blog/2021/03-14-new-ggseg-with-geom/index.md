@@ -13,7 +13,7 @@ slug: "new-ggseg-with-geom"
 aliases:
   - '/blog/2021-03-14-new-ggseg-with-geom'
 summary: We released a new version of the ggseg R-package for visualizing brain atlases. It features a `geom_brain` function and `position_brain` for flexible brain slice positioning in ggplot2. This update enhances atlas plotting, offering more customization and improved visuals.
-description: Discover the latest ggseg R-package update for brain atlases. Use `geom_brain` and `position_brain` for flexible and enhanced visualizations in ggplot2.
+description: Discover the latest ggseg R-package update for brain atlases. Use geom_brain and position_brain for flexible and enhanced visualizations in ggplot2.
 ---
 
 
