@@ -26,14 +26,14 @@ For me, that is usually [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) or [Frees
 Since the resolution of the brain we have is quite large and 3 dimensional, we often reduce the data to segments that meaningfully go together.
 For instance, areas of the brain that control language or visual processing, or areas of the brain with similar structural properties.
 If you have worked with Freesurfer, the Desikan Killany coortical atlas (aparc) is likely well known to you.
-This is an atlas that consist of 36 segments, which are well-defined ([Automatically Parcellating the Human Cerebral Cortex](https://surfer.nmr.mgh.harvard.edu/ftp/articles/fischl04-parcellation.pdf), Fischl et al., (2004).
+This is an atlas that consist of 36 segments, which are well-defined ([Automatically Parcellating the Human Cerebral Cortex](https://doi.org/10.1093/cercor/bhg087), Fischl et al., (2004).
 Cerebral Cortex, 14:11-22.)
 
 ![FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, lateral view, each region in its own colour.](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan.jpg)<!-- -->![FreeSurfer wiki figure of the Desikan-Killiany cortical atlas on an inflated brain surface, medial view, each region in its own colour.](https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation?action=AttachFile&do=get&target=annot-desikan-m.jpg)<!-- -->
 
 Since the brain is full of sulci (grooves), we often inflate the brain surface so we can more clearly see the entire brain.
 This is what is shown  above.
-For those who have followed some of my posts, you might recognise this image to be similar to the default image from our [ggseg](https://lcbc-uio.github.io/ggseg/) package.
+For those who have followed some of my posts, you might recognise this image to be similar to the default image from our [ggseg](https://ggsegverse.github.io/ggseg/) package.
 
 
 ```r
@@ -75,7 +75,7 @@ That is some nerdy fun!
 
 But getting to the point of having this data was quite some road.
 And I'd like to share that road with you now.
-This entire pipeline is made into a function in our companion package [ggsegExtra](https://lcbc-uio.github.io/ggsegExtra/), the `aparc_2_mesh()` function.
+This entire pipeline is made into a function in our companion package [ggsegExtra](https://ggsegverse.github.io/ggseg.extra/), the `aparc_2_mesh()` function.
 
 ## Making Freesurfer files into plotly mesh files.
 First step in this journey, was to take a binary file type that exists in Freesurfer called an annotation file (`annot`).

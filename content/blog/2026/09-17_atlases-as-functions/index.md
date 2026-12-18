@@ -9,9 +9,8 @@ tags:
   - package development
 slug: atlases-as-functions
 description: |
-  Why the ggseg atlases moved from lazy-loaded data objects to nullary
-  functions: R cannot re-export a dataset from one package's namespace into
-  another, and the whole ggsegverse depends on being able to.
+  Why the ggseg atlases moved from lazy-loaded data objects to functions:
+  R cannot re-export a dataset from one package's namespace into another.
 summary: >
   Re-exporting lazy-loaded datasets is not possible in R-packages, since they don't exist in a package's namespace. This created a conundrum for me as I was reinventing how the ggseg-ecosystem would look like in the future. Here, I walk through the problem and solution I ended up with, with the help of good colleagues in rOpenSci.
 image:

@@ -10,8 +10,7 @@ tags:
 slug: not-cran
 description: |
   How a global NOT_CRAN=TRUE in ~/.Renviron changes which testthat tests run,
-  why it cannot be overridden from the shell, and the one-line default-value
-  syntax that keeps both agent-driven test runs and CRAN-like checks honest.
+  and the one-line default that keeps agent test runs and CRAN-like checks honest.
 summary: >
   While getting the ggsegverse ready for CRAN, my `--as-cran` checks went red in ways CRAN would never see. The culprit was a single `NOT_CRAN=TRUE` in my `.Renviron` that I have no memory of writing. Here is what that variable actually does, why it turned out to be useful, and the small change that made it stop lying to me.
 image:

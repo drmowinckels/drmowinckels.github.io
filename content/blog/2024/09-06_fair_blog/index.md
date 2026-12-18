@@ -105,7 +105,7 @@ posts <- list.files(
 ```
 
 The most difficult part here is the pattern matching.
-This is something called [regular expression](https://omni.wikiwand.com/en/articles/Regular_expression) (regexp for short) and can be really tricky.
+This is something called [regular expression](https://en.wikipedia.org/wiki/Regular_expression) (regexp for short) and can be really tricky.
 In this case, I'm looking for files inside directories that are called `index.md` and nothing else.
 I also have some files called `_index.md` (its a Hugo section file), and these are not blogposts for archiving.
 But the regexp is specific enough here that those files will not be listed.

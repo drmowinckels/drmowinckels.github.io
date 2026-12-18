@@ -358,7 +358,7 @@ There's something satisfying about that consistency.
 
 Here's a pattern I didn't plan for but turned out to be genuinely useful: when you add a new tool to your dotfiles, you can teach your AI agent about it at the same time.
 
-I recently set up [ast-grep](https://ast-grep.github.io/) for structural code search in R, inspired by [Emil Hvitfeldt's post](https://emilhvitfeldt.com/post/ast-grep-r-claude/) on using CLI tools with Claude Code.
+I recently set up [ast-grep](https://ast-grep.github.io/) for structural code search in R, inspired by [Emil Hvitfeldt's post](https://emilhvitfeldt.com/post/ast-grep-r-claude-code/) on using CLI tools with Claude Code.
 The setup involved the usual dotfiles pieces — Brewfile entry, config file, shell alias, install script for building the tree-sitter grammar.
 
 But I also added a section to `CLAUDE.md` explaining the syntax — that `_VAR` is the metavariable sigil (not `$VAR`, since R uses `$` for column access) and how to invoke it:
@@ -401,7 +401,7 @@ Future you — reinstalling on a new machine at midnight with a deadline — wil
 ## Resources
 
 - [My dotfiles repo](https://github.com/drmowinckels/dotfiles) (feel free to fork and adapt)
-- [Emil Hvitfeldt's ast-grep post](https://emilhvitfeldt.com/post/ast-grep-r-claude/) — CLI tools for coding agents
+- [Emil Hvitfeldt's ast-grep post](https://emilhvitfeldt.com/post/ast-grep-r-claude-code/) — CLI tools for coding agents
 - [Posit Skills](https://github.com/posit-dev/skills) — Official R/Shiny/Quarto skills
 - [Alison Hill's straight-talk](https://github.com/apreshill/straight-talk) — Writing voice skills
 - [GitHub does dotfiles](https://dotfiles.github.io/) — Inspiration and examples

@@ -637,8 +637,8 @@ li_post_write <- function(author, text, image = NULL, image_alt = "") {
 }
 ```
 
-After this, I can now finally add linkedIn to my [announce script](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/scripts/announce.R) on GitHub actions, and hopefully I will now have a fully automated pipeline for announcing my posts on bluesky, mastodon, linkedin and as a newsletter!
+After this, I can now finally add linkedIn to my [announce script](https://github.com/drmowinckels/drmowinckels.github.io/blob/da005fe0cb63dbb5da72f259d8f8e75c6e5056d5/.github/scripts/announce.R) on GitHub actions, and hopefully I will now have a fully automated pipeline for announcing my posts on bluesky, mastodon, linkedin and as a newsletter!
 
 Neat-O!
 
-If you want to use my linkedIn functions, you can source them [from this file](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/scripts/linkedin.R).
+If you want to use my linkedIn functions, you can source them [from this file](https://github.com/drmowinckels/drmowinckels.github.io/blob/da005fe0cb63dbb5da72f259d8f8e75c6e5056d5/.github/scripts/linkedin.R).

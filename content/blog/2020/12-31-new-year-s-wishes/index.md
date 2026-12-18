@@ -38,7 +38,7 @@ I find these holiday cards help me understand the geoms, how ggplot2 works, and 
 ## Making a holiday card
 
 The first thing I do when starting a new plot, is make sure I have a decent colour palette going.
-I browse through [hex palettes](https://www.color-hex.com/color-palette/) for palettes I like, and this time a choose one called [Chinese New Year - Rooster Color Palette](https://www.color-hex.com/color-palette/30281), that I thought might work.
+I browse through [hex palettes](https://www.color-hex.com/color-palettes/) for palettes I like, and this time a choose one called [Chinese New Year - Rooster Color Palette](https://www.color-hex.com/color-palette/30281), that I thought might work.
 
 
 ```r

@@ -7,7 +7,7 @@ tags:
   - Hugo
 slug: "newyear-newblog"
 summary: Reflecting on the past years, I've focused on significant career milestones, volunteer work, and a new website revamp. Highlights include leading a new Core Facility at the University of Oslo, attending Posit::conf 2023, contributing to R-Ladies, rOpenSci, and R-Hub communities. My new Hugo Igloo theme offers a fresh look for my website.
-description: Reflecting on career achievements and volunteer work in 2022 and 2023. New website revamp with Hugo Igloo theme. Highlights include leading a Core Facility at UiO, Posit::conf 2023, contributing to R-Ladies, rOpenSci, and R-Hub.
+description: Reflecting on work and volunteering in 2022 and 2023, with a new Hugo Igloo theme for the site. Leading a Core Facility at UiO, Posit::conf 2023, R-Ladies, rOpenSci and R-Hub.
 ---
 
 A new year, a new blog, and some reflections on the past year
@@ -62,7 +62,7 @@ Stepping into the [Board of Directorys for R-Ladies global](https://rladies.org/
 I'm on the Board with 4 other amazing women, who are all really inspiring and great to work with.
 I'm learning so much from all of them, and I feel very proud of the direction we are steering R-Ladies in.
 I hope 2024 will be as great as 2023 was for R-Ladies.
-<img src="https://rladies.org/images/logo.png" alt="R-Ladies logo" width="200px">
+<img src="https://rladies.org/images/logo.svg" alt="R-Ladies logo" width="200px">
 
 
 ### rOpenSci

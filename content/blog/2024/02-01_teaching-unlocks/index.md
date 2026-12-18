@@ -19,7 +19,7 @@ This, I think, is the beauty of teaching.
 
 ## Digital Scholarship Days at the Universtity of Oslo
 
-My university hosts an annual event called [Digital Scholarship Days](https://www.ub.uio.no/english/courses-events/events/dsc/2024/digital-scholarship-days/00-mainpage.html), where we showcase digital tools and methods for research.
+My university hosts an annual event called [Digital Scholarship Days](https://web.archive.org/web/20250324155919/https://www.ub.uio.no/english/courses-events/events/dsc/2024/digital-scholarship-days/00-mainpage.html), where we showcase digital tools and methods for research.
 This is a volunteer effort on the instructor's part, and organised by the University Library.
 It's a great way to get to know other researchers, and to learn about new tools and methods.
 

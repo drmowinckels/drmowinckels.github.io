@@ -54,7 +54,7 @@ Building that series forced me to tidy my own habits around testing, CI, documen
 
 ## ggseg development
 
-In the background, where noone could see (except maybe those looking at my github commit chart), I continued to maintain and improve the [ggseg](https://ggseg.github.io/) package for brain atlas visualization in R.
+In the background, where noone could see (except maybe those looking at my github commit chart), I continued to maintain and improve the [ggseg](https://ggsegverse.github.io/) package for brain atlas visualization in R.
 There have been a couple minor releases to make sure ggseg remains on CRAN – nothing major, but dependency packages keep evolving, and it's important to keep up.
 In addition to that, I have been working on a major overhaul of the internal data structures to improve performance and flexibility.
 In particular I'm working on reducing atlas size by optimizing how the underlying spatial data is stored and accessed.

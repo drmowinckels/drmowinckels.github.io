@@ -191,7 +191,7 @@ The information on the location, git remote and compatible hash of the theme to 
 ```
 
 If you have more submodules, it will get them all.
-If you my some chance are checking out a private repo as a submodule, you'll need to do some [more work](https://eriksamuelsson.com/access-private-submodules-in-github-actions/) to get it working.
+If you my some chance are checking out a private repo as a submodule, you'll need to do some [more work](https://web.archive.org/web/20200921164055/https://eriksamuelsson.com/access-private-submodules-in-github-actions/) to get it working.
 
 I also experienced a little trouble with the pandoc installed by the brew, as my CV knitting needed a specific version to work, so I also replaced the pandoc step with
 

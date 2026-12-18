@@ -31,7 +31,7 @@ Having the data plotted, with the brain images that correspond to the data, is a
 
 When wanting to add external images to plots, there are several necessary steps:  
 1. You need to create all the images you might want to add, place them in a folder, and give the images names (drop the whitespaces) that make sense according to the data you have.  
-2. The images **might** need to be processed to make plotting easier (i.e. them being the same size, backgrounds transparent etc.) I use [ImageMagick](https://www.imagemagick.org/script/index.php) for this, but there are R-packages to help, like [imager](https://cran.r-project.org/web/packages/imager/vignettes/gettingstarted.html)  
+2. The images **might** need to be processed to make plotting easier (i.e. them being the same size, backgrounds transparent etc.) I use [ImageMagick](https://imagemagick.org/) for this, but there are R-packages to help, like [imager](https://cran.r-project.org/web/packages/imager/vignettes/gettingstarted.html)  
 3. A clear idea of what you want to plot and why  
 - **how** comes with trial-and-error and perserverence (and hopefully with the help of this post)
 

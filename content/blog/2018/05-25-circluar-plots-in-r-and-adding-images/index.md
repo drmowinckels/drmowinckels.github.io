@@ -314,7 +314,7 @@ for(si in get.all.sector.index()){
 
 ![The ordered chord diagram with a small axial brain slice placed outside the rim next to every network's section.](index_files/figure-html/featured-1.png)<!-- -->
 
-Brain chord diagram! (malapropos: check out my friend's consultancy page [BrainChord](http://www.brainchord.co.uk/) - "We help women to optimise their work performance while taking care of their brain health and wellbeing".
+Brain chord diagram! (malapropos: check out my friend's consultancy page [BrainChord](https://web.archive.org/web/20210725200458/https://www.brainchord.co.uk/) - "We help women to optimise their work performance while taking care of their brain health and wellbeing".
 She does some excellent work!).
 
 These plots tok a lot of time to get nice.

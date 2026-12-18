@@ -51,7 +51,7 @@ First off, we will make an Rmd file, by going to File -&gt; New file -&gt; Rmark
 Now we have a main document to create from.
 This is the document where we will call on other rmarkdown templates to be added.
 
-I deleted everything in the [main document](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/main-document.Rmd) (we could have just created an empty one in the step before also).
+I deleted everything in the [main document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/content/blog/2021/12-17-rmarkdown-child-templates/main-document.Rmd) (we could have just created an empty one in the step before also).
 
 ```` md
 
@@ -139,7 +139,7 @@ Since [child documents cannot be parametrised](https://github.com/yihui/knitr/is
 ## Making the child document
 
 Create a new Rmarkdown file like before, and name it something meaningful.
-I’ll call it [`species-child.Rmd`](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/species-child.Rmd), in this case, choose the “Create empty document” in the RStudio UI.
+I’ll call it [`species-child.Rmd`](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/static/blog/2021/12-17-rmarkdown-child-templates/species-child.Rmd), in this case, choose the “Create empty document” in the RStudio UI.
 
 This document will not have any other yaml than the type of output is should contain.
 
@@ -224,5 +224,5 @@ cat(res, sep = '\n')
 Now, we can copy and paste that code chunk for all three species, and have a neat little report made.
 You can have a look at the documents in the github repo of this post, and hopefully it will make some sense.
 
--   [Main document](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/main-document.Rmd)
--   [Child document](https://github.com/Athanasiamo/DrMowinckels/tree/master/static/blog/2021-12-17-rmarkdown-child-templates/species-child.Rmd)
+-   [Main document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/content/blog/2021/12-17-rmarkdown-child-templates/main-document.Rmd)
+-   [Child document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/static/blog/2021/12-17-rmarkdown-child-templates/species-child.Rmd)
