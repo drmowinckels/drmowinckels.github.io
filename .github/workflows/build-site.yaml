@@ -84,8 +84,13 @@ jobs:
       RENV_PROFILE: zenodo
       RUN_DOI: ${{ github.ref == 'refs/heads/main' && needs.checks.outputs.DOI == 'true' }}
     steps:
+      # enableGitInfo dates each page from its last commit, so it needs the
+      # history; without blobs that is a few MB rather than the whole repo.
       - name: Checkout repo
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Find pinned theme commit
         id: theme

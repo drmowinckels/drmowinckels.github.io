@@ -9,7 +9,7 @@ bio: >-
   [Center for Lifespan Changes in Brain and Cognition](https://www.oslobrains.no).
   Building R tools for brain-atlas visualisation, teaching the Tidyverse, and
   organising for [RLadies+ Oslo](https://www.meetup.com/rladies-oslo/) and the
-  [RLadies+ Global Team](https://rladies.org/about-us/team/).
+  [RLadies+ Global Team](https://rladies.org/about-us/global-team/).
 ---
 
 <!-- Download my [CV in pdf](/about/resume/am_mowinckel_cv.pdf) -->

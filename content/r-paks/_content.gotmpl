@@ -21,7 +21,7 @@
     "description" $pkg.title
     "weight" (add $i 1)
     "build" (dict "render" "never" "list" "always")
-    "content" (dict "mediaType" "text/markdown" "value" $pkg.description)
+    "content" (dict "mediaType" "text/markdown" "value" (replaceRE `<doi:([^>]+)>` "[doi:$1](https://doi.org/$1)" $pkg.description))
     "params" (dict
       "eyebrow" "R package"
       "image" $pkg.logo
