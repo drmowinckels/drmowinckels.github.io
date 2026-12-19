@@ -4,27 +4,27 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Creating post summary with AI from Hugging Face
-author: Dr. Mowinckel
 date: '2024-10-07'
 tags:
-  - r
-  - LLM
+  - R
   - AI
   - API
 slug: ai-blog-summary
-image: images/hf-logo.png
-summary: |
-  When you have lots of old blog posts, writing good summaries for SEO can be very tedious. Using AI, we can get summaries for our posts easily. Using httr2 we can access models through the Hugging Face API.
+image:
+  path: images/hf-logo.png
+  alt: "Hugging Face logo: a smiling yellow emoji face with both hands raised as if for a hug."
+summary: Optimize your blog's SEO and Zenodo metadata with automated summaries using Hugging Face's text summarization models. Learn how to connect to the Hugging Face API, prepare content, and integrate summaries into your markdown files using R and the httr2 package.
+description: Enhance your blog's SEO and Zenodo metadata with automated summaries via Hugging Face API. Step-by-step guide using R and httr2.
 ---
 
 After my last post, I got to thinking about the summaries of my posts.
 I am not the best at summarising what my posts are about, and also my post summaries are used for SEO.
 "What is SEO", you ask?
 It stands for Search Enginge Optimization, and it one of the major factors for what gets listed first in search engine results.
-And, I really would like my stuff to have good results there. 
+And, I really would like my stuff to have good results there.
 Furthermore, as my last post was about archiving my posts on Zenodo, I realise that having a good description of the post is also very important for the Zenodo meta-data.
 Currently, for all posts that I haven't provided a (poor) summary, the first paragraph of the post is used.
-And I don't think that usually reflects what the post is actually about. 
+And I don't think that usually reflects what the post is actually about.
 
 I saw a colleague at my University post about him [creating summaries for his blog using OpenAI API](https://www.arj.no/2024/07/13/blog-descriptions/), and I thought that sounded like a cool idea!
 Now, he uses python, and openAI, which is not what I am going to do.
@@ -32,11 +32,11 @@ I will give this a go through R and using [Hugging Face](https://huggingface.co/
 
 ## Hugging Face Community
 
-Hugging Face is a leading company in the field of artificial intelligence and natural language processing (NLP). 
-It provides an open-source platform and extensive libraries known as "Transformers" that enables developers and researchers to utilize pre-trained language models for various applications. 
+Hugging Face is a leading company in the field of artificial intelligence and natural language processing (NLP).
+It provides an open-source platform and extensive libraries known as "Transformers" that enables developers and researchers to utilize pre-trained language models for various applications.
 I heard about Hugging Face for the first time through a Posit blogpost about [them releasing Hugging Face integrations](https://blogs.rstudio.com/ai/posts/2023-07-12-hugging-face-integrations/).
 
-I had a peek, and saw that Hugging Face has a nice API, that seemed quite simple to deal with. 
+I had a peek, and saw that Hugging Face has a nice API, that seemed quite simple to deal with.
 It also is free, at least for my needs (just summarising a post once in a while).
 I signed up, and dived into it!
 
@@ -87,7 +87,7 @@ httr2::resp_body_json(response)
 ```
 
 A summary!
-Now, you'll notice its more than 155 characters. 
+Now, you'll notice its more than 155 characters.
 I can't say that I understand why, but I've tried several iterations and still get more back than I ask for.
 But it's a summary so I'll take it :P
 
@@ -95,7 +95,7 @@ But it's a summary so I'll take it :P
 
 As in the [last post](/blog/2024/fair-blog), we need to figure out which posts needs a summary.
 Now, while I won't set this up to run on Github Actions (I can make sure to write my summaries from now on), I was thinking about making sure the code can be used for several things.
-Like abstracting it a little so I could reuse the code for the Zenodo process too (and maybe other things in the future too). 
+Like abstracting it a little so I could reuse the code for the Zenodo process too (and maybe other things in the future too).
 
 First thing is to figure out what posts need a summary.
 It should not be a draft, and not have a summary from before.
@@ -305,9 +305,7 @@ So I played around until I found a model that seemed to do the jobs nicely.
 
 So, now I will have summaries for all my posts!
 They might not be the absolute best (nothing made with AI ever is), but at least there are summaries there.
-I just need to remember to always write my own post summaries from now on,
-which should be easy enough :P
-And I also need to figure out how to update all those Zenodo descriptions, with these new summaries.
+I just need to remember to always write my own post summaries from now on, which should be easy enough :P And I also need to figure out how to update all those Zenodo descriptions, with these new summaries.
 
 
 ```{r}

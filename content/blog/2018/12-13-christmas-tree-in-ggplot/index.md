@@ -1,25 +1,35 @@
 ---
 doi: 10.5281/zenodo.13273483
 title: Christmas tree in ggplot
-author: DrMowinckel
 date: '2018-12-13'
 output:
   html_document:
     keep_md: yes
-tags: [R, plot]
-image: 'index_files/figure-html/featured-1.gif' 
+tags:
+  - R
+  - plotting
+image:
+  path: 'index_files/figure-html/featured-1.gif' 
+  alt: "Animated ggplot Christmas tree on a black background: a green two-tone triangle covered in red, gold and silver baubles of different shapes, a gold star on top and white snow falling."
 slug: "christmas-tree-in-ggplot"
 aliases:
   - '/blog/2018-12-13-christmas-tree-in-ggplot'
 summary: Celebrate Christmas with a fun and festive Christmas tree plot in ggplot2! Follow this tutorial to create your own animated Christmas tree in R, complete with baubles, a tree topper, and falling snow using gganimate. Learn how to use ggplot2 and gganimate for creative data visualizations.
-seo: Create an animated Christmas tree plot in R using ggplot2 and gganimate. Follow this fun tutorial to make your own festive plot with baubles and falling snow.
+description: Create an animated Christmas tree plot in R using ggplot2 and gganimate. Follow this fun tutorial to make your own festive plot with baubles and falling snow.
 ---
 
-It's Christmas! And I love Christmas! Pretty snow, cozy fires, fairy lights, family, friends and love. It's just filled with all times of lovely things. 
+It's Christmas!
+And I love Christmas!
+Pretty snow, cozy fires, fairy lights, family, friends and love.
+It's just filled with all times of lovely things.
 
-That also means... PLOTS! You might know from my previous posts that I love plotting. A bit too much, but it truly is a lovely thing to create a great plot. 
+That also means...
+PLOTS!
+You might know from my previous posts that I love plotting.
+A bit too much, but it truly is a lovely thing to create a great plot.
 
-So, a while ago, the amazing [RLadies](rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it! You can see all the lovely submissions he has [here](http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
+So, a while ago, the amazing [RLadies](https://rladies.org) network showed me this cool thing a stats professor does each Christmas at the end of his visualisation lecture, I knew I had to do it!
+You can see all the lovely submissions he has [here](https://web.archive.org/web/20230607200658/http://smarterpoland.pl/index.php/2017/12/christmas-trees/).
 
 So here is my process for making the Christmas tree in ggplot.
 
@@ -58,10 +68,10 @@ cone %>%
   geom_polygon(fill="#213c18")
 ```
 
-![](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
+![A plain dark green triangle drawn with geom_polygon on a default grey ggplot grid, x from 1 to 9 and y from 1 to 5.](index_files/figure-html/unnamed-chunk-1-1.png)<!-- -->
 
 ## Add some fancy stuff
-This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting. 
+This as actually meant to alter the cone and get the distinct Christmas tree shape, but I couldn't manage the little "dips" at each branch, the wrong points kept connecting.
 So it enved up with this more abstract, contemporary thing, which I actually really like!
 
 ```r
@@ -80,7 +90,7 @@ cone %>%
   geom_polygon(data=fancy, fill = "#668c6f")
 ```
 
-![](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
+![The triangle with a lighter green polygon laid over it, leaving dark green zigzag wedges on the right that give an abstract layered tree shape.](index_files/figure-html/unnamed-chunk-2-1.png)<!-- -->
 
 ## BAUBLES!
 What christmas tree would it be without some baubles!
@@ -144,7 +154,7 @@ cone %>%
   scale_shape_manual(values = c(20:25,8))
 ```
 
-![](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
+![The layered green tree covered in about 60 baubles in red, gold, beige and silver, drawn as circles, squares, triangles, diamonds and asterisks of different sizes.](index_files/figure-html/unnamed-chunk-3-1.png)<!-- -->
 
 ## Add the topper and animate some sparkly!
 We need a tree topper, in Norway, we usually add the Christmas star.
@@ -184,11 +194,11 @@ cone %>%
   ease_aes('quadratic-in-out') 
 ```
 
-![](index_files/figure-html/unnamed-chunk-4-1.gif)<!-- -->
+![Animation of the bauble tree on a black background with no axes and a gold star topper, the baubles fading in and out so they appear to sparkle.](index_files/figure-html/unnamed-chunk-4-1.gif)<!-- -->
 
 
 ## The snow!
-I also wanted to have some snow falling in the background. 
+I also wanted to have some snow falling in the background.
 
 
 ```r
@@ -245,9 +255,10 @@ cone %>%
   ease_aes('sine-in-out') 
 ```
 
-![](index_files/figure-html/featured-1.gif)<!-- -->
+![The sparkling Christmas tree animation with small white snowflakes falling in the black background.](index_files/figure-html/featured-1.gif)<!-- -->
 
-There you go! My little Christmas tree!
+There you go!
+My little Christmas tree!
 
-# Merry Christmas, y'all!
+## Merry Christmas, y'all!
 

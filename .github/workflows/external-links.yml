@@ -1,0 +1,72 @@
+name: External links
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find pinned theme commit
+        id: theme
+        run: echo "sha=$(git rev-parse HEAD:themes/hugo-deco)" >> "$GITHUB_OUTPUT"
+      - name: Checkout theme
+        uses: actions/checkout@v7
+        with:
+          repository: drmowinckels/hugo-deco
+          ref: ${{ steps.theme.outputs.sha }}
+          path: themes/hugo-deco
+          ssh-key: ${{ secrets.HUGO_DECO_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Read the site's Hugo version
+        id: hugo
+        run: echo "version=$(grep hugo.version .Rprofile | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ steps.hugo.outputs.version }}
+          extended: true
+      - name: Build
+        run: hugo -e production --destination "$RUNNER_TEMP/public"
+      - name: Check external links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --scheme https --scheme http
+            --exclude-path '${{ runner.temp }}/public/tags'
+            --max-concurrency 8 --retry-wait-time 5 --max-retries 3
+            --exclude '^https?://(www\.)?drmowinckels\.io'
+            --accept '200..=299,403,429,999'
+            '${{ runner.temp }}/public/**/*.html'
+          output: ${{ runner.temp }}/links.md
+          fail: false
+      - name: Find the open report issue
+        id: issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label links --state open --json number --jq '.[0].number // empty')" >> "$GITHUB_OUTPUT"
+      - name: File or update the report issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          issue-number: ${{ steps.issue.outputs.number }}
+          title: Broken external links
+          content-filepath: ${{ runner.temp }}/links.md
+          labels: links
+      - name: Close the report once every link works
+        if: steps.lychee.outputs.exit_code == 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label links --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "Every external link resolved on $(date -u +%F)."
+          fi

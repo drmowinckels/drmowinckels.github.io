@@ -4,7 +4,8 @@ This is Dr. Mowinckel's personal blog and portfolio site built with Hugo.
 
 ## Writing Blog Posts
 
-**Always use the `/drmo-voice` skill when drafting or editing blog content.** This ensures posts match the established writing style for technical content, tutorials, and educational material.
+**Always use the `/drmo-voice` skill when drafting or editing blog content.**
+This ensures posts match the established writing style for technical content, tutorials, and educational material.
 
 ```
 /drmo-voice
@@ -16,6 +17,12 @@ The voice skill captures:
 - R and neuroimaging domain expertise
 - Personal anecdotes balanced with practical content
 
+## Line breaks
+
+Markdown prose (`.md`, `.qmd`, `.Rmd`, READMEs) is one sentence per line, never wrapped at a column, so a one-word edit is a one-line diff.
+If the surrounding text is still wrapped, reflow it rather than matching it.
+The **Built site** check runs `themes/hugo-deco/tools/check-line-breaks.mjs` on every tracked Markdown file and fails on a sentence that runs on to the next line.
+
 ## Post Structure
 
 Posts live in `content/blog/YYYY/MM-DD_slug/index.md` with frontmatter:
@@ -23,20 +30,21 @@ Posts live in `content/blog/YYYY/MM-DD_slug/index.md` with frontmatter:
 ```yaml
 ---
 title: Post Title
-author: Dr. Mowinckel
 date: 'YYYY-MM-DD'
 tags: [R, topic]
 slug: "url-slug"
-image: featured.png
-image_alt: "alt text for image"
-seo: Short SEO description, max 155 characters.
+image:
+  path: featured.png
+  alt: "alt text for image"
+description: Short SEO description, max 155 characters.
 summary: Brief Summary of the post, longer than SEO, narrative form.
 ---
 ```
 
 ## Hugo Development
 
-Use `/hugo-site` for site structure changes, theme modifications, or layout work. The site uses:
+Use `/hugo-site` for site structure changes, theme modifications, or layout work.
+The site uses:
 - Hugo Igloo theme (custom)
 - Bulma CSS framework
 - SCSS for styling
@@ -72,5 +80,7 @@ hugo              # Build site
 The repo has GitHub Actions for:
 - Site building and deployment
 - Zenodo DOI assignment for posts
-- Social media announcements: `announce.yml` runs as the last job of `build-site.yaml` on main (or manually, dry run by default) and posts to Bluesky (a thread: title, image, tags and link, then the summary as replies), Mastodon and LinkedIn via Buffer, built from the post's title, summary, tags (R becomes #rstats) and image. Posted channels are recorded in the post's `announced:` field so reruns never double-post.
-- Newsletter: the same workflow creates a Kit broadcast (v4 API) with the post image and summary. Dry runs save it as a Kit draft so a test email can be sent from Kit
+- Social media announcements: `announce.yml` runs as the last job of `build-site.yaml` on main (or manually, dry run by default) and posts to Bluesky (a thread: title, image, tags and link, then the summary as replies), Mastodon and LinkedIn via Buffer, built from the post's title, summary, tags (R becomes #rstats) and image.
+  Posted channels are recorded in the post's `announced:` field so reruns never double-post.
+- Newsletter: the same workflow creates a Kit broadcast (v4 API) with the post image and summary.
+  Dry runs save it as a Kit draft so a test email can be sent from Kit

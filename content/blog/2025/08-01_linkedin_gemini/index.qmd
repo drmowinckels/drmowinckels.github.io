@@ -4,28 +4,27 @@ editor_options:
     wrap: sentence
 title: "Automate LinkedIn Carousels with R and Gemini"
 format: hugo-md
-author: Dr. Mowinckel
 date: "2025-08-01"
-categories: []
 execute: 
   cache: true
 tags:
   - R
   - API
 slug: linkedin_gemini
-image: r_gemini_carousel.png
-image_alt: >
-  A whimsical, anime-style drawing of anthropomorphized R-logo and Gemini logo characters riding a merry-go-round. The R-logo character, a blue and gray figure, is on a carousel alpaca, while the Gemini logo character, a colorful star-shaped figure, is on a unicorn. They are both smiling and appear to be having fun.
+image:
+  path: r_gemini_carousel.png
+  alt: >
+    A whimsical, anime-style drawing of anthropomorphized R-logo and Gemini logo characters riding a merry-go-round. The R-logo character, a blue and gray figure, is on a carousel alpaca, while the Gemini logo character, a colorful star-shaped figure, is on a unicorn. They are both smiling and appear to be having fun.
 summary: >
   Learn how to automate LinkedIn carousel creation with R and the free Gemini API. This post details a complete workflow, from connecting to the API and summarizing a blog post into structured points, to generating a custom Quarto document ready for manual review and posting.
-seo: >
+description: >
   Automate LinkedIn carousels with R and Gemini. Use the free API to summarize blog posts and generate professional, engaging content.
 ---
 
 
-If you are on LinkedIn, you may have seen the carousel posts that allow you to share multiple images in a single post. 
+If you are on LinkedIn, you may have seen the carousel posts that allow you to share multiple images in a single post.
 These carousels are a great way to showcase your work, share insights, or tell a story.
-Creating engaging LinkedIn carousels can be time-consuming. 
+Creating engaging LinkedIn carousels can be time-consuming.
 What if you could automate the process using R and a powerful AI?
 I wanted to explore how to create these carousels from R, that would summarise the content of a blog post.
 
@@ -35,7 +34,7 @@ To summarize the content, I chose to leverage the power of a large language mode
 As always, I'd like to keep things free, so I opted to using Google's [Gemini](https://gemini.google.com/app), which would allow me to use the free tier of the API.
 
 I've already tested Gemini in the browser for smaller tasks, and thought it did a decent job in summarising content.
-I also know it is used in the background for the [R-Ladies bot](https://cosimameyer.com/post/2023-04-25-building-mastodon-bots-and-promoting-the-community/). 
+I also know it is used in the background for the [R-Ladies bot](https://cosimameyer.com/post/2023-04-25-building-mastodon-bots-and-promoting-the-community/).
 So I set out to create a function that would summarise the content of a markdown file into a series of points suitable for a LinkedIn carousel.
 
 I had planned to use the [`gemini.R`](https://github.com/jhk0530/gemini.R) package, which provides a convenient interface to the Gemini API.
@@ -71,7 +70,7 @@ curl 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:g
 ```
 
 To use this in R, we can use the `httr2` package to make the API call.
-As mentioned in my [previous post](./blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
+As mentioned in my [previous post](/blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
 We will use that here to create a test call to the API.
 
 ```{r}
@@ -431,7 +430,7 @@ doc_summary <- function(
 I struggled a little here, as creating the body for the request was a bit tricky.
 I also kept getting errors about not having access to project `542708778979`, which is I project I don't have access to.
 I googled around, and even found a post in the [google ai discussions](https://discuss.ai.google.dev/t/error-while-using-my-project-changes-to-unkown-project/93735) mentioning this with the same exact error message.
-After some trial and error, I noticed what I had overlooked. 
+After some trial and error, I noticed what I had overlooked.
 My initial function forgot to set the API key in the request headers, which resulted in the error message.
 We can all agree, that this is a very misleading error message!
 I assume the project ID is a default project that the API uses when no API key is provided, it would have been much clearer if the error message had mentioned that the API key was missing.
@@ -498,7 +497,8 @@ dsum
 ```
 
 Now we are getting closer, though you might still find that output daunting.
-And it is! Until we read that json into an R list!
+And it is!
+Until we read that json into an R list!
 
 ```{r}
 jdsum <- jsonlite::fromJSON(dsum)
@@ -603,19 +603,19 @@ It's not perfect, but it gives me a good starting point for manually tweaking th
 ## The Orchestration Function
 
 Now that we have all the pieces in place, we can create a function that takes a markdown file path and generates a LinkedIn carousel from it.
-The `create_li_carousel()` function brings together the logic we developed earlier. 
+The `create_li_carousel()` function brings together the logic we developed earlier.
 
 It performs the following steps:
 
 1. **Define the Prompt:** It first sets up the detailed prompt we crafted to get a JSON-formatted, multi-slide summary from Gemini.
-This prompt is crucial as it guides the LLM to provide exactly what we need for our carousel.
+   This prompt is crucial as it guides the LLM to provide exactly what we need for our carousel.
 1. **Prepare the File:** It calls the `gemini_upload_file()` function to upload the specified markdown file to Gemini.
 1. **Generate the Content:** It calls the `generate_doc_summary()` function, passing the file path and our specific prompt.
-Inside `generate_doc_summary()`, the file is uploaded to the Gemini API, and the summary is requested.
-1. **Parse the JSON:** The raw text response from the API is a single-line JSON string. 
-The function uses `jsonlite::fromJSON()` to parse this into a structured R list, making it easy to work with.
+   Inside `generate_doc_summary()`, the file is uploaded to the Gemini API, and the summary is requested.
+1. **Parse the JSON:** The raw text response from the API is a single-line JSON string.
+   The function uses `jsonlite::fromJSON()` to parse this into a structured R list, making it easy to work with.
 1. **Create the Quarto File:** Finally, it calls the `generate_md_carousel()` function with the structured R list.
-This function iterates through the slides and their content to dynamically create a `.qmd` file.
+   This function iterates through the slides and their content to dynamically create a `.qmd` file.
 
 This entire process is wrapped into a single, convenient function call.
 
@@ -654,21 +654,10 @@ qmd
 
 This function can now be used to generate a LinkedIn carousel from any markdown file.
 
-With the individual components of our workflow now in place, let's visualize how they all fit together. 
-The following diagram illustrates the flow of communication between our R script and the Gemini API, from uploading the file to generating the final content. 
+With the individual components of our workflow now in place, let's visualize how they all fit together.
+The following diagram illustrates the flow of communication between our R script and the Gemini API, from uploading the file to generating the final content.
 
 ```mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 graph TD
     subgraph R Script
@@ -707,9 +696,9 @@ So I will have to manually upload the generated Quarto markdown file as a PDF to
 ## Conclusion
 
 This was a fun and challenging exercise in using the Gemini API to generate content for a LinkedIn carousel.
-While I'm disappointed that I can't post the carousel directly to LinkedIn from R, I'm still very pleased with the results. 
+While I'm disappointed that I can't post the carousel directly to LinkedIn from R, I'm still very pleased with the results.
 This automated workflow gives me a robust starting point for creating polished, professional-looking content without having to start from scratch.
 This gives you the best of both worlds: automation for efficiency and human oversight for quality.
 
-Would you use a process like this to generate content for your LinkedIn posts? 
+Would you use a process like this to generate content for your LinkedIn posts?
 If you're interested in generating other types of content with Quarto, I highly recommend checking out Danielle Navarro's post "[Generating quarto syntax within R](https://blog.djnavarro.net/posts/2025-07-05_quarto-syntax-from-r/)", which offers more great ideas and examples.

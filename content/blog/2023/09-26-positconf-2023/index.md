@@ -1,16 +1,17 @@
 ---
 doi: 10.5281/zenodo.13273529
 title: Posit::conf 2023
-author: Dr. Mowinckel
 date: '2023-09-26'
 tags:
   - R
-image: speak.jpeg
+image:
+  path: speak.jpeg
+  alt: "posit::conf(2023) card reading I'm speaking at posit conf (2023), Hyatt Regency Chicago, above a white line drawing of the Chicago skyline."
 slug: "positconf-2023"
 aliases:
   - '/blog/2023-09-26-positconf-2023'
 summary: Attending Posit::conf (formerly RStudio::conf) in Chicago was an exhilarating experience filled with learning, speaking engagements, insightful workshops, and connecting with the R and Data Science communities. Highlights included workshops on R fundamentals and package development, exciting updates on Quarto, and invaluable networking opportunities.
-seo: Dive into the highlights of Posit::conf in Chicago, featuring workshops, Quarto updates, package development insights, and vibrant community connections.
+description: Dive into the highlights of Posit::conf in Chicago, featuring workshops, Quarto updates, package development insights, and vibrant community connections.
 ---
 
 
@@ -24,11 +25,11 @@ If anything, my continued involvement in the R, rOpenSci and R-Ladies communitie
 I'd like to share some thoughts and joys I had in the 4 days of the conf, for my own sake, and I hope these might also bring you closer to joining us there one year.
 
 ## Preparing for conf
-I have been pretty sequestered due to the pandemic and a domestic situation making it important for me to stay safe. 
+I have been pretty sequestered due to the pandemic and a domestic situation making it important for me to stay safe.
 I have still not ever been sick with Covid.
 Posit::conf was my first large overseas adventure in 4 years, so I was both anxious and excited for going.
 
-![](speak.jpeg)
+![posit::conf(2023) card reading I'm speaking at posit conf (2023), Hyatt Regency Chicago, above a white line drawing of the Chicago skyline.](speak.jpeg)
 
 A part of that excitement was that I actually had a talk this year!
 I had a [lightning talk](https://posit.co/resources/videos/make-a-package-make-some-friends/) at RStudio::global in 2019, and this full 20minute talk was kind of an extension of that tale.
@@ -38,10 +39,10 @@ We know this from all the amazing talks of previous year.
 Even getting that lightning talk felt like a huge ordeal, getting a full talk at a physical conf felt almost daunting.
 
 Thankfully, Posit invests quite a lot in their speakers, and we all got great speaker training by [Articulation](https://www.articulationinc.com/).
-They helped us sketch out outlines, progression, transitions and figure out our "angles". 
+They helped us sketch out outlines, progression, transitions and figure out our "angles".
 It was a great learning experience, and I will have something I can bring to any new talk I will do.
 
-I also got to connect to other speakers before the conf, which were a great source of support and comfort. 
+I also got to connect to other speakers before the conf, which were a great source of support and comfort.
 I am sad I could not see all their talks in person (so hard to catch everything!), but I am looking forward to when things come online.
 
 My talk ended up great, and I can wait to share it with you all.
@@ -52,9 +53,9 @@ The talk has space journeys, wormholes, a lot of personal growth and presentatio
 ## Workshops
 
 I was lucky enough to attend two workshops this year.
-[What they forgot to teach you about R (WTF)](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?search=%22Shannon%20Pileggi%22&search.sessiontype=1675316728702001wr6r) and [Package Development Masterclass](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?search=%22Package%20Development%20Masterclass%22&search.sessiontype=1675316728702001wr6r)
+[What they forgot to teach you about R (WTF)](https://github.com/posit-conf-2023/wtf) and [Package Development Masterclass](https://github.com/posit-conf-2023/pkg-dev-masterclass)
 
-I had two very different reasons to attend each. 
+I had two very different reasons to attend each.
 
 ### What they forgot
 WTF I attended mostly because I wanted to learn more about teaching the concepts in the workshop to others.
@@ -70,7 +71,7 @@ I particularly liked the very interactive nature of the instructors and the work
 I jotted down some notes, and wanted to share them.
 
 #### Function spec
-Did you know factor ordering depends on language locale of computer! 
+Did you know factor ordering depends on language locale of computer!
 I didn't know that!
 That makes for so many issues in international projects.
 So, if you have behaviour in your package that relies on that, you'll need to deal with it somehow.
@@ -84,7 +85,7 @@ optional arguments should have defaults, required should not.
 This makes user input easier, and also forces the user to _name_ the optional inputs, so that future changes to a function does not break code that uses argument position rather than name.
 
 optional arguments that require computation that is non-trivial, let default be NULL and do an if(is.null())` in the function it self before running the computation.
-Don't clutter the argument in the function be cluttered by a large function. 
+Don't clutter the argument in the function be cluttered by a large function.
 
 Maybe make a helper function for your self to get env variables, rather than sys, and then be able to use `is.null`, because your helper will return NULL if the variable does not exist. like `get_env` rather than `Sys.getenv` (which returns `""`).
 
@@ -112,14 +113,15 @@ Add `parent.frame()` to `cli abort` for error calls inside helper functions so t
 
 `withCallingHandlers` captures more complicated things for good error messages.
 
-custom object errors. returning errors like objects, like httr2 does. Where there is more context etc that needs to be relayed.
+custom object errors. returning errors like objects, like httr2 does.
+Where there is more context etc that needs to be relayed.
 
 ##### Improving test quality
 
-Tests don't have to be very [DRY](https://www.baeldung.com/cs/dry-software-design-principle#:~:text=DRY%20stands%20for%20Don't,only%20once%20in%20the%20codebase.). Obvious >>> DRY
+Tests don't have to be very [DRY](https://www.baeldung.com/cs/dry-software-design-principle#:~:text=DRY%20stands%20for%20Don't,only%20once%20in%20the%20codebase.).
+Obvious >>> DRY
 
-Use the helper files when appropriate
-You can have multiple setup and helper files, they just need their respective prefixes
+Use the helper files when appropriate You can have multiple setup and helper files, they just need their respective prefixes
 
 When you need to change options etc in tests, use `withr` to help deal with that, which will make sure that the changes are local and will not persist.
 
@@ -137,7 +139,7 @@ Packed with talks and people to meet.
 Picking talks to go to was hard, but I noticed some trends, and I'll try summarising based on what I went to.
 
 ### Python & R 
-Unsurprising, given Posit's clear new strategy marrying R and python, there were quite some talks about this. 
+Unsurprising, given Posit's clear new strategy marrying R and python, there were quite some talks about this.
 Many teams have successfully implemented both languages in their work and its very inspiring.
 I did not personally attend many of these talks, but it really was a general buzz about it.
 
@@ -146,7 +148,7 @@ There were so many Quarto talks!
 and I attended many of them, eager to learn about new developments.
 From how to implement your own themes, to new incoming features, there was a lot of new and interesting things to learn.
 
-One of the most intriguing new features I am really looking forward to testing is [Quarto Manuscripts](https://quarto.org/docs/manuscripts/). 
+One of the most intriguing new features I am really looking forward to testing is [Quarto Manuscripts](https://quarto.org/docs/manuscripts/).
 This was out of the blue to me, and possibly solves a lot of the issues I have with getting coworkers adopting new ways of working.
 With options to create several outputs together and commenting (!!!), I think this is a very innovative and needed progress in Quarto.
 
@@ -154,7 +156,7 @@ I'm eager to have the time to check out the [pre-release build](https://quarto.o
 
 ### Package management
 Package management is an ever-present problem.
-[{renv}](https://rstudio.github.io/renv/articles/renv.html) helps, [{pak}](https://pak.r-lib.org/) helps, [Posit Package Manager](https://packagemanager.posit.co/client/#/) helps, R-universe helps, but they are not all-solving. 
+[{renv}](https://rstudio.github.io/renv/articles/renv.html) helps, [{pak}](https://pak.r-lib.org/) helps, [Posit Package Manager](https://packagemanager.posit.co/client/#/) helps, R-universe helps, but they are not all-solving.
 
 There are quite some new packages around hoping to solve various research issues, and I'm finding it very impressive.
 I see more and more companies and teams taking advantage of internal (sometimes turned public) packages to help solve common issues when working on large projects in teams.

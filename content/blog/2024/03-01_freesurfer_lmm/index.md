@@ -1,30 +1,28 @@
 ---
 doi: 10.5281/zenodo.13273543
 title: Setting up a Freesurfer LMM through R
-author: Dr. Mowinckel
 date: '2024-03-01'
-image: 'index_files/figure-html/featured-1.png'
+image:
+  path: 'index_files/figure-html/featured-1.png'
+  alt: "Tile plot of the qdec file content, one row per car and one column per variable, with dummy-coded cylinder and gear columns in two colours and standardised continuous columns on a gradient."
 tags:
   - R
-  - Freesurfer
-  - Neuroimaging
+  - neuroimaging
 slug: "freesurfer-lmm-r"
 summary: Learn to create model matrices for Freesurfer Linear Mixed Models (LMM) in R using built-in functions. This guide walks you through manually creating model matrices, utilizing the `model.matrix` function, and standardizing variables. Includes creating a function to streamline the process, making neuroimaging data analysis more efficient.
-seo: Create model matrices for Freesurfer LMM in R. Guide includes manually creating matrices, using `model.matrix`, and standardizing variables.
+description: Create model matrices for Freesurfer LMM in R. Guide includes manually creating matrices, using model.matrix, and standardizing variables.
 ---
 
 
 It's been a while since I've been running models, I must admit.
-I've transitioned into more of a software engineering role, and I've
-been working on projects from another angle. 
+I've transitioned into more of a software engineering role, and I've been working on projects from another angle.
 However, I've been wanting to write this blogpost for a really long time.
 The reason for that is that I was preparing files for colleagues based on our data, to run [Freesurfer Linear Mixes models](https://surfer.nmr.mgh.harvard.edu/fswiki/LinearMixedEffectsModels), or LMM's for short (also some times shortened to LME; Linear Mixed Effects).
-While I was preparing these files, I realized that there is a lot of power in R that people are not utilizing to the best extent. 
+While I was preparing these files, I realized that there is a lot of power in R that people are not utilizing to the best extent.
 Me including, in the beginning!
 
-In Neuroimaging, we are quite used to setting up model matrices (semi-) manually. 
-Meaning we sit down and make the matrices of `0` and `1` that
-statistical models use at their core to do computations. 
+In Neuroimaging, we are quite used to setting up model matrices (semi-) manually.
+Meaning we sit down and make the matrices of `0` and `1` that statistical models use at their core to do computations.
 This is tedious and error-prone work, but we've become so used to it we forget to explore if there is a better way.
 
 R, at it's core being a statistical tool, has amazing tooling for running statistics.
@@ -35,8 +33,7 @@ This tooling, includes creating model matrices for us, so we don't have to think
 The first story comes with an anecdote.
 My boss asked me one day to run a model for him, in R.
 This guy is super smart and knows exactly what he's after.
-I run the model I believe he is asking for and provide the results,
-after which he asks me run another model to verify.
+I run the model I believe he is asking for and provide the results, after which he asks me run another model to verify.
 In the data, we have a categorical variable, and he asks me to binarise them into variables representing each category, and use each of those in the model.
 
 I know why he is asking for it, its what we are used to.
@@ -88,8 +85,7 @@ cars
 ## # ℹ 22 more rows
 ```
 
-To make a point, I've altered some of the variables to be factors and logicals,
-even if in this case the numbers are scalar and meaningful.
+To make a point, I've altered some of the variables to be factors and logicals, even if in this case the numbers are scalar and meaningful.
 
 Now, let's say you want to know if miles per gallon (`mpg`) is affected by the number of cylinders (`cyl`), and horse powers (`hp`).
 Your model might look like so: `mpg ~ cyl + hp`.
@@ -125,10 +121,8 @@ summary(model)
 
 Our results lets us know that increasing from 4 cylinders to 6 and from 4 cylinders to 8 has a significant effect on miles per gallon, but increasing horse power does not.
 
-Ok, let's say I did this model the manual way. 
-I'd need to binarise my categorical variables, to three columns 
-(where 1 would indicate if the car has a specific cylinder and 0 it does not), 
-and standardise the scalar variable (or at minimum demean it). 
+Ok, let's say I did this model the manual way.
+I'd need to binarise my categorical variables, to three columns (where 1 would indicate if the car has a specific cylinder and 0 it does not), and standardise the scalar variable (or at minimum demean it).
 
 I could do like so:
 
@@ -165,8 +159,7 @@ cars_std
 ## # ℹ 22 more rows
 ```
 
-I've kept the original columns in addition to the new ones, 
-so we can see the difference.
+I've kept the original columns in addition to the new ones, so we can see the difference.
 The cylinders are now in binarised form, and the horse power is standardised.
 
 We could now run the model like so:
@@ -203,27 +196,21 @@ summary(model_std)
 Notice how the results are exactly the same as the first model!
 And there's a little sneakyness here too, can you see it?
 Notice how I've omitted the `cyl4` variable in the last model, why?
-Because we have a model with an intercept, and in our original model, 
-`cyl4` is captured by the intercept, so we don't need to include it in the model.
+Because we have a model with an intercept, and in our original model, `cyl4` is captured by the intercept, so we don't need to include it in the model.
 Indeed, we should not, as it will create issues with multicollinearity.
 The intercept here means "where `cyl` is 4, and `hp` is 0".
 
 ## R's model matrix creation
 
 So how come this is possible?
-When you run a model in R, using its model formula,
-all the magic happens behind the scenes.
-When I made the variables binary and standardised, 
-I mimmicked what R does for us. 
-While what I did was not very complex, you can imagine
-that a larger model with more variables and interactions
-might easily start making a pretty complex model matrix.
+When you run a model in R, using its model formula, all the magic happens behind the scenes.
+When I made the variables binary and standardised, I mimmicked what R does for us.
+While what I did was not very complex, you can imagine that a larger model with more variables and interactions might easily start making a pretty complex model matrix.
 We don't want to make that by "hand".
 
 How does R make the model matrix, then?
 Well, the `model.matrix` function is what we are looking for.
-It takes our formula and data, just like the `lm` function,
-but returns something quite different.
+It takes our formula and data, just like the `lm` function, but returns something quite different.
 
 
 ```r
@@ -252,7 +239,7 @@ model_matrix
 ```
 
 This model matrix is basically what is used when running the `lm` model.
-We do have to do some things to get what we are after, though. 
+We do have to do some things to get what we are after, though.
 We are missing `mpg` which is our dependent variable, we need to put that back in.
 And really, if we want to use this in a Freesurfer LMM, we also need to have a column binarised for all levels of categorical variables, and demeaned for scalar variables.
 So, still some work to do!
@@ -293,10 +280,8 @@ Now all the categorical levels has their own binary column.
 
 ### Standardising the continuous variables
 
-While strictly speaking not necessary, standardising the continuous variables
-is going to make your model run a little more efficiently.
-When talking about running a model along 100k vertices, 
-every bit of help in making it more efficient is welcome.
+While strictly speaking not necessary, standardising the continuous variables is going to make your model run a little more efficiently.
+When talking about running a model along 100k vertices, every bit of help in making it more efficient is welcome.
 
 
 ```r
@@ -323,9 +308,9 @@ model_matrix |>
 ## # ℹ 22 more rows
 ```
 
-The column name for the standardised variable is not great. 
+The column name for the standardised variable is not great.
 It has this weird `[,1]` at the end, what is that?
-Well, if you have a look at the docs for the `scale()` function, it actually takes a matrix and returns a matrix, and we are using it on a single vector. 
+Well, if you have a look at the docs for the `scale()` function, it actually takes a matrix and returns a matrix, and we are using it on a single vector.
 There are some ways around this, what I do, is make a simple wrapper function that does the same thing, but returns a vector instead of a matrix.
 
 
@@ -339,13 +324,12 @@ scale_vec <- function(x, ...) {
   as.numeric(x)
 }
 ```
-Let's unpack two things here: 
+Let's unpack two things here:
 1. the use of `...`
 1. the `stopifnot` function
 
 The ellipsis (`...`) is a way to pass on arguments to another function.
-In this case, I can allow anyone using the `scale_vec` function to 
-pass other arguments into the `scale` function.
+In this case, I can allow anyone using the `scale_vec` function to pass other arguments into the `scale` function.
 It's a way for us to piggy-back on the functionality already present in `scale`.
 
 The `stopifnot` is a function that will throw an error if the condition is not met.
@@ -410,11 +394,9 @@ model_matrix
 ### Adding the dependent variable
 
 Lastly, we also need to add the dependent variable to the model matrix.
-The model matrix does not include this, as it's not part of the
-explanatory part, it's what we are trying to explain.
+The model matrix does not include this, as it's not part of the explanatory part, it's what we are trying to explain.
 So we need to add it in.
-Thankfully, since the model matrix will always return the rows
-in the exact same order as the data, we can mutate it in.
+Thankfully, since the model matrix will always return the rows in the exact same order as the data, we can mutate it in.
 
 
 ```r
@@ -443,8 +425,7 @@ model_matrix
 ### Putting it all together in a function!
 
 Now, if you are doing this enough times, you are going to want a function.
-Functions are a great way to make sure that the same process is being
-applied across many different scenarios.
+Functions are a great way to make sure that the same process is being applied across many different scenarios.
 I love functions, i overuse them...but in this case it makes all the sense!
 
 What we want to do when we make a function, is to abstract it enough so that we can be flexible in how we use it.
@@ -483,8 +464,7 @@ make_qdec <- function(data, formula){
 }
 ```
 
-Then, we could go ahead and subset the data to those columns right away, 
-so we have a neater bit of dataframe to work with.
+Then, we could go ahead and subset the data to those columns right away, so we have a neater bit of dataframe to work with.
 Since `all.vars` returns a character vector, we can use the tidyselector `all_of` function from `dplyr` to select those columns.
 Since we are already using tidyverse, that seems reasonable.
 
@@ -500,8 +480,7 @@ make_qdec <- function(data, formula){
 }
 ```
 
-After that, we can go ahead and make the model matrix,
-and turn it into a tibble (dplyr special data.frame).
+After that, we can go ahead and make the model matrix, and turn it into a tibble (dplyr special data.frame).
 Additionally, we'll remove the unscaled continuous variables from the data.
 
 
@@ -521,11 +500,8 @@ make_qdec <- function(data, formula){
 ```
 
 Now, we also need to get the continuous variables standardised.
-Since there is a great chanse more than a single scalar variable
-has been requested, we should do a bit of dplyr magic to get all
-scalar variables selected standardised.
-To do this, we are going to use the `across` function from `dplyr`,
-which for sure is one of my favourite functions in the package.
+Since there is a great chanse more than a single scalar variable has been requested, we should do a bit of dplyr magic to get all scalar variables selected standardised.
+To do this, we are going to use the `across` function from `dplyr`, which for sure is one of my favourite functions in the package.
 Its a little mouthfull (keyboardfull?), but its elegant and powerful.
 
 Lets use it first outside our function, to see.
@@ -562,14 +538,10 @@ cars |>
 ```
 
 Unpacking again.
-In our transmute (which only returns altered columns),
-we are using the `across` function to apply a function to several columns.
-We use tidyselectors to choose which columns we want to apply the function to, 
-in this case, `where` the columns are `numeric` (integer, or float/double). 
-We then apply the function `scale_vec` to each of those columns, 
-and then name the new columns with the original name, but with a `z` at the end.
-This is a lot in a single function, 
-but you can see how it so nicely can do exactly what we are after!
+In our transmute (which only returns altered columns), we are using the `across` function to apply a function to several columns.
+We use tidyselectors to choose which columns we want to apply the function to, in this case, `where` the columns are `numeric` (integer, or float/double).
+We then apply the function `scale_vec` to each of those columns, and then name the new columns with the original name, but with a `z` at the end.
+This is a lot in a single function, but you can see how it so nicely can do exactly what we are after!
 
 Putting that in our function, we get:
 
@@ -599,7 +571,7 @@ make_qdec <- function(data, formula, path = NULL) {
 ```
 
 Now, we have the model matrix, and scaled variables, we need to combine them.
-Since we are already using `dplyr` let's stick with that, and use `bind_cols()`. 
+Since we are already using `dplyr` let's stick with that, and use `bind_cols()`.
 
 
 ```r
@@ -697,14 +669,11 @@ make_qdec(cars, mpg ~ -1 +  cyl + hp + disp + gear)
 ## # ℹ 22 more rows
 ```
 
-Our function works! 
+Our function works!
 We have lovely files to use in our freesurfer LME analysis.
-But having them inside R is not gonna help though, 
-we need to write them to file so we can use them.
+But having them inside R is not gonna help though, we need to write them to file so we can use them.
 
-In this case, since this is basically what you want to do with the function,
-adding a `path` argument to the function, and then writing the file to that path, 
-seems like a good idea.
+In this case, since this is basically what you want to do with the function, adding a `path` argument to the function, and then writing the file to that path, seems like a good idea.
 
 
 
@@ -746,8 +715,7 @@ And there we have an entire function to use for making our Freesurfer qdec files
 
 ## Plot the qdec
 Some times, it's nice to see what you have made.
-I, at least, always feel I get a better idea of what I'm working
-with when I have it visualised in front of me.
+I, at least, always feel I get a better idea of what I'm working with when I have it visualised in front of me.
 
 
 ```r
@@ -784,28 +752,24 @@ qdec |>
   )
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/featured-1.png" alt="Tile plot of the qdec file content, one row per car and one column per variable, where binary dummy columns for cylinders and gears show two colours and standardised continuous columns show a gradient" width="672" />
 
-Through this plot I can see which data is binary (column only has two colours),
-and which are continuous (column has a gradient of colours).
+Through this plot I can see which data is binary (column only has two colours), and which are continuous (column has a gradient of colours).
 It's a nice way to verify that my file contains what I am after.
 
 ## Mo, this is too much, I just want to use it!
 
-Ok, I get it. 
+Ok, I get it.
 You're not here to do all the hard-coding, you just need an easy use.
-We all battle the balance between time spent learning to do something,
-and getting things done.
-There's already so much to learn when doing neuroimaging, 
-learning to write R functions for things like this is much.
+We all battle the balance between time spent learning to do something, and getting things done.
+There's already so much to learn when doing neuroimaging, learning to write R functions for things like this is much.
 
 I have two solutions:
 
 1. Copy paste my last function and use that
 2. Give my mini-package, neuromat a try
 
-It's the tiniest package I ever made, but it's a package,
-and I hope it can ease your vertex-wise Freesurfer LMM journey!
+It's the tiniest package I ever made, but it's a package, and I hope it can ease your vertex-wise Freesurfer LMM journey!
 You can install it from my team's R-Universe with:
 
 
@@ -815,8 +779,7 @@ install.packages('neuromat',
                  repos = 'https://capro-uio.r-universe.dev')
 ```
 
-and you can have a look at the currently very minimal docs 
-[online](https://www.capro.dev/neuromat/).
+and you can have a look at the currently very minimal docs [online](https://www.capro.dev/neuromat/).
 
 
 ```r
@@ -843,7 +806,6 @@ make_fs_qdec(
 ##  [ reached 'max' / getOption("max.print") -- omitted 29 rows ]
 ```
 
-I hope you find it useful, and if you have any feedback,
-please let me know!
+I hope you find it useful, and if you have any feedback, please let me know!
 
 

@@ -1,26 +1,23 @@
 ---
 doi: 10.5281/zenodo.17038139
 title: "Hugo modules vs. Git submodules: manage your website more easily"
-author: Dr. Mowinckel
 date: '2025-09-02'
-categories: []
 tags:
   - git
-  - hugo
-  - submodules
-  - web development
+  - Hugo
   - R
 slug: submodules
-image: featured.webp
-image_alt: >-
-  Two folders are labeled "Hugo Modules" and "Git Submodules," surrounded by
-  floating islands with code snippets, gears, and file icons, all connected by
-  glowing lines.
+image:
+  path: featured.webp
+  alt: >-
+    Two folders are labeled "Hugo Modules" and "Git Submodules," surrounded by
+    floating islands with code snippets, gears, and file icons, all connected by
+    glowing lines.
 summary: >
   Explore the dynamics of Hugo modules and Git submodules in managing site
   dependencies efficiently. I go through their features, advantages, and practical 
   applications in web development, centering on my experience with Hugo and Git.
-seo: >
+description: >
   Learn how Hugo modules and Git submodules enhance design and site
   management, offering streamlined solutions for web development.
 ---
@@ -62,7 +59,8 @@ I was setting up my site with [blogdown](https://pkgs.rstudio.com/blogdown/), wh
 They are a specialized implementation of Go modules.  
 
 
-1.  **Dependency Management**: Hugo modules simplify the process of managing dependencies like themes and components, automatically handling updates and version control. Modules can specify precise versions, ensuring stability and minimizing issues related to updates.
+1.  **Dependency Management**: Hugo modules simplify the process of managing dependencies like themes and components, automatically handling updates and version control.
+    Modules can specify precise versions, ensuring stability and minimizing issues related to updates.
 1.  **Flexible Configuration**: Modules can be customized in your website's configuration (for instance `config.toml`).  
 1.  **Lazy Loading**: Only necessary parts of modules are fetched, optimizing build times and resource usage.
 
@@ -74,17 +72,6 @@ At the same time, the content team can focus on creating and managing the conten
 A well-managed team and project can benefit greatly from this modular approach, as it allows for parallel development and reduces the risk of conflicts and errors.
 
 ```mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
 subgraph Hugo
   BackEndModule[Build Module]
@@ -149,17 +136,6 @@ I know this confused me when I first started using Hugo modules.
 6.  **Theme Files Mounted** - Hugo makes the theme's files available to your website (like how the app appears on your home screen ready to use)
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
     subgraph "Hugo Theme Modules"
         A[Hugo Site] --> B[hugo.toml]
@@ -183,11 +159,13 @@ The key advantage is that Hugo handles all the downloading, version tracking, an
 
 ### Implementing Hugo Modules in Your Project
 
-Incorporating Hugo modules into your workflow can significantly enhance your site's modularity and maintainability. Here's how to get started:
+Incorporating Hugo modules into your workflow can significantly enhance your site's modularity and maintainability.
+Here's how to get started:
 
 #### Setting Up Hugo Modules
 
-1.  **Enable Modules in Your Project**: Start by setting up Hugo modules in your `config.toml` (or `config.yaml`). Here's an example of adding a theme module:
+1.  **Enable Modules in Your Project**: Start by setting up Hugo modules in your `config.toml` (or `config.yaml`).
+    Here's an example of adding a theme module:
 
 ``` toml
 [module]
@@ -219,8 +197,7 @@ hugo mod get -u
 
 2.  **Nested Modules**: Hugo allows nested module imports, enabling hierarchical organization of dependencies for complex sites.
 
-While Hugo modules are a powerful feature that enhances the modularity and maintainability of Hugo sites,
-I never really got the hang of them, and I found them a bit cumbersome to work with.
+While Hugo modules are a powerful feature that enhances the modularity and maintainability of Hugo sites, I never really got the hang of them, and I found them a bit cumbersome to work with.
 I didn't really understand how they work and so I never really used them to their full potential.
 
 When I started working on making my own custom theme, I had no idea how to set it up with Hugo modules.
@@ -231,7 +208,7 @@ But I did know how to use git submodules, and so I decided to use them instead.
 [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) are a Git feature that allows you to include and manage external repositories within a parent repository.
 Git will actually complain if you try to add a repository inside another repository without using submodules, so this is a common use case.
 
-In my post on [customizing your GitHub profile](./blog/2024/github-profile/), I mentioned that I use git submodules to get information about my latest blog posts.
+In my post on [customizing your GitHub profile](/blog/2024/github-profile/), I mentioned that I use git submodules to get information about my latest blog posts.
 There, I have my website repo as a submodule in my profile repository.
 This allows me to keep the profile repository lightweight while still displaying the latest posts from my blog.
 It does also post a small issue, because the submodule is not automatically updated when I push new posts to my blog.
@@ -311,17 +288,6 @@ The key difference is that with Git submodules, you have to do a lot more manual
 It's more hands-on but gives you more control over exactly which version you're using.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 graph TD
     subgraph "Git Submodules"
         K[Hugo Site] --> L[.gitmodules]

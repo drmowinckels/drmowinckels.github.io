@@ -52,7 +52,7 @@ jobs:
 
       - name: Check if frontmatter is valid
         run: |
-          params=("title:" "date:" "author:" "tags:" "slug:" "image:" "image_alt:" "seo" "summary")
+          params=("title:" "date:" "tags:" "slug:" "image:" "alt:" "description:" "summary:")
           ERROR=false
           for param in "${params[@]}"; do
             if ! head -n 40 "${{ steps.check-post.outputs.POST }}" | grep -q "${param}"; then
@@ -84,10 +84,27 @@ jobs:
       RENV_PROFILE: zenodo
       RUN_DOI: ${{ github.ref == 'refs/heads/main' && needs.checks.outputs.DOI == 'true' }}
     steps:
+      # enableGitInfo dates each page from its last commit, so it needs the
+      # history; without blobs that is a few MB rather than the whole repo.
       - name: Checkout repo
         uses: actions/checkout@v7
         with:
-          submodules: true
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Find pinned theme commit
+        id: theme
+        run: echo "sha=$(git rev-parse HEAD:themes/hugo-deco)" >> "$GITHUB_OUTPUT"
+
+      # hugo-deco is private; its deploy key only reaches that repo, so it gets its own checkout.
+      - name: Checkout theme
+        uses: actions/checkout@v7
+        with:
+          repository: drmowinckels/hugo-deco
+          ref: ${{ steps.theme.outputs.sha }}
+          path: themes/hugo-deco
+          ssh-key: ${{ secrets.HUGO_DECO_DEPLOY_KEY }}
+          persist-credentials: false
 
       - name: Setup variables
         id: version

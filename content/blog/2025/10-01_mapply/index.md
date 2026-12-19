@@ -1,26 +1,25 @@
 ---
 doi: 10.5281/zenodo.17244438
 title: 'Mapply: When You Need to Iterate Over Multiple Inputs'
-author: Dr. Mowinckel
 date: '2025-10-01'
-categories:
-  - apply-series
 tags:
   - R
   - apply
+series:
+  - The apply family
 slug: mapply
 format: hugo-md
 summary: >-
   Learn when and how to use mapply for applying functions with multiple varying
   arguments. This guide shows practical examples of processing data when you
   need to pair multiple inputs element-wise.
-seo: >-
+description: >-
   Use mapply in R for functions with multiple varying arguments. Learn when
   sapply isn't enough and mapply shines.
 ---
 
 
-In [an older post](./blog/2022/lets-get-applying/), I showed the basics of replacing loops with apply functions.
+In [an older post](/blog/2022/lets-get-applying/), I showed the basics of replacing loops with apply functions.
 I briefly touched on `mapply` at the end, but it deserves its own explanation because it's incredibly useful once you understand when to reach for it.
 
 > The key difference: `sapply` works with one varying input, `mapply` works with multiple varying inputs that need to be paired up.

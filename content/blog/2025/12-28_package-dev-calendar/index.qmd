@@ -1,21 +1,18 @@
 ---
 title: "R Package Development Advent Calendar 2025: A Complete Journey"
-author: "Dr. Mowinckel"
 date: "2025-12-28"
-format: 
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
-tags: 
-    - R
-    - rpackageadvent2025
-    - development
-    - advent
-    - tutorial
+format: hugo-md
+tags:
+  - R
+  - advent calendar
+  - package development
 slug: rpackage-dev-calendar
-seo: "25 days of modern R package development tools, techniques, and best practices"
+description: "25 days of modern R package development tools, techniques, and best practices"
 summary: "A comprehensive guide to modern R package development, covering setup, documentation, testing, CI/CD, and CRAN submission, a summary of a social media advent calendar."
-image: "pak-dev-cal.jpeg"
+image:
+  path: "pak-dev-cal.jpeg"
+  alt: |
+    A festive digital illustration features the blue R logo wearing a red Santa hat with white trim on the left. To its right stands a green Christmas tree made entirely of curly braces arranged in a triangular shape. White and light-blue %>% pipe symbols float across a dark blue, starry background like snowflakes. A speech bubble above the R logo says “Ho Ho Ho! 📦” in red text. At the bottom, white text reads: “R Package Development Advent Calendar 2025” and below it, “25 Days of Coding Magic • Dec 1–25.
 ---
 
 Over the past 25 days, we've explored the complete modern R package development workflow through the #RPackageAdvent2025 advent calendar.  
@@ -51,7 +48,7 @@ And have a weekly structure:
 
 ### Day 1: `usethis` - Project Setup Automation 🎯
 
-The `usethis` package is the cornerstone of modern R package development. 
+The `usethis` package is the cornerstone of modern R package development.
 Instead of manually creating DESCRIPTION files, writing configuration from scratch, or copying YAML you don't fully understand, `usethis` automates everything with best practices built in.
 
 **Key functions:**  
@@ -88,15 +85,14 @@ options(
 )
 ```
 
-**Pro tip 2:**
-When in doubt of what function to use, type `usethis::use_` in the console of RStudio or Positron and hit `Tab` to see all available options. 
+**Pro tip 2:** When in doubt of what function to use, type `usethis::use_` in the console of RStudio or Positron and hit `Tab` to see all available options.
 
 See [usethis documentation][^usethis].  
 
 
 ### Day 2: `devtools` - Essential Development Workflow 🔧
 
-The `devtools` package revolutionizes the package development iteration cycle. 
+The `devtools` package revolutionizes the package development iteration cycle.
 Traditional development meant constantly quitting R, rebuilding packages, and restarting—a cycle that consumed hours of productive time.
 
 **The magic workflow:**  
@@ -140,8 +136,8 @@ See [devtools documentation][^devtools].
 
 ### Day 3: GitHub Actions - CI/CD Setup 🚀
 
-Platform-specific bugs are a nightmare. 
-Your package works perfectly on your Mac, but breaks on Windows due to path separators or fails on Linux due to file permissions. 
+Platform-specific bugs are a nightmare.
+Your package works perfectly on your Mac, but breaks on Windows due to path separators or fails on Linux due to file permissions.
 GitHub Actions solves this by testing your package on multiple platforms automatically with every push.
 
 **Setup:**  
@@ -162,8 +158,7 @@ usethis::use_github_action("pkgdown")
 I once added a function using `tempdir()` that worked perfectly on macOS but failed on Windows due to path separator differences.  
 GitHub Actions caught this in 8 minutes, not 8 days after CRAN submission.  
 
-**Tip:**
-Customize workflows by editing the YAML files in `.github/workflows/`.
+**Tip:** Customize workflows by editing the YAML files in `.github/workflows/`.
 Add a schedule to run checks weekly, i.e to the `check-standard.yaml` file, this way you can catch issues that arise from changes in dependencies.
 
 ```yaml
@@ -178,7 +173,7 @@ See [GitHub Actions documentation][^gha].
 
 ### Day 4: `.Rbuildignore` and `.gitignore` Best Practices 📁
 
-These "invisible" files control what gets included in your package and repository. 
+These "invisible" files control what gets included in your package and repository.
 Get them wrong and you'll either leak credentials, bloat your package, fail build checks, or confuse users with development artifacts.
 
 **Two distinct jobs:**  
@@ -219,7 +214,7 @@ Check out [https://gitignore.org/R](https://gitignore.org/R) for a great resourc
 
 ### Day 5: Package Structure with `pkgdown` Site Generation 🌐
 
-Documentation quality determines package adoption. 
+Documentation quality determines package adoption.
 Reading `?my_function` in a terminal is a poor user experience compared to browsing a beautiful, searchable website with syntax highlighting and navigation.
 
 **Setup is trivial:**  
@@ -284,7 +279,7 @@ This adds `ggplot` to the Suggests section, indicating it's only needed for test
 
 ### Day 7: `roxygen2` Advanced Tags and Cross-References 📝
 
-Most developers learn the basics of roxygen2 (`@param`, `@return`, `@export`) and stop there. 
+Most developers learn the basics of roxygen2 (`@param`, `@return`, `@export`) and stop there.
 But roxygen2's advanced features transform documentation from a chore into an interconnected knowledge base.
 
 **Cross-references that become clickable links:**
@@ -305,7 +300,7 @@ parent_function <- function(data, col) {}
 child_function <- function(data, col, extra) {}
 ```
 
-Update parameter documentation once, it propagates everywhere. 
+Update parameter documentation once, it propagates everywhere.
 DRY (Do not Repeat Yourself) principle for documentation.
 
 **The `@inheritDotParams` magic:**
@@ -333,7 +328,7 @@ See [roxygen2 documentation][^roxygen2].
 
 ### Day 8: `pkgdown` Customization and Deployment 🎨
 
-Default pkgdown sites are functional but forgettable. 
+Default pkgdown sites are functional but forgettable.
 Customization isn't vanity—it's about creating memorable user experiences and improving navigation.
 
 **Modern styling:**
@@ -357,7 +352,7 @@ reference:
     - has_concept("manipulation")
 ```
 
-One developer reorganized 60 alphabetically-listed functions into logical groups and saw support questions drop by 40%. 
+One developer reorganized 60 alphabetically-listed functions into logical groups and saw support questions drop by 40%.
 When users find what they need, they don't email you.
 
 **Add your hex logo:**
@@ -374,8 +369,8 @@ See [pkgdown documentation][^pkgdown].
 
 ### Day 9: Vignettes with `knitr` and `rmarkdown` 📖
 
-Function documentation explains *what* parameters do. 
-Vignettes explain *why* and *how* to use your package. 
+Function documentation explains *what* parameters do.
+Vignettes explain *why* and *how* to use your package.
 Users need complete workflows, not isolated function calls.
 
 **Create your first vignette:**
@@ -397,8 +392,8 @@ usethis::use_vignette("getting-started")
 
 ### Day 10: `lifecycle` - Managing Function Deprecation 🔄
 
-Package evolution is inevitable. 
-You need to rename functions or change behavior, but users have production code depending on current versions. 
+Package evolution is inevitable.
+You need to rename functions or change behavior, but users have production code depending on current versions.
 The `lifecycle` package makes evolution graceful.
 
 **Setup:**
@@ -413,8 +408,7 @@ old_function <- function() {
 }
 ```
 
-**The lifecycle stages:**
-experimental → stable → superseded → deprecated → defunct
+**The lifecycle stages:** experimental → stable → superseded → deprecated → defunct
 
 **Why this matters:** tidyverse packages serve millions of users and evolve constantly without breaking everyone's code. lifecycle is how they do it.
 
@@ -423,8 +417,9 @@ experimental → stable → superseded → deprecated → defunct
 
 ### Day 11: NEWS.md and Semantic Versioning 📰
 
-When users see an available update, they ask: 
-"Will this break my code? What changed?  Should I wait?" 
+When users see an available update, they ask: "Will this break my code?
+What changed?
+Should I wait?"
 Without NEWS.md, they skip the update or update blindly.
 
 **Semantic versioning communicates risk:**
@@ -453,8 +448,8 @@ Without NEWS.md, they skip the update or update blindly.
 
 ### Day 12: README.Rmd Automation 📝
 
-Static README.md files show fake examples with made-up output. 
-Over time, code drifts from reality, examples break, and users copy-paste non-working code. 
+Static README.md files show fake examples with made-up output.
+Over time, code drifts from reality, examples break, and users copy-paste non-working code.
 README.Rmd solves this by running real code and capturing actual output.
 
 **Setup:**
@@ -477,13 +472,13 @@ usethis::use_readme_rmd()
   run: Rscript -e 'rmarkdown::render("README.Rmd")'
 ```
 
-**Impact:** README examples that actually work build trust immediately. 
+**Impact:** README examples that actually work build trust immediately.
 The first 30 seconds on your README determine if users try your package.
 
 
 ### Day 13: `covr` - Test Coverage Reporting 📊
 
-You write tests and feel confident, then a user finds a bug in completely untested code. 
+You write tests and feel confident, then a user finds a bug in completely untested code.
 Coverage metrics reveal these blind spots.
 
 **Check your coverage:**
@@ -493,8 +488,8 @@ covr::package_coverage()
 covr::report()  # Interactive HTML report
 ```
 
-**The 80% rule:** Chasing 100% coverage means testing trivial getters/setters. 
-Focus on complex logic, edge cases, and error handling. 
+**The 80% rule:** Chasing 100% coverage means testing trivial getters/setters.
+Focus on complex logic, edge cases, and error handling.
 80% meaningful coverage beats 100% checkbox coverage.
 
 **CI integration:**
@@ -557,8 +552,8 @@ See [testthat documentation][^testthat].
 
 ### Day 15: Snapshot Testing with `testthat` 📸
 
-How do you test error messages, warnings, or complex print output? 
-Writing explicit assertions is tedious and brittle. 
+How do you test error messages, warnings, or complex print output?
+Writing explicit assertions is tedious and brittle.
 Snapshot testing solves this.
 
 **Text snapshots:**
@@ -569,8 +564,8 @@ test_that("informative errors", {
 })
 ```
 
-First run captures output to a file. 
-Future runs compare against that snapshot. 
+First run captures output to a file.
+Future runs compare against that snapshot.
 Any difference causes test failure with a clear diff.
 
 **Plot snapshots with vdiffr:**
@@ -587,16 +582,17 @@ First run will save an svg of the plot, and then subsequent runs will compare ag
 Differences will trigger error, and you can review the diff visually.
 **Note** that `vdiffr` will error for even minor insignificant differences, but this is often what you want for plots, as even small changes can indicate unintended changes in the code.
 
-**Critical:** Review snapshot changes carefully. 
-Intentional improvement? 
-Accept new snapshot. Unintentional regression? 
+**Critical:** Review snapshot changes carefully.
+Intentional improvement?
+Accept new snapshot.
+Unintentional regression?
 Fix your code.
 
 
 ### Day 16: Testing with Mocks using `testthat` 🎭
 
-Your function calls an API, database, or file system. 
-Tests shouldn't hit real external services. 
+Your function calls an API, database, or file system.
+Tests shouldn't hit real external services.
 Mocking lets you test your logic in isolation.
 For instance, if you function reads in a file from disk with some custom format, you can mock the file reading function to return a predefined data frame instead of actually reading from disk.
 Or, if your function calls an external API, you can mock the API call function to return predefined data instead of making a real HTTP request.
@@ -624,16 +620,16 @@ test_that("processes API response", {
 })
 ```
 
-**Why `local_mocked_bindings`:** Scoped to the test. 
-Real function automatically restored afterward. 
+**Why `local_mocked_bindings`:** Scoped to the test.
+Real function automatically restored afterward.
 No side effects between tests.
 Makes it possible to test function operations without performing _all_ underlying operations.
 
 
 ### Day 17: `vcr` - Recording API Calls for Tests 📼
 
-Testing API interactions is challenging. 
-You need real responses but can't hit live APIs constantly (slow, rate limits, authentication required). 
+Testing API interactions is challenging.
+You need real responses but can't hit live APIs constantly (slow, rate limits, authentication required).
 `vcr` records real API responses once, then replays them forever.
 
 **Setup:**
@@ -648,12 +644,11 @@ test_that("API returns expected data", {
 })
 ```
 
-**How it works:** First run hits the real API and saves the response to a "cassette" file. 
-Subsequent runs read from that file. 
+**How it works:** First run hits the real API and saves the response to a "cassette" file.
+Subsequent runs read from that file.
 Tests are fast, reliable, and work offline.
 
-**For vignettes too:**
-use chunk labels, and cassettes will be created for vignette code as well.
+**For vignettes too:** use chunk labels, and cassettes will be created for vignette code as well.
 
 ````
 ```r
@@ -666,7 +661,7 @@ See [vcr documentation][^vcr].
 
 ### Day 18: `lintr` and `styler` - Code Quality ✨
 
-Three contributors with three different coding styles leads to code reviews focused on spacing instead of logic. 
+Three contributors with three different coding styles leads to code reviews focused on spacing instead of logic.
 Automated formatting solves this.
 
 **Automate style:**
@@ -689,13 +684,11 @@ linters: linters_with_defaults(
 )
 ```
 
-**IDE integration:** 
-RStudio has styler in the Addins menu. 
-VSCode's R extension includes lintr support. 
+**IDE integration:** RStudio has styler in the Addins menu.
+VSCode's R extension includes lintr support.
 Some configure format-on-save.
 
-**Impact:** 
-Consistent style = readable code = fewer bugs = faster code reviews. 
+**Impact:** Consistent style = readable code = fewer bugs = faster code reviews.
 Automate it and focus on logic, not formatting debates.
 
 **Other similar tools:**
@@ -708,10 +701,10 @@ I use Air locally to format code on save, and lintr is a supplement to this.
 
 ### Day 19: `goodpractice` - Package Health Checks 🏥
 
-Is your package well-structured? 
-Are functions too complex? 
-Missing docs? 
-Checking manually takes hours. 
+Is your package well-structured?
+Are functions too complex?
+Missing docs?
+Checking manually takes hours.
 `goodpractice` checks everything automatically.
 
 **Run the check:**
@@ -727,23 +720,21 @@ goodpractice::gp()
 - Low test coverage  
 - Common anti-patterns  
 
-**Tips :**
-You don't have to fix everything.
+**Tips :** You don't have to fix everything.
 Focus on high-impact issues, and improve incrementally.
 Set a goal to reduce warnings over time, but don't obsess over perfection.
 
-**Before CRAN submission:** 
+**Before CRAN submission:**
 
-Always run `gp()` and fix warnings. 
+Always run `gp()` and fix warnings.
 Your CRAN submission will go much smoother.
 
-**Resources:** 
-[github.com/mangothecat/goodpractice](https://github.com/mangothecat/goodpractice)
+**Resources:** [github.com/mangothecat/goodpractice](https://github.com/mangothecat/goodpractice)
 
 
 ### Day 20: Performance Testing with `bench` ⚡
 
-"I think this approach is faster" is guessing. 
+"I think this approach is faster" is guessing.
 Microbenchmarking is proof.
 
 **Compare approaches:**
@@ -769,8 +760,7 @@ bench::mark(
 
 Sometimes the "faster" solution uses 10x more memory. bench reveals the tradeoff.
 
-**Best practice:** 
-Include benchmarks in your test suite. 
+**Best practice:** Include benchmarks in your test suite.
 If new code makes critical functions slower, tests should fail.
 But make sure to `skip_on_cran()` so CRAN checks don't fail due to timing variability.
 
@@ -778,8 +768,8 @@ But make sure to `skip_on_cran()` so CRAN checks don't fail due to timing variab
 
 ### Day 21: `rhub` - Multi-Platform Testing 🌍
 
-CRAN tests your package on Windows, macOS, and multiple Linux distributions. 
-Platform-specific bugs are submission killers. 
+CRAN tests your package on Windows, macOS, and multiple Linux distributions.
+Platform-specific bugs are submission killers.
 rhub lets you test before submission.
 You might have set up GitHub Actions for CI, but rhub provides additional platforms and more CRAN-like environments.
 
@@ -805,19 +795,17 @@ rhub::rhub_setup()
 
 Run the rhub checks when you want, manually, or trigger them from other CI workflows.
 
-**The confidence workflow:** 
-Run rhub checks + GitHub Actions before CRAN submission. 
+**The confidence workflow:** Run rhub checks + GitHub Actions before CRAN submission.
 If both pass, CRAN will very likely accept.
 
-**Impact:** 
-CRAN rejection wastes 2+ weeks waiting for resubmission review. 
+**Impact:** CRAN rejection wastes 2+ weeks waiting for resubmission review.
 rhub finds issues in hours.
 
 See [rhub documentation][^rhub].  
 
 ### Day 22: S3, S4, and S7 Object Systems 🎯
 
-R has three object systems, each with different strengths. 
+R has three object systems, each with different strengths.
 Choose based on your needs, not trends.
 
 Why use an object system?
@@ -835,7 +823,7 @@ print.my_class <- function(x, ...) {
 }
 ```
 
-95% of CRAN packages use S3. 
+95% of CRAN packages use S3.
 Easy, flexible, good enough for most cases.
 
 **S4 - Strict & Validated:**
@@ -847,7 +835,7 @@ setClass("MyClass",
 )
 ```
 
-For complex class hierarchies and strict validation. 
+For complex class hierarchies and strict validation.
 Bioconductor standard.
 
 **S7 - Modern & Intuitive:**
@@ -862,14 +850,13 @@ Person <- new_class("Person",
 )
 ```
 
-Combines S3's simplicity with S4's features. 
+Combines S3's simplicity with S4's features.
 Somewhat experimental (though ggplot2 uses it internally now, so maybe its nice and stable now?), very promising.
 
-**Recommendation:**
-Most packages should use S3. 
-Need strict validation? 
-Choose S4. 
-Want modern OOP? 
+**Recommendation:** Most packages should use S3.
+Need strict validation?
+Choose S4.
+Want modern OOP?
 Try S7.
 
 See [S7 documentation][^s7].  
@@ -877,7 +864,7 @@ See [S7 documentation][^s7].
 
 ### Day 23: `cli` - Beautiful Command Line Interfaces 💬
 
-Basic R messages are plain text with no structure. 
+Basic R messages are plain text with no structure.
 cli makes package output professional, informative, and user-friendly.
 
 **Semantic messages:**
@@ -904,9 +891,8 @@ for (file in files) {
 - `{.val value}` for values  
 - `{.file path}` for file paths  
 
-**Impact:** 
-cli transforms user experience. 
-Better error messages help users fix problems faster. 
+**Impact:** cli transforms user experience.
+Better error messages help users fix problems faster.
 Progress indicators reduce support questions.
 
 **Resources:** [cli.r-lib.org](https://cli.r-lib.org/)
@@ -914,7 +900,7 @@ Progress indicators reduce support questions.
 
 ### Day 24: `rlang` - Tidy Evaluation in Packages 🎪
 
-Users love writing `filter(data, age > 30)` instead of `filter(data, "age > 30")`. 
+Users love writing `filter(data, age > 30)` instead of `filter(data, "age > 30")`.
 Making this safe in packages requires tidy evaluation.
 
 **The embrace operator:**
@@ -935,7 +921,7 @@ my_summarise <- function(data, ...) {
 }
 ```
 
-**When to use it:** Building dplyr-like interfaces, working with column names as bare names, accepting multiple expressions. 
+**When to use it:** Building dplyr-like interfaces, working with column names as bare names, accepting multiple expressions.
 For simple functions, standard evaluation is fine.
 
 See [rlang documentation][^rlang].  
@@ -980,7 +966,7 @@ usethis::use_cran_comments()
 devtools::submit_cran()
 ```
 
-**After acceptance:** Monitor CRAN check results, fix issues promptly, maintain your package responsibly. 
+**After acceptance:** Monitor CRAN check results, fix issues promptly, maintain your package responsibly.
 You're now part of the R ecosystem!
 
 **Alternate submission options:**
@@ -999,7 +985,7 @@ Over these 25 days, we've covered the complete modern R package development work
 - **Week 3** dove into testing and quality—comprehensive testing strategies, code quality tools, and performance benchmarking  
 - **Week 4** tackled advanced features—multi-platform testing, object systems, user interfaces, and CRAN submission  
 
-The tools and techniques presented here represent tooling and workflows I personally use (or strive to use) in my own package development. 
+The tools and techniques presented here represent tooling and workflows I personally use (or strive to use) in my own package development.
 They will help you create packages that are:
 
 - **Robust:** Well-tested with comprehensive test suites

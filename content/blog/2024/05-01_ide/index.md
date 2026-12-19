@@ -1,27 +1,24 @@
 ---
 doi: 10.5281/zenodo.13273562
 title: The IDEs I use
-author: Dr. Mowinckel
 date: '2024-05-01'
-categories: []
 tags:
   - R
-  - programming
   - IDE
   - RStudio
-  - VScode
 slug: "ide"
-image: feature.jpeg
-image_alt: A minimalist abstract image representing IDEs, with interconnected nodes symbolizing different programming environments.
+image:
+  path: feature.jpeg
+  alt: A minimalist abstract image representing IDEs, with interconnected nodes symbolizing different programming environments.
 summary: Explore my programming IDE journey, from MATLAB and gedit to RStudio and VSCode. Learn about the strengths of each IDE for different languages and tasks, and why I switch between RStudio and VSCode depending on the project. Insights on optimizing your coding environment for efficiency and productivity.
-seo: Discover the best programming IDE for your needs. Compare MATLAB, gedit, vi, RStudio, and VSCode, and learn when to use each for different languages and tasks.
+description: Discover the best programming IDE for your needs. Compare MATLAB, gedit, vi, RStudio, and VSCode, and learn when to use each for different languages and tasks.
 ---
-
-## My previous experience with programming IDEs
 
 I thought it would be nice to start this post with a little history of my experience with IDEs.
 Which, to be honest, is not that long, but I have used a few different ones.
 I've probably tried several more that I can't even remember much of, but these are the ones that have stuck with me.
+
+## My previous experience with programming IDEs
 
 ### MATLAB
 
@@ -84,7 +81,7 @@ It was easy enough to navigate and had all the components I needed.
 Workspace, console, script editor, file browser, command history, and windows to view graphics, and more.
 I could re-arrange windows to how I'd like them (mostly), and I could customize the appearance to my liking, and since its open source there are also addins people make that can be very useful.
 
-![](rstudio.png)
+![RStudio with this post's index.md in the source pane, the R console top right showing a custom startup message, and the Files pane bottom right.](rstudio.png)
 
 RStudio is still my go-to IDE, and I use it for most of my R coding.
 In particular, it is completely unbeaten when it comes to working on an R-package.
@@ -121,7 +118,7 @@ The file browser is excellent, and it's git integration is one of the main reaso
 It highlights what is changed, if its edited, deleted, added, conflicting etc.
 Its so excellent and intuitive.
 
-![](vscode.png)
+![VS Code with this post's index.md in the editor, the file explorer on the left and a terminal below printing a FreeSurfer environment setup message.](vscode.png)
 
 -   A script editor
 -   A console
@@ -168,7 +165,7 @@ The fact that it happens in the same place, makes it much simpler and intuitive 
 
 Since RStudio does not show the file tree, I often find myself using the terminal to navigate between files and folders.
 While I like the terminal, I find it to be a bit cumbersome to use for this purpose.
-There is also a specific git pane in RStudio, but I've never liked how it worked. 
+There is also a specific git pane in RStudio, but I've never liked how it worked.
 I much prefer git in the terminal than RStudio's git pane.
 
 ## When do I use which and why

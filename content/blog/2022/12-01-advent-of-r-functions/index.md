@@ -1,30 +1,29 @@
 ---
 doi: 10.5281/zenodo.13273527
 title: Advent of R Functions
-author: Dr. Mowinckel
 date: '2022-12-01'
-categories: []
 tags:
-  - Advent calendar
+  - advent calendar
   - R
-  - R functions 2022
-image: 'featured.jpg'
+image:
+  path: 'featured.jpg'
+  alt: "A small spruce tree wrapped in brown paper beside a brass bowl holding four purple candles and a glittery gold star, on a dark blue cloth."
 toc: true
 slug: "advent-of-r-functions"
 aliases:
   - '/blog/2022-12-01-advent-of-r-functions'
 summary: Explore 15 essential pieces of R code to streamline your data analysis and visualization workflow. From creating directories and handling files to customizing ggplot and working with logit scales, these snippets can help you enhance your programming efficiency and maintain cleaner scripts.
-seo: Boost your R programming efficiency with 15 essential code snippets. Learn to handle files, customize ggplot, and more.
+description: Boost your R programming efficiency with 15 essential code snippets. Learn to handle files, customize ggplot, and more.
 ---
 
 
 
 It is advent!
-And we all know by now how much I LOVE advent and Christmas. 
+And we all know by now how much I LOVE advent and Christmas.
 Keeping true to who I am and that I finally have some extra energy for things like this, this advent brings you a series of 24 pieces of code I often use in my work, and that I hope can be of interest and help to you.
 
 ## 1<sup>st</sup> of December - Creating a directory
-I often find myself doing quite some file handling in my work, often leading to many of the same things happening over and over in slightly different contexts. 
+I often find myself doing quite some file handling in my work, often leading to many of the same things happening over and over in slightly different contexts.
 If you try to create files in a directory that does not exists, R will throw an error
 
 
@@ -42,7 +41,7 @@ write.table(penguins, "new_folder/penguins.csv")
 ## Error in file(file, ifelse(append, "a", "w")): cannot open the connection
 ```
 
-So, I very often have this piece of code in any file-writing function I make to create the folder. 
+So, I very often have this piece of code in any file-writing function I make to create the folder.
 But R will also throw annoying warnings if the folder already exists, which I also don't like.
 
 
@@ -89,13 +88,13 @@ Hope it will help you get your scripts tidier!
 I'll continue in the same line as the first day, with working with the file system.
 I've shown how I create a utility function to create new directories if they don't exist, and now we want to write files to them!
 
-I'll continue using base-R, as for this first part of the calendar, I am emulating work I do on our offline server where I often struggle with getting dependencies installed in stable ways. 
+I'll continue using base-R, as for this first part of the calendar, I am emulating work I do on our offline server where I often struggle with getting dependencies installed in stable ways.
 
 We have our lovely penguins data set, and I want to save one file per penguin species in the data.table.
 That is, I want to split the data.frame into three data.frames each containing only the data from a single penguin species.
-Then I want to save each of those to file. 
+Then I want to save each of those to file.
 
-First we need to split the data set. 
+First we need to split the data set.
 Usually, when not on the server, I'd do some {dplyr} `nest_by` magic, but I cannot in this case.
 So we need to deal with what we have.
 Neatly, base-R has the `split` function, which does exactly what I want.
@@ -158,13 +157,13 @@ penguins |>
 ## # … with 114 more rows, and abbreviated variable names ¹​flipper_length_mm,
 ## #   ²​body_mass_g
 ```
-Out comes three data.frames with each data set in them, preserved in a list. 
+Out comes three data.frames with each data set in them, preserved in a list.
 Awesome!
 
-Then, I need to save them to files. 
+Then, I need to save them to files.
 I will use `lapply` (list apply) to loop through the list, and save each file.
 I send each data set into the lapply function, giving them the placeholder name `x`.
-So, `x` will be one data.frame. 
+So, `x` will be one data.frame.
 Then I write the csv to file, using the species name.
 
 
@@ -195,8 +194,8 @@ list.files(".", "csv")
 ## [1] "Adelie.csv"    "Chinstrap.csv" "csvs"          "Gentoo.csv"
 ```
 
-Ok. so the files are there, but I am not super happy with this. 
-I don't like capitalisation in my file names, and they are not in a folder. 
+Ok. so the files are there, but I am not super happy with this.
+I don't like capitalisation in my file names, and they are not in a folder.
 I also cannot easily change the grouping factor, if I for instance wanted to save by island or sex in stead.
 To do that, I'll construct a function that will do my work for me in a standardised way.
 It's going to be quite a doozy, but its such a convenient thing for me!
@@ -275,12 +274,12 @@ list.files("csvs", recursive = TRUE)
 ```
 
 
-See? 
-Now we have everything I wanted. 
+See?
+Now we have everything I wanted.
 The files are all in neatly ordered folders, named neatly, and it just makes my organisatory heart happy!
 Admittedly, it is kind of a large function, but it is also very convenient for quite some stuff I do.
-For instance, while I regularly run analyses on complete datasets, some times I need to get some things done in subgroups of the data to inspect possible origins of effects that can be hard when I look at the entire data as a whole. 
-And many of the analyses I run are heavy computing, so I need to prepare files to send analyses to a computing cluster. 
+For instance, while I regularly run analyses on complete datasets, some times I need to get some things done in subgroups of the data to inspect possible origins of effects that can be hard when I look at the entire data as a whole.
+And many of the analyses I run are heavy computing, so I need to prepare files to send analyses to a computing cluster.
 
 This tidbit of code is nice to have to create these datafiles I need.
 
@@ -289,7 +288,7 @@ This tidbit of code is nice to have to create these datafiles I need.
 Now that we have managed to create lots of files, based on data groupings, let us also see how we can read them in efficiently.
 I've made so many absolutely horrid pipelines to do this, before I figured out this way of doing it.
 
-The pre-requisites for this is that all the files you are reading in all have the same columns, if they don't, the last bit will fail. 
+The pre-requisites for this is that all the files you are reading in all have the same columns, if they don't, the last bit will fail.
 
 
 
@@ -306,7 +305,7 @@ list.files("csvs/species", "csv$", full.names = TRUE)
 ```
 
 We have three files, and we want to read the all in, at once and get them into a list.
-We've worked with `lapply()` before, and we will again here. 
+We've worked with `lapply()` before, and we will again here.
 We will use the list of file paths in lapply, and run the `read.csv` function on them all.
 This should give us a list of three data sets.
 
@@ -377,9 +376,10 @@ do.call(rbind, data_list)
 ```
 
 And now we have our data frame with 344 rows back!
-But! Usually, I would want to know _which file each row comes from_.
+But!
+Usually, I would want to know _which file each row comes from_.
 In the penguins data here, that is not a huge issue, as the species column basically already tells us that.
-But there might be lots of other reasons you'd like to know, for instance for debugging the original data (in case there are suspicious entries), or because the source file information is not inherent in the data. 
+But there might be lots of other reasons you'd like to know, for instance for debugging the original data (in case there are suspicious entries), or because the source file information is not inherent in the data.
 To do that, we need a little custom function.
 
 
@@ -418,7 +418,7 @@ Like, we can our selves define which `read` function to use, in case the data ha
 
 ## 4<sup>th</sup> of December - fixing column names
 I love the [janitor](https://cran.r-project.org/web/packages/janitor/vignettes/janitor.html) package.
-It has some cleaning functions for data that just make my world so much easier. 
+It has some cleaning functions for data that just make my world so much easier.
 And while janitor's dependencies are small enough that I can often get it when I need, I still have install issues in certain cases.
 In those cases, I need to do some simple steps to improve my data dealings.
 
@@ -497,11 +497,11 @@ test_df
 ```
 
 Ok, we get pretty close to what I was after.
-camelCase turned into snake_case, all lower case, and weird punctuations removed. 
+camelCase turned into snake_case, all lower case, and weird punctuations removed.
 We also manage to name columns without names.
 What we miss is that the `á` in "ábc@!*" is removed.
 This is because my regular expression is interpreting as a weird special character to remove.
-To replace it with an `a` I'd need to get a library that would know how to translate it, and I don't/can't do that. 
+To replace it with an `a` I'd need to get a library that would know how to translate it, and I don't/can't do that.
 So, I'll have to deal with that manually.
 
 ## 5<sup>th</sup> of December - removing empty columns
@@ -551,7 +551,7 @@ test_df
 ## 5       <NA> <NA>            <NA>         <NA>
 ```
 
-With this function we first apply across the columns (apply dimension 2) and check if all values are `NA`. 
+With this function we first apply across the columns (apply dimension 2) and check if all values are `NA`.
 If they are, we make sure we don't return a data.frame with those columns.
 The function is neither long nor particularly complicated (though `apply` does take a little time to get the hang of), and its super quick!
 
@@ -643,9 +643,9 @@ na_rm_row(test_df,
 ## 2    elleven  011           FALSE         <NA>
 ## 3      Henry  001            <NA>           20
 ```
-So this function is a little busy. 
-Hopefully the code comments help understanding of what is going on. 
-I've added to option to either name columns you want to check for `NA`s in, _or_ columns you want **excluded** from that check. 
+So this function is a little busy.
+Hopefully the code comments help understanding of what is going on.
+I've added to option to either name columns you want to check for `NA`s in, _or_ columns you want **excluded** from that check.
 This way, we can hopefully make it work in any of the circumstances we meet.
 
 ## 8<sup>th</sup> of December - File extension changes
@@ -740,7 +740,7 @@ csv2tsv(dt_list[[1]], files[1])
 ```
 ## Saving to:  csvs/species/adelie.tsv
 ```
-That seems to work. 
+That seems to work.
 We first remote the file extension, then add our own `.tsv` to it.
 Then we use the base-R table writing function, specifying exactly the format we want to save in.
 I prefer not quoting strings when I'm working with tab-separated files, since people in general do not enter tabs in character vectors, so its not needed and the file content looks cleaner.
@@ -799,7 +799,7 @@ mapply(
 ```
 
 That seemed to work, and if we look into the species folder, we can see they are all there.
-csv, and tsv next to each other. 
+csv, and tsv next to each other.
 
 
 ```r
@@ -820,10 +820,10 @@ If I have done cleaning and changed the file content in some way, I would make a
 ## 9<sup>th</sup> of December - System commands from R
 
 I work in neuroimaging.
-While most of my work now is concentrated around tabular data and software engineering, I still deal with situations where I need to call a system program from the command line, to do some _stuff_. 
-Many times, I want to do _some stuff_ and capture the result of that _stuff_ in R. 
+While most of my work now is concentrated around tabular data and software engineering, I still deal with situations where I need to call a system program from the command line, to do some _stuff_.
+Many times, I want to do _some stuff_ and capture the result of that _stuff_ in R.
 This is not always easy, depending on the complexity of what you are doing.
-I'll have a small fairly "easy" example, using a command line tool that should be available to most, to just show the example. 
+I'll have a small fairly "easy" example, using a command line tool that should be available to most, to just show the example.
 
 I'll use the command `head` to get the first `n` rows of a dataset, default is 10 rows, if we give no extra argument.
 
@@ -872,7 +872,7 @@ data
 ## [5] "Adelie\tTorgersen\tNA\tNA\tNA\tNA\tNA\t2007"
 ```
 
-The data is now stored as a string vector with 15 elements. 
+The data is now stored as a string vector with 15 elements.
 We'll need to work with it to get it into the shape we want.
 
 
@@ -950,12 +950,14 @@ read_custom("tail", list("-n 5", "csvs/species/adelie.tsv"))
 ##  [ reached 'max' / getOption("max.print") -- omitted 1 rows ]
 ```
 
-Convoluted? Yes.
-Fun? Yes :) 
+Convoluted?
+Yes.
+Fun?
+Yes :)
 
 ## 10<sup>th</sup> of December - Function calling it self
 
-Once upon a time, I made a function where I needed the function behaviour inside the function it self. 
+Once upon a time, I made a function where I needed the function behaviour inside the function it self.
 It sounds weird, I know!
 But I was trying to get the dependency tree of packages, and I needed to get all of the dependencies and have my own function not rely on anything but base-R.
 
@@ -1030,15 +1032,16 @@ sapply(mock, collapse_strings)
 This function calls it self, if the vector provided is a list.
 This way, we know it wont be recursing into oblivion, but just if it is a list.
 I also added a check if the vector was not a character, as a collapse only makes sense for string vectors.
-Now we have a tidy function that recursively collapses string vectors. 
+Now we have a tidy function that recursively collapses string vectors.
 
 ## 11<sup>th</sup> of December - Empty strings to `NA`
 
 I fairly often come across data that is not particularly clean.
 At least in terms of interfacing with the data through a computer, and let's face it, that's what we all mostly do :P
 
-Often, data come in as strings when they should not, or I choose to read them in as strings to preserve data I might loose when turned into something else. 
-But that can also lead to some quite frustrating consequences I need to deal with, like empty cells `""` or NA cells read as `"NA"`. Le Sigh. 
+Often, data come in as strings when they should not, or I choose to read them in as strings to preserve data I might loose when turned into something else.
+But that can also lead to some quite frustrating consequences I need to deal with, like empty cells `""` or NA cells read as `"NA"`.
+Le Sigh.
 
 I have a little convenience function to deal with this situation exactly.
 
@@ -1059,7 +1062,7 @@ c("", "Merry", "Christmas", "NA", "NULL", "!") |>
 ## [1] NA          "Merry"     "Christmas" NA          NA          "!"
 ```
 
-This is my little catch all for weird string data that I know should be `NA`. 
+This is my little catch all for weird string data that I know should be `NA`.
 After this, the remaining tedious cleaning begins, but this first step is something I use quite often to help myself.
 
 
@@ -1083,7 +1086,7 @@ thousand(c(10000, 3000, 200, 320485))
 ## [1] "10 000"  "3 000"   "200"     "320 485"
 ```
 
-This is great for plots, but also for in-line numbers, like 102 937! 
+This is great for plots, but also for in-line numbers, like 102 937!
 
 
 ## 13<sup>th</sup> of December - bar chart convenience
@@ -1145,28 +1148,28 @@ ggbar <- function(data, grouping){
 ggbar(penguins, sex)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-1.png" alt="Bar chart of penguin counts by sex with percentage labels: about 48 percent female, 49 percent male and 3 percent missing" width="672" />
 
 ```r
 ggbar(penguins, species)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-2.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-2.png" alt="Bar chart of penguin counts by species with percentage labels: Adelie 44 percent, Chinstrap 20 percent, Gentoo 36 percent" width="672" />
 
 ```r
 ggbar(penguins, island)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-3.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-40-3.png" alt="Bar chart of penguin counts by island with percentage labels: Biscoe 49 percent, Dream 36 percent, Torgersen 15 percent" width="672" />
 
-I like this a lot. It saves me a lot of copy and paste and makes everything look neat.
+I like this a lot.
+It saves me a lot of copy and paste and makes everything look neat.
 
 ## 14<sup>th</sup> of December - wrapping plots in lists
 
 Yesterday's function can be used even further!
 Some times, it would be convenient to make subplots easily, and wrap them all together.
-We can do this with yesterday's function, 
-by adding another layer of complexity!
+We can do this with yesterday's function, by adding another layer of complexity!
 
 
 ```r
@@ -1192,13 +1195,13 @@ ggbar_wrap <- function(data, wrap, grouping){
 ggbar_wrap(penguins, species, sex)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-1.png" alt="Three bar charts side by side, one per penguin species, each showing counts by sex with percentage labels" width="672" />
 
 ```r
 ggbar_wrap(penguins, species, island)  
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-2.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-41-2.png" alt="Three bar charts side by side, one per penguin species, each showing counts by island; Chinstrap only on Dream and Gentoo only on Biscoe" width="672" />
 
 Now we can create lots of different constellations of plots!
 
@@ -1224,4 +1227,5 @@ logit2prob(c(0.5, 0.3, 1.5))
 ## [1] 0.6224593 0.5744425 0.8175745
 ```
 
-So, there it is. It helps me at least!!
+So, there it is.
+It helps me at least!!
