@@ -125,7 +125,7 @@ So I decided to stick to tech stuff.
   <img src="https://img.shields.io/badge/Netflix-E50914?style=for-the-badge&logo=netflix&logoColor=white" alt="Netflix badge" />
   <img src="https://img.shields.io/badge/Steam-000000?style=for-the-badge&logo=steam&logoColor=white" alt="Steam badge" />
   <img src="https://img.shields.io/badge/Spotify-1ED760?&style=for-the-badge&logo=spotify&logoColor=white" alt="Spotify badge" />
-  <img src="https://camo.githubusercontent.com/0ff8e3b5f017aed3d006a903cb50b7d7d6fd1fa6bf8e1c020270c6c7c76d0870/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4170706c652b545626636f6c6f723d303030303030266c6f676f3d4170706c652b5456266c6f676f436f6c6f723d464646464646266c6162656c3d" alt="Apple TV badge" />
+  <img src="https://img.shields.io/static/v1?style=for-the-badge&message=Apple+TV&color=000000&logo=Apple+TV&logoColor=FFFFFF&label=" alt="Apple TV badge" />
 </p>
 
 But I really would love to add badges for carpentry, ballet, gardening, and cooking.
