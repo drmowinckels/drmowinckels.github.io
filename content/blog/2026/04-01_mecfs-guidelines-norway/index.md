@@ -1,27 +1,19 @@
 ---
 doi: 10.5281/zenodo.19369483
 title: Norway's New ME/CFS Guidelines Got It Backwards
-format:
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
-author: Dr. Mowinckel
+format: hugo-md
 date: '2026-04-01'
 tags:
-  - me/cfs
-  - long covid
-  - science
-  - norway
+  - mecfs
+  - longcovid
 slug: mecfs-guidelines-norway
-image: index.markdown_strict_files/figure-markdown_strict/fig-eckey-treatments-1.png
-image_alt: >-
-  A lollipop chart showing patient-reported treatment outcomes in ME/CFS and
-  Long COVID. Pacing has the highest net assessment score at +75.2, while graded
-  exercise therapy has the lowest at -72.2.
-seo: >-
-  Norway's draft ME/CFS guidelines recommend graded activity over pacing,
-  contradicting NICE 2021 and the biomedical evidence. Here's why that matters
-  and what my consultation response says.
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/fig-eckey-treatments-1.png
+  alt: >-
+    A lollipop chart showing patient-reported treatment outcomes in ME/CFS and
+    Long COVID. Pacing has the highest net assessment score at +75.2, while graded
+    exercise therapy has the lowest at -72.2.
+description: "Norway's draft ME/CFS guidelines recommend graded activity over pacing, contradicting NICE 2021 and the biomedical evidence. Why that matters."
 summary: >
   The Norwegian Directorate of Health published draft guidelines for ME/CFS that
   recommend graded activity over pacing — the opposite of what NICE 2021
@@ -40,7 +32,7 @@ Because these guidelines, if implemented as drafted, risk real harm to patients.
 
 I'll be honest with you: this is personal.
 I've been on sick leave since January 2024 with post-COVID condition.
-I've [written about that year](../../../../blog/2025/the-difficult-year) and [tracked my symptoms with data](../../../../blog/2025/visible) on this blog before.
+I've [written about that year](/blog/2025/the-difficult-year) and [tracked my symptoms with data](/blog/2025/visible) on this blog before.
 My wife lives with ME/CFS.
 I know this illness from both sides, as patient and as caretaker, and what I see in these guidelines worries me deeply.
 
@@ -115,7 +107,9 @@ No immunology, no metabolomics, no exercise physiology, no muscle biopsy studies
 The evidence base is drawn exclusively from the cognitive-behavioural research tradition.
 
 {{< callout type="important" title="Zero biomedical references" >}}
-A national guideline for a neurological disease cites no immunology, no metabolomics, no exercise physiology, and no muscle biopsy studies. The entire evidence base comes from the cognitive-behavioural research tradition. Norwegian-produced research on ME/CFS, from the Fluge/Mella group at Haukeland, is also absent.
+A national guideline for a neurological disease cites no immunology, no metabolomics, no exercise physiology, and no muscle biopsy studies.
+The entire evidence base comes from the cognitive-behavioural research tradition.
+Norwegian-produced research on ME/CFS, from the Fluge/Mella group at Haukeland, is also absent.
 {{< /callout >}}
 
 This is a striking omission when you consider what's been published:
@@ -133,11 +127,15 @@ Yet the Norwegian guideline moves in the opposite direction.
 {{< callout type="warning" title="Focus less on PEM" >}}
 The guideline states: *"Erfaringer viser at kognitive teknikker kan være en hjelp i å fokusere mindre på PEM og andre symptomer"* (Experiences show that cognitive techniques can help focus less on PEM and other symptoms).
 
-PEM is an objective physiological response documented through muscle biopsies and exercise testing. Telling patients to "focus less" on PEM is like telling a diabetic to pay less attention to their blood glucose. The measurement reflects a real physiological state, and ignoring it makes the underlying process worse.
+PEM is an objective physiological response documented through muscle biopsies and exercise testing.
+Telling patients to "focus less" on PEM is like telling a diabetic to pay less attention to their blood glucose.
+The measurement reflects a real physiological state, and ignoring it makes the underlying process worse.
 {{< /callout >}}
 
 {{< callout type="warning" title="Belief in recovery as medical advice" >}}
-The guideline includes an unreferenced claim that patients who recovered describe believing in recovery as "absolutely essential." This is included in the professional rationale for the activity recommendation. It implicitly places blame on patients who remain ill and is incompatible with biomedical understanding of the disease.
+The guideline includes an unreferenced claim that patients who recovered describe believing in recovery as "absolutely essential."
+This is included in the professional rationale for the activity recommendation.
+It implicitly places blame on patients who remain ill and is incompatible with biomedical understanding of the disease.
 {{< /callout >}}
 
 The guidelines also contain no discussion of harm from any recommended intervention.
@@ -145,7 +143,10 @@ And they use "bør" (should), a strong normative recommendation, for interventio
 That's not how GRADE methodology works.
 
 {{< callout type="important" title="Strong recommendations on weak evidence" >}}
-The guideline's own GRADE assessments show LOW to VERY LOW confidence in the evidence for CBT and graded activity. Yet it uses "bør" (should), a strong normative recommendation where benefits should clearly outweigh harms. GRADE methodology says low-confidence evidence should produce conditional recommendations ("kan"/may), not strong ones. And there is no discussion of harms at all.
+The guideline's own GRADE assessments show LOW to VERY LOW confidence in the evidence for CBT and graded activity.
+Yet it uses "bør" (should), a strong normative recommendation where benefits should clearly outweigh harms.
+GRADE methodology says low-confidence evidence should produce conditional recommendations ("kan"/may), not strong ones.
+And there is no discussion of harms at all.
 {{< /callout >}}
 
 ## How did it end up like this?
@@ -227,7 +228,7 @@ But every single time I exceed my capacity, a trip to the post office, a vet vis
 This is not deconditioning.
 It is not a lack of belief in recovery.
 It is a physiological response I can measure in my heart rate data.
-I've [explored this data in depth](../../../../blog/2025/visible-pca) using PCA and clustering analysis of my symptom tracking, and the patterns are clear.
+I've [explored this data in depth](/blog/2025/visible-pca) using PCA and clustering analysis of my symptom tracking, and the patterns are clear.
 
 The guidelines recommend the opposite of what helped me.
 

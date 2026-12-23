@@ -4,20 +4,19 @@ editor_options:
     wrap: sentence
 title: "Decoding OAuth2 M2M with httr2: Client Setup & API Testing"
 format: hugo-md
-author: Dr. Mowinckel
 date: "2025-07-01"
-categories: []
 tags:
   - R
   - API
 slug: httr2_client
-image: httr2_cassette.png
-image_alt: >
-  A stylized graphic featuring the white 'httr2' text in the foreground. Behind
-  and slightly above it, a colorful, retro-style audio cassette tape is depicted
-  with vibrant pink, blue, and teal accents. A small, pink mockingbird is
-  perched on the upper left edge of the cassette tape. The background is a solid
-  dark purple.
+image:
+  path: httr2_cassette.png
+  alt: >
+    A stylized graphic featuring the white 'httr2' text in the foreground. Behind
+    and slightly above it, a colorful, retro-style audio cassette tape is depicted
+    with vibrant pink, blue, and teal accents. A small, pink mockingbird is
+    perched on the upper left edge of the cassette tape. The background is a solid
+    dark purple.
 summary: >
   This post details the process of setting up an OAuth2 Machine-to-Machine (M2M)
   client using the httr2 package in R. 
@@ -25,7 +24,7 @@ summary: >
   handling authentication flows, and comprehensively testing API calls using the
   vcr package for request recording and testthat for mocking functions to ensure
   robust and reliable package development.
-seo: >-
+description: >-
   Setting up httr2 OAuth2 M2M client in R, with testing using vcr and mocking mocking.
 ---
 
@@ -180,8 +179,7 @@ Neat!
 
 But I'm still not seeing a client?
 The code works, I get a token, but then I'd need to do the whole caching etc myself, and that's not a great option.
-if (!nzchar(client_id) \|\| !nzchar(client_secret)) {
-I need a client.
+if (!nzchar(client_id) \|\| !nzchar(client_secret)) { I need a client.
 
 You will notice in my setup I also added an argument to name the client, a good practice that helps service providers identify which client ran specific commands in their logs.
 Since I'm not expecting my users to directly call the client function, I will call it in the background for them, I'm not gonna add looking for the credentials to this function.

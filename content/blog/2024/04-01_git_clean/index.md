@@ -2,19 +2,19 @@
 doi: 10.5281/zenodo.13274237
 doi2: 10.5281/zenodo.13273843
 title: Too much git cleaning
-author: Dr. Mowinckel
 date: '2024-04-01'
-image: 'confused-kitten.png'
+image:
+  path: 'confused-kitten.png'
+  alt: "Scribbly drawing of a wide-eyed, fuzzy blue creature with curly antennae and a question mark floating beside its head."
 tags:
   - git
-  - fail
-  - rstudio
-  - r
+  - RStudio
+  - R
 slug: "git-clean-woes"
 aliases:
   - '/blog/2024/2024/git-clean-woes/'
 summary: Learn how to handle git mistakes and recover lost work with simple solutions. Explore commands like `git clean` and `git reset`, and discover how to undo mistakes using `ctrl + z` in RStudio. Gain confidence in your git journey with tips from experienced developers and helpful resources.
-seo: Recover from git mistakes and learn to undo lost work in RStudio. Tips and resources for git commands like `git clean` and `git reset`.
+description: Recover from git mistakes and learn to undo lost work in RStudio. Tips and resources for git commands like git clean and git reset.
 ---
 
 
@@ -28,7 +28,7 @@ What all these do, is enable me to go back in time and start over.
 The other two help more if you haven't committed yet, but have made changes that you want to get rid of.
 
 I have found that the more I use these commands, the more I get used to them.
-But that doesn't mean that I actually do them correctly. 
+But that doesn't mean that I actually do them correctly.
 I have had my fair share of mistakes, where I have lost work that I didn't want to lose.
 I had one when preparing my [previous post](/blog/2024/freesurfer-lmm-r/)!
 
@@ -37,13 +37,14 @@ I decided I wanted to ditch the changes, and go back to what I had before.
 
 `git clean -f`
 
-`git clean -f` removes any untracked files, poof, gone are they. 
+`git clean -f` removes any untracked files, poof, gone are they.
 And one of the main things I had done was rename and create new files and re-arrange my code.
-So, that quickly deleted all of that work. 
+So, that quickly deleted all of that work.
 Which I kind of wanted, it just went further back in time than I expected.
 
-To my horror... I had forgotten to commit the changes I wanted to keep.
-The majority of the good things I had done, went away with the stuff I didn't like. 
+To my horror...
+I had forgotten to commit the changes I wanted to keep.
+The majority of the good things I had done, went away with the stuff I didn't like.
 I felt... defeated.
 
 I had to start over, and redo the work I had done.

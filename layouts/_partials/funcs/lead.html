@@ -1,0 +1,7 @@
+{{/*
+  The theme's dek, minus `description` on blog posts: there it is the search
+  and share-card text, and the post card keeps its trimmed `summary` instead.
+*/}}
+{{- $out := "" -}}
+{{- with .Params.lead }}{{ $out = $.RenderString . }}{{ else }}{{ if not (and $.IsPage (eq $.Section "blog")) }}{{ with $.Description }}{{ $out = . }}{{ end }}{{ end }}{{ end -}}
+{{- return $out -}}

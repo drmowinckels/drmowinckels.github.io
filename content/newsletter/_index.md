@@ -1,13 +1,8 @@
 ---
 title: Newsletter
-weight: 2
-type: asis
-home: true
-home_title: false
+lead: A monthly note on R, neuroimaging, and what I have been building.
 ---
 
-<div class="uk-container uk-container-center">
-<center>
-<script async data-uid="f8d3131d6d" src="https://drmowinckels.ck.page/f8d3131d6d/index.js"></script>
-</center>
- </div>
+Once a month I send out a short note: new posts, package releases, talks, and whatever I have been tinkering with in between.
+
+{{< btn label="Subscribe to the newsletter" href="https://drmowinckels.kit.com/f8d3131d6d" variant="gilded" >}}

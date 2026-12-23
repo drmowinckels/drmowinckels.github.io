@@ -5,19 +5,17 @@ editor_options:
     wrap: sentence
 format: hugo-md
 title: Making your blog FAIR
-author: Dr. Mowinckel
 date: "2024-09-06"
-categories: []
 tags:
-  - r
-  - FAIR
-  - Zenodo
-  - DOI
+  - R
+  - open science
   - GitHub
 slug: fair-blog
-image: images/fair.png
+image:
+  path: images/fair.png
+  alt: "FAIR principles wheel in four coloured quadrants: Findable with a magnifying glass, Accessible with a person, Interoperable with gears and Reusable with recycling arrows."
 summary: Making your blog FAIR (Findable, Accessible, Interoperable, and Reusable) by archiving posts on Zenodo and adding DOIs. Learn how to use Hugo, GitHub actions, and the Zenodo API to ensure your content is preserved. Enhance your blog's visibility and reliability.
-seo: Make your blog FAIR by archiving posts on Zenodo and adding DOIs. Learn to use Hugo, GitHub actions, and the Zenodo API for content preservation.
+description: Make your blog FAIR by archiving posts on Zenodo and adding DOIs. Learn to use Hugo, GitHub actions, and the Zenodo API for content preservation.
 ---
 
 _This post was featured on the [R Weekly highlights podcast](https://serve.podhome.fm/episodepage/r-weekly-highlights/issue-2024-w37-highlights) hosted by Eric Nantz and Mike Thomas._
@@ -55,7 +53,7 @@ The run-down of my approach is
 - **Hugo** website (hosted via **GitHub** pages), that allows me to write Markdown posts and creates an RSS feed.
 - Run GitHub action that registeres a new post to Zenodo using the Zenodo API, and also adds this DOI to the markdown frontmatter.
 
-![](images/pipeline.png)
+![Pipeline diagram: a Markdown logo linked to GitHub, which in turn feeds both Hugo and Zenodo.](images/pipeline.png)
 
 There are some reasons my approach ended up differently than Heidi's.
 Firstly, since I primarily use GitHub, it made sense staying there.
@@ -107,7 +105,7 @@ posts <- list.files(
 ```
 
 The most difficult part here is the pattern matching.
-This is something called [regular expression](https://omni.wikiwand.com/en/articles/Regular_expression) (regexp for short) and can be really tricky.
+This is something called [regular expression](https://en.wikipedia.org/wiki/Regular_expression) (regexp for short) and can be really tricky.
 In this case, I'm looking for files inside directories that are called `index.md` and nothing else.
 I also have some files called `_index.md` (its a Hugo section file), and these are not blogposts for archiving.
 But the regexp is specific enough here that those files will not be listed.
@@ -367,8 +365,7 @@ render_status
 
     [1] TRUE
 
-The pdf is rendering and returning `TRUE`,
-so, my `tryCatch` is doing exactly what I want.
+The pdf is rendering and returning `TRUE`, so, my `tryCatch` is doing exactly what I want.
 This is important when we create a full pipeline, so that we can abort the process if the pdf is not being generated.
 
 Now that all the meta-data and the content pdf we need to initiate an archive is ready in our list, we need to start talking to Zenodo.
@@ -404,8 +401,7 @@ There are (usually) three main parts of most queries to API's,
 3.  something we sent to the API (the body)
 
 In {httr2} this process is done through a series of steps that we usually will pipe into each other like below.
-Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs,
-and then we add the Zenodo meta-data to the body of the request.
+Here we initiate a curl `request` to the Zenodo API, we add a `BEARER TOKEN` which is a common authentication step for APIs, and then we add the Zenodo meta-data to the body of the request.
 
 Once our request looks like we want to, we finish with `performing` the request.
 Notice how all these functions start with the `req_` prefix, indicating that these are functions to building a request.
@@ -611,7 +607,8 @@ Meaning we can delete the entire archive, because it has not been published yet.
 Once we publish though, we have a DOI, which is persistent and we can't take it back.
 Something I am painfullly aware of in that I have a post that was published twice under two different DOIs as I was working on the pipeline.
 
-I feel silly that happened, but now that it's done it's done. I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
+I feel silly that happened, but now that it's done it's done.
+I can't take it back, it's there for perpetuity... or until interwebs are no longer a thing.
 
 Ok, back to the process.
 We want to actually publish the results.

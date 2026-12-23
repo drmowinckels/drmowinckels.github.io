@@ -7,7 +7,11 @@ project:
     - "!renv/"
     - "!node_modules/"
 
-editor_options:
+# Quarto's schema wants `image` to be a string; the theme reads an image map
+# with path and alt. scripts/check_content.py checks post frontmatter instead.
+validate-yaml: false
+
+editor:
   markdown:
     wrap: sentence
 
@@ -15,6 +19,8 @@ format:
   hugo-md:
     filters:
       - figure-to-markdown.lua
+      - quarto
+      - root-links.lua
   pdf:
     pdf-engine: xelatex
     mainfont: "DejaVu Sans"

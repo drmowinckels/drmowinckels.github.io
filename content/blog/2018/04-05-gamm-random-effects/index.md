@@ -1,29 +1,38 @@
 ---
 doi: 10.5281/zenodo.13256615
 title: GAMM random effects
-author: DrMowinckels
 date: '2018-04-05'
 output:
   html_document:
     keep_md: yes
-tags: [R, GAMM]
-image: 'index_files/figure-html/unnamed-chunk-10-1.png'
+tags:
+  - R
+  - statistics
+series:
+  - GAMMs in R
+image:
+  path: 'index_files/figure-html/unnamed-chunk-10-1.png'
+  alt: "Four facets of spaghetti plots for predictors x0 to x3, each overlaid with the fits of three GAMMs b, b2 and b3, which almost completely overlap."
 slug: "gamm-random-effects"
 aliases:
   - '/blog/2018-04-05-gamm-random-effects'
 summary: Explore the use of Generalized Additive Mixed Models (GAMMs) with random effects using `mgcv` in R. This blog post covers the differences between specifying random effects in `mgcv` compared to other packages like `lme4` and walks through a detailed example with simulated data. Learn about `gamm` model output, interpreting random effects, and plot comparisons of different model specifications.
-seo: Learn to specify and interpret random effects in Generalized Additive Mixed Models (GAMMs) using `mgcv` in R. Detailed example with simulated data and model comparisons.
+description: "Specify and interpret random effects in Generalized Additive Mixed Models (GAMMs) using mgcv in R, with simulated data and model comparisons."
 ---
 
 
 
-I'm working a lot with Generalized Additive Mixed Models (GAMMs) lately, and so, it seems I will be doing a small series on them as we go now. After a little feedback, I did some small alterations to the last post, hopefully it is a little easier to follow, you can read it [here](blog/gamm-spaghetti-plots-in-r-with-ggplot/). 
+I'm working a lot with Generalized Additive Mixed Models (GAMMs) lately, and so, it seems I will be doing a small series on them as we go now.
+After a little feedback, I did some small alterations to the last post, hopefully it is a little easier to follow, you can read it [here](/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/).
 
 For this part I'd like to talk about random effects in `mgcv::gamm` as they are a little different from what I am used to from, for instance `lme4` or even a standard GAM.
 
-When I started with GAMMs, it was mainly adapting code used by my PI, and taking it somewhat for granted that the syntax was correct (and it is). But when I started really looking into the outputs, I started seeing some differences in the output from other mixed models I had run through [lme4](https://cran.r-project.org/web/packages/lme4/lme4.pdf) and even through Bayesian mixed models with [rstanarm](https://cran.r-project.org/web/packages/rstanarm/rstanarm.pdf).
+When I started with GAMMs, it was mainly adapting code used by my PI, and taking it somewhat for granted that the syntax was correct (and it is).
+But when I started really looking into the outputs, I started seeing some differences in the output from other mixed models I had run through [lme4](https://cran.r-project.org/web/packages/lme4/lme4.pdf) and even through Bayesian mixed models with [rstanarm](https://cran.r-project.org/web/packages/rstanarm/rstanarm.pdf).
 
-The random effects terms were specified differently. At first I thought this was mainly the fact that I was now using smoothing splines, which I was unfamiliar with running before. And it seemed intuitively weird to specify a factor as a random smoothing spline, which in my head would be a **slope** estimator, when I know the random effect I was after was participant intercepts.
+The random effects terms were specified differently.
+At first I thought this was mainly the fact that I was now using smoothing splines, which I was unfamiliar with running before.
+And it seemed intuitively weird to specify a factor as a random smoothing spline, which in my head would be a **slope** estimator, when I know the random effect I was after was participant intercepts.
 
 We'll continue using the example from the package
 
@@ -161,9 +170,11 @@ b$gam %>% summary()
 ##   Scale est. = 13.963    n = 400
 ```
 
-Notice how the random effects is specified as a separate argument in the function, as a list of two in this case `random=list(id=~1,fb=~1)`. The argument is given a named list, with the list names being the columns you want as random effects over, and the `~1` indicating you want estimated random intercepts over these columns.
+Notice how the random effects is specified as a separate argument in the function, as a list of two in this case `random=list(id=~1,fb=~1)`.
+The argument is given a named list, with the list names being the columns you want as random effects over, and the `~1` indicating you want estimated random intercepts over these columns.
 
-In comparison to other functions, I read this argument as being equivalent to `lme4`'s `(1|id)` and `nlme`'s `random = ~ 1 | id`. The output of such a model is also familiar to me, when looking at the lme part of the output (remember how `gamm()` outputs a list of two models, one `lme` and one `gam`).
+In comparison to other functions, I read this argument as being equivalent to `lme4`'s `(1|id)` and `nlme`'s `random = ~ 1 | id`.
+The output of such a model is also familiar to me, when looking at the lme part of the output (remember how `gamm()` outputs a list of two models, one `lme` and one `gam`).
 
 The summary does not contain particular information about the random effect, and you can grab the random effects coefficients with the `ranef` function, and clearly see each intercept estimated.
 
@@ -254,7 +265,10 @@ ranef(b$lme)
 ## 1/1/1/1/10/4   2.2350055
 ```
 
-So, this leads me to what my PI has been doing. In his code, the random effects are specified as smoothing spines through `mgcv`'s formula function `s()`. I'll not cover this function too much right now, you can see it in the formula we have already used, and it is a powerful smoothing spline function, where you can specify different types of splines. You can also specify that the spline is a random effect, by setting the argument `bs` to `"re"`. 
+So, this leads me to what my PI has been doing.
+In his code, the random effects are specified as smoothing spines through `mgcv`'s formula function `s()`.
+I'll not cover this function too much right now, you can see it in the formula we have already used, and it is a powerful smoothing spline function, where you can specify different types of splines.
+You can also specify that the spline is a random effect, by setting the argument `bs` to `"re"`.
 
 
 ```r
@@ -296,13 +310,21 @@ b2$gam %>% summary()
 ##   Scale est. = 16.399    n = 400
 ```
 
-Notice how we've now **not** used the `random` argument in the function, but set two splines over the random effects instead. Notice also that while p and F-values have changed, the effects are still very strong, and the adjusted R^2^ is also changed, but the conclusion would still be the same. I'm still working on understanding exactly _how_ these values change on a statistical basis, but I understand why.
+Notice how we've now **not** used the `random` argument in the function, but set two splines over the random effects instead.
+Notice also that while p and F-values have changed, the effects are still very strong, and the adjusted R^2^ is also changed, but the conclusion would still be the same.
+I'm still working on understanding exactly _how_ these values change on a statistical basis, but I understand why.
 
-See also how the model summary also includes the random effect splines in the summary of fixed effects! This tripped me up a little, but they are still not handled as fixed effects, they are random, but there **is** something different about the models.
+See also how the model summary also includes the random effect splines in the summary of fixed effects!
+This tripped me up a little, but they are still not handled as fixed effects, they are random, but there **is** something different about the models.
 
-and that is true. The first case uses a "standard" maximum likelihood function on the estimates, which makes it fast and powerfull. The second example introduces a penalized ridge function over the random effects, making it quite a conservative approach. Which you can see through the reduced F-values and increased p-values, and but also the increased correlation!
+and that is true.
+The first case uses a "standard" maximum likelihood function on the estimates, which makes it fast and powerfull.
+The second example introduces a penalized ridge function over the random effects, making it quite a conservative approach.
+Which you can see through the reduced F-values and increased p-values, and but also the increased correlation!
 
-I was still quite insecure about what I was looking at. There are things with this output that is different enough for me to be a little insecure about the approach being _correct_. Using `ranef` on this output, furhter made me a little anxious, it was so different than what I am used to.
+I was still quite insecure about what I was looking at.
+There are things with this output that is different enough for me to be a little insecure about the approach being _correct_.
+Using `ranef` on this output, furhter made me a little anxious, it was so different than what I am used to.
 
 
 ```r
@@ -345,11 +367,19 @@ ranef(b2$lme)
 ## 1/1/1/1/1/1 -1.281446e-06 3.505485e-06 -2.816875e-06 5.928355e-07
 ```
 
-Look at that, the random participant intercepts are seemingly gone! _Whaaaaaat?_ I've been looking into why, and the answer still eludes me a little. But I know the random effects are taken into account in the model, I know they are random because I specified them so, and I also can see a simple summary of the spline in the model summary. 
+Look at that, the random participant intercepts are seemingly gone!
+_Whaaaaaat?_
+I've been looking into why, and the answer still eludes me a little.
+But I know the random effects are taken into account in the model, I know they are random because I specified them so, and I also can see a simple summary of the spline in the model summary.
 
-This is not the first thing about the `gamm` output that is different from other models. We know it outputs a list of two models, a `gam` and an `lme` , and these two are given to provide something familiar to compare to `gamm` to. The splines are also quite different than what we would specify otherwise, like quadratic fits, and their output would naturally also be a little different.
+This is not the first thing about the `gamm` output that is different from other models.
+We know it outputs a list of two models, a `gam` and an `lme` , and these two are given to provide something familiar to compare to `gamm` to.
+The splines are also quite different than what we would specify otherwise, like quadratic fits, and their output would naturally also be a little different.
 
-and it hit me I was treating a subject identifier as a `double` rather than as a `factor`. Yikes! That was punishment for me not being observant enough about my data. The second model is in a way, estimating a smoothing spline along my ID as if it was a continuous numeric variable. 
+and it hit me I was treating a subject identifier as a `double` rather than as a `factor`.
+Yikes!
+That was punishment for me not being observant enough about my data.
+The second model is in a way, estimating a smoothing spline along my ID as if it was a continuous numeric variable.
 
 Let's make it a factor, and have a look-see at what happens then.
 
@@ -395,7 +425,10 @@ b3$gam %>% summary()
 ##   Scale est. = 16.399    n = 400
 ```
 
-Well, in this specific example, factoring ID does not have a particularly large effect. But on my actual data it did, which makes sense. Treating people as a continuous variable is generally a bad idea! Goes to show you should always have an extra thought about what you are doing, and what your variables **are** and what they are coded as.
+Well, in this specific example, factoring ID does not have a particularly large effect.
+But on my actual data it did, which makes sense.
+Treating people as a continuous variable is generally a bad idea!
+Goes to show you should always have an extra thought about what you are doing, and what your variables **are** and what they are coded as.
 
 Maybe it has an effect on the random effects output?
 
@@ -439,7 +472,10 @@ ranef(b3$lme)
 ## 1/1/1/1/1/1 -1.281446e-06 3.505485e-06 -2.816875e-06 5.928355e-07
 ```
 
-Nope, not particularly. It's stil not what i would be used to seeing. Oh well. For now, I've settled my mind on that the models show equivalency, which we can see if we compare the models with model comparison function `anova` (enter confusion, this function is a model comparator in R, if you want to do a "classical" anova, the function you are looking for is `aov`).
+Nope, not particularly.
+It's stil not what i would be used to seeing.
+Oh well.
+For now, I've settled my mind on that the models show equivalency, which we can see if we compare the models with model comparison function `anova` (enter confusion, this function is a model comparator in R, if you want to do a "classical" anova, the function you are looking for is `aov`).
 
 
 ```r
@@ -453,9 +489,13 @@ anova(b$lme, b2$lme, b3$lme)
 ## b3$lme     3 13 2191.055 2242.943 -1082.527
 ```
 
-If you are not used to model comparisons, what you want to look at is Bayesian Information Criterion (BIC) that is the lowest. In our case, the two last models are exactly the same, factoring we saw didn't have much effect in this example. The first model is, however, superior, but only by a very small margin. Most people would agree that all three models are equivalent.
+If you are not used to model comparisons, what you want to look at is Bayesian Information Criterion (BIC) that is the lowest.
+In our case, the two last models are exactly the same, factoring we saw didn't have much effect in this example.
+The first model is, however, superior, but only by a very small margin.
+Most people would agree that all three models are equivalent.
 
-Lets also plot then to see how the fits look. I'll be using the function I presented in the last post, that creates fitted data with the `itsadug` package.
+Lets also plot then to see how the fits look.
+I'll be using the function I presented in the last post, that creates fitted data with the `itsadug` package.
 
 
 ```r
@@ -656,8 +696,12 @@ dat2 %>%
   facet_wrap(~Pred, scales="free")
 ```
 
-![](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
+![Four facets of spaghetti plots for predictors x0 to x3 with fitted lines and bands from models b, b2 and b3; the three fits lie almost on top of each other in every facet.](index_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
 
-The fit overlap is uncanny, but the confidence intervals have a marked difference. With my actual data, there is a little more difference than here, but it really is quite minute. 
+The fit overlap is uncanny, but the confidence intervals have a marked difference.
+With my actual data, there is a little more difference than here, but it really is quite minute.
 
-So, through my tests, I've become quite confident that the approaches are both _valid_. There is nothing statistically _wrong_ in doing either. However, if you want a conservative approach, the second option, with random effects as a spline is the way to go. Just make sure your subject identifier is a factor, it might impact your inference more than you think.
+So, through my tests, I've become quite confident that the approaches are both _valid_.
+There is nothing statistically _wrong_ in doing either.
+However, if you want a conservative approach, the second option, with random effects as a spline is the way to go.
+Just make sure your subject identifier is a factor, it might impact your inference more than you think.

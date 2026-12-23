@@ -1,27 +1,22 @@
 ---
 doi: 10.5281/zenodo.18078344
 title: 'R Package Development Advent Calendar 2025: A Complete Journey'
-author: Dr. Mowinckel
 date: '2025-12-28'
-format:
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
+format: hugo-md
 tags:
   - R
-  - rpackageadvent2025
-  - development
-  - advent
-  - tutorial
+  - advent calendar
+  - package development
 slug: rpackage-dev-calendar
-seo: 25 days of modern R package development tools, techniques, and best practices
+description: 25 days of modern R package development tools, techniques, and best practices
 summary: >-
   A comprehensive guide to modern R package development, covering setup,
   documentation, testing, CI/CD, and CRAN submission, a summary of a social
   media advent calendar.
-image: pak-dev-cal.jpeg
-image_alt: |
-  A festive digital illustration features the blue R logo wearing a red Santa hat with white trim on the left. To its right stands a green Christmas tree made entirely of curly braces arranged in a triangular shape. White and light-blue %>% pipe symbols float across a dark blue, starry background like snowflakes. A speech bubble above the R logo says “Ho Ho Ho! 📦” in red text. At the bottom, white text reads: “R Package Development Advent Calendar 2025” and below it, “25 Days of Coding Magic • Dec 1–25.
+image:
+  path: pak-dev-cal.jpeg
+  alt: |
+    A festive digital illustration features the blue R logo wearing a red Santa hat with white trim on the left. To its right stands a green Christmas tree made entirely of curly braces arranged in a triangular shape. White and light-blue %>% pipe symbols float across a dark blue, starry background like snowflakes. A speech bubble above the R logo says “Ho Ho Ho! 📦” in red text. At the bottom, white text reads: “R Package Development Advent Calendar 2025” and below it, “25 Days of Coding Magic • Dec 1–25.
 ---
 
 
@@ -93,8 +88,7 @@ options(
 )
 ```
 
-**Pro tip 2:**
-When in doubt of what function to use, type `usethis::use_` in the console of RStudio or Positron and hit `Tab` to see all available options.
+**Pro tip 2:** When in doubt of what function to use, type `usethis::use_` in the console of RStudio or Positron and hit `Tab` to see all available options.
 
 See \[usethis documentation\][^1].
 
@@ -165,8 +159,7 @@ usethis::use_github_action("pkgdown")
 I once added a function using `tempdir()` that worked perfectly on macOS but failed on Windows due to path separator differences.  
 GitHub Actions caught this in 8 minutes, not 8 days after CRAN submission.
 
-**Tip:**
-Customize workflows by editing the YAML files in `.github/workflows/`.
+**Tip:** Customize workflows by editing the YAML files in `.github/workflows/`.
 Add a schedule to run checks weekly, i.e to the `check-standard.yaml` file, this way you can catch issues that arise from changes in dependencies.
 
 ``` yaml
@@ -408,8 +401,7 @@ old_function <- function() {
 }
 ```
 
-**The lifecycle stages:**
-experimental → stable → superseded → deprecated → defunct
+**The lifecycle stages:** experimental → stable → superseded → deprecated → defunct
 
 **Why this matters:** tidyverse packages serve millions of users and evolve constantly without breaking everyone's code. lifecycle is how they do it.
 
@@ -417,8 +409,9 @@ experimental → stable → superseded → deprecated → defunct
 
 ### Day 11: NEWS.md and Semantic Versioning 📰
 
-When users see an available update, they ask:
-"Will this break my code? What changed? Should I wait?"
+When users see an available update, they ask: "Will this break my code?
+What changed?
+Should I wait?"
 Without NEWS.md, they skip the update or update blindly.
 
 **Semantic versioning communicates risk:**
@@ -581,7 +574,8 @@ Differences will trigger error, and you can review the diff visually.
 
 **Critical:** Review snapshot changes carefully.
 Intentional improvement?
-Accept new snapshot. Unintentional regression?
+Accept new snapshot.
+Unintentional regression?
 Fix your code.
 
 ### Day 16: Testing with Mocks using `testthat` 🎭
@@ -642,8 +636,7 @@ test_that("API returns expected data", {
 Subsequent runs read from that file.
 Tests are fast, reliable, and work offline.
 
-**For vignettes too:**
-use chunk labels, and cassettes will be created for vignette code as well.
+**For vignettes too:** use chunk labels, and cassettes will be created for vignette code as well.
 
     ```r
     #| label: github_api_vignette
@@ -675,13 +668,11 @@ lintr::lint_package()
       commented_code_linter = NULL
     )
 
-**IDE integration:**
-RStudio has styler in the Addins menu.
+**IDE integration:** RStudio has styler in the Addins menu.
 VSCode's R extension includes lintr support.
 Some configure format-on-save.
 
-**Impact:**
-Consistent style = readable code = fewer bugs = faster code reviews.
+**Impact:** Consistent style = readable code = fewer bugs = faster code reviews.
 Automate it and focus on logic, not formatting debates.
 
 **Other similar tools:**
@@ -712,8 +703,7 @@ goodpractice::gp()
 - Low test coverage  
 - Common anti-patterns
 
-**Tips :**
-You don't have to fix everything.
+**Tips :** You don't have to fix everything.
 Focus on high-impact issues, and improve incrementally.
 Set a goal to reduce warnings over time, but don't obsess over perfection.
 
@@ -722,8 +712,7 @@ Set a goal to reduce warnings over time, but don't obsess over perfection.
 Always run `gp()` and fix warnings.
 Your CRAN submission will go much smoother.
 
-**Resources:**
-[github.com/mangothecat/goodpractice](https://github.com/mangothecat/goodpractice)
+**Resources:** [github.com/mangothecat/goodpractice](https://github.com/mangothecat/goodpractice)
 
 ### Day 20: Performance Testing with `bench` ⚡
 
@@ -753,8 +742,7 @@ bench::mark(
 
 Sometimes the "faster" solution uses 10x more memory. bench reveals the tradeoff.
 
-**Best practice:**
-Include benchmarks in your test suite.
+**Best practice:** Include benchmarks in your test suite.
 If new code makes critical functions slower, tests should fail.
 But make sure to `skip_on_cran()` so CRAN checks don't fail due to timing variability.
 
@@ -789,12 +777,10 @@ rhub::rhub_setup()
 
 Run the rhub checks when you want, manually, or trigger them from other CI workflows.
 
-**The confidence workflow:**
-Run rhub checks + GitHub Actions before CRAN submission.
+**The confidence workflow:** Run rhub checks + GitHub Actions before CRAN submission.
 If both pass, CRAN will very likely accept.
 
-**Impact:**
-CRAN rejection wastes 2+ weeks waiting for resubmission review.
+**Impact:** CRAN rejection wastes 2+ weeks waiting for resubmission review.
 rhub finds issues in hours.
 
 See \[rhub documentation\][^10].
@@ -849,8 +835,7 @@ Person <- new_class("Person",
 Combines S3's simplicity with S4's features.
 Somewhat experimental (though ggplot2 uses it internally now, so maybe its nice and stable now?), very promising.
 
-**Recommendation:**
-Most packages should use S3.
+**Recommendation:** Most packages should use S3.
 Need strict validation?
 Choose S4.
 Want modern OOP?
@@ -887,8 +872,7 @@ for (file in files) {
 -   `{.val value}` for values  
 -   `{.file path}` for file paths
 
-**Impact:**
-cli transforms user experience.
+**Impact:** cli transforms user experience.
 Better error messages help users fix problems faster.
 Progress indicators reduce support questions.
 
