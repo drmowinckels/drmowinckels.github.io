@@ -11,7 +11,7 @@ output:
     keep_md: yes
 always_allow_html: yes
 image:
-  path: "featured.png"
+  path: "featured.jpg"
   alt: "Disney's Chip and Dale hugging happily on a Christmas tree branch, surrounded by baubles, tinsel and a candy cane."
 slug: "r-package-advent-calendar"
 aliases:
