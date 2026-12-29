@@ -3,8 +3,9 @@ eyebrow: "Desktop app"
 lead: "A break reminder for macOS, Windows and Linux, named after the theatre interval between acts."
 title: "Entracte"
 mark: entracte
-image: "logo.png"
-image_alt: "The Entracte mark: a dark teal stepped arch, like a theatre proscenium."
+image:
+  path: "logo.png"
+  alt: "The Entracte mark: a dark teal stepped arch, like a theatre proscenium."
 date: 2026-05-17
 tags:
   - desktop-app

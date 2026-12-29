@@ -52,7 +52,7 @@ fi
 title=$(fm .title)
 page_path="blog/$(basename "$(dirname "$(dirname "$post")")")/$(fm .slug)"
 url="$SITE/$page_path/"
-alt=$(fm .image_alt)
+alt=$(fm .image.alt)
 tags=$(fm '.tags // [] | .[]' | jq -Rrs 'split("\n") | map(select(. != "") | if ascii_downcase == "r" then "rstats" else . end | "#" + gsub("[^A-Za-z0-9]"; "")) | reduce .[] as $t ([]; if any(.[]; ascii_downcase == ($t | ascii_downcase)) then . else . + [$t] end) | sort_by(. != "#rstats") | join(" ")')
 
 # The site sits behind Cloudflare, which blocks CI runners, so check the deploy via GitHub instead of the URL.

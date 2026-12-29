@@ -15,6 +15,9 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
     "static/blog/\\*_files/", "README", "\\.knit\\.md$", "\\.utf8\\.md$",
     "\\.qmd$", "\\.ipynb$", "\\.py$", "about/resume*"]
 
+# r-universe serves some package logos as SVG; the theme links those as given.
+ignoreLogs = ["hex-not-raster"]
+
 # Getting raw html to render
 [markup]
     [markup.goldmark]
@@ -24,10 +27,11 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
         wrapStandAloneImageWithinParagraph = false
 
 [params]
+    mainSections = ["blog"]
     dateFormat    = "Jan 2, 2006"
-    subtitle       = "&#8212; all things R and neuroimaging &#8212;"
+    subtitle       = "&#8212; R, brains and other things I build &#8212;"
     author         = "Athanasia M. Mowinckel"
-    description    = "Athanasia Mo Mowinckel's blog, talks and R packages: all things R and neuroimaging."
+    description    = "Athanasia Mo Mowinckel's blog, talks and R packages: R, research software and neuroimaging."
 
     # The nav carries the mark alone. The name and the strapline are already
     # the front band's job, and the site title stays in the markup either way
@@ -173,11 +177,9 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.h
    url     = "/newsletter"
    weight  = 4
 
-# We only use tag as a taxonomies
-# You can add more by yourself
 [taxonomies]
   tag = "tags"
-  category = "categories"
+  series = "series"
 
 
 

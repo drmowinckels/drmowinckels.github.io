@@ -3,8 +3,9 @@ eyebrow: "Web app"
 lead: "A no-code builder for [jsPsych](https://www.jspsych.org) experiments that compiles to readable jsPsych you can host anywhere."
 title: "Tachisto"
 mark: tachisto
-image: "logo.png"
-image_alt: "The Tachisto app icon: a vermilion fixation cross on a dark hooked tail."
+image:
+  path: "logo.png"
+  alt: "The Tachisto app icon: a vermilion fixation cross on a dark hooked tail."
 date: 2026-10-14
 tags:
   - jspsych

@@ -13,7 +13,8 @@ format:
 
 # OAuth2: U2M vs. M2M
 
-Understanding the difference between User-to-Machine (U2M) and Machine-to-Machine (M2M) OAuth2 flows is crucial for successful API integration.  M2M authentication, used in this project, requires client credentials for direct resource access.
+Understanding the difference between User-to-Machine (U2M) and Machine-to-Machine (M2M) OAuth2 flows is crucial for successful API integration.
+M2M authentication, used in this project, requires client credentials for direct resource access.
 
 # U2M Flow Diagram
 
@@ -62,7 +63,8 @@ sequenceDiagram
 
 # httr2 Client Setup
 
-Creating an httr2 OAuth2 client using client ID and secret. The `auth = "header" ` argument was crucial for successful authentication.
+Creating an httr2 OAuth2 client using client ID and secret.
+The `auth = "header" ` argument was crucial for successful authentication.
 
 
 ```r
@@ -77,7 +79,8 @@ ns_client <- function(
 
 # Using the httr2 Client
 
-Leveraging `req_oauth_client_credentials` for authenticated API requests.  This function handles token retrieval and caching, simplifying API interaction.
+Leveraging `req_oauth_client_credentials` for authenticated API requests.
+This function handles token retrieval and caching, simplifying API interaction.
 
 
 ```r
@@ -123,7 +126,8 @@ $isInLdapGroupUioTils
 
 # Testing with VCR
 
-Using `vcr` to record and replay API calls for reliable and repeatable tests.  `filter_sensitive_data` protects secrets during testing.
+Using `vcr` to record and replay API calls for reliable and repeatable tests.
+`filter_sensitive_data` protects secrets during testing.
 
 
 ```r
@@ -171,7 +175,7 @@ with_mocked_nettskjema_auth <- function(expr) {
 
 # GitHub Actions for API Testing
 
-Weekly automated API testing using GitHub Actions to detect API changes and ensure ongoing functionality. 
+Weekly automated API testing using GitHub Actions to detect API changes and ensure ongoing functionality.
 
 
 ```yaml
@@ -180,7 +184,8 @@ Weekly automated API testing using GitHub Actions to detect API changes and ensu
 
 # API-Driven Vignette Generation
 
-Creating vignettes that dynamically interact with the API.  An internal function handles knitting and image management.
+Creating vignettes that dynamically interact with the API.
+An internal function handles knitting and image management.
 
 
 ```r
@@ -191,5 +196,6 @@ knit_vignettes <- function() {
 
 # Wrap Up & Engage!
 
-Learn how to use httr2 for OAuth2 M2M, test effectively with VCR, and mock functions. Share your testing strategies in the comments!
+Learn how to use httr2 for OAuth2 M2M, test effectively with VCR, and mock functions.
+Share your testing strategies in the comments!
 

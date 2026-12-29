@@ -55,7 +55,7 @@ jobs:
 
       - name: Check if frontmatter is valid
         run: |
-          params=("title:" "date:" "author:" "tags:" "slug:" "image:" "image_alt:" "seo" "summary")
+          params=("title:" "date:" "tags:" "slug:" "image:" "alt:" "description:" "summary:")
           ERROR=false
           for param in "${params[@]}"; do
             if ! head -n 40 "${{ steps.check-post.outputs.POST }}" | grep -q "${param}"; then
@@ -87,8 +87,13 @@ jobs:
       RENV_PROFILE: zenodo
       RUN_DOI: ${{ github.ref == 'refs/heads/main' && needs.checks.outputs.DOI == 'true' }}
     steps:
+      # enableGitInfo dates each page from its last commit, so it needs the
+      # history; without blobs that is a few MB rather than the whole repo.
       - name: Checkout repo
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Find pinned theme commit
         id: theme

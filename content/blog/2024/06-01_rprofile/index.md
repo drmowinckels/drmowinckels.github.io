@@ -1,18 +1,17 @@
 ---
 doi: 10.5281/zenodo.13273566
 title: Customise your R startup message
-author: "Athanasia M. Mowinckel"
 date: '2024-06-01'
-categories: []
 tags:
   - R
-  - startup
-  - pride
+  - tooling
 slug: "rproject"
-image: "startup.png"
+image:
+  path: "startup.png"
+  alt: "R startup message in a terminal listing the macOS version, system time and library paths, a rainbow bar of coloured blocks, then Hey Mo! You are gnarly!"
 format: hugo-md
 summary: Customize your R startup experience by modifying the R startup message, adding useful system information, and fun elements like a praise or colour bar. Learn how to edit the `.Rprofile` file, clear the console, print system details, and add a personalised message using the {praise} and {cli} packages for an enjoyable R session.
-seo: Customize your R startup with personalized messages and system info. Learn to edit the `.Rprofile` file using {praise} and {cli} packages for a better R experience.
+description: "Customize your R startup with personalized messages and system info. Edit the .Rprofile file using the {praise} and {cli} packages."
 ---
 
 I love customizing things.
@@ -60,7 +59,8 @@ She had a post on mastodon with a custom startup message, and I was like, "I nee
 
 ## The user `.Rprofile`
 
-The way to customise this is through the `.Rprofile` file. This file is a script that is run every time you start R.
+The way to customise this is through the `.Rprofile` file.
+This file is a script that is run every time you start R.
 It can be used to set up your environment, load packages, and do whatever you want to do every time you start R.
 
 > Be cautious!
@@ -113,7 +113,8 @@ Which is super convenient, and saves me a lot of time.
 
 ## Your daily praise.
 
-But that was not the fun customisation I was talking about. That was just a useful customisation.
+But that was not the fun customisation I was talking about.
+That was just a useful customisation.
 
 Let us maybe have a little praise every time we start R!
 Days can be long and hard, and a little praise can go a long way.
@@ -127,7 +128,9 @@ praise::praise()
 
     [1] "You are sublime!"
 
-See? Isn't that nice? And it will be a different phrase every time you start R, it's a nice little boost.
+See?
+Isn't that nice?
+And it will be a different phrase every time you start R, it's a nice little boost.
 
 To make this happen, we can add the following code to our `.Rprofile` file.
 
@@ -383,7 +386,8 @@ lapply(colour, cli::make_ansi_style) |>
 
 <img src="index.markdown_strict_files/figure-markdown_strict//unnamed-chunk-17.svg" alt="A long purple colour bar followed by a list of ten NULL values" width="768" />
 
-The colourbar looks great. But all those NULLs, Ack!
+The colourbar looks great.
+But all those NULLs, Ack!
 We can use `invisible` to suppress the output of the `cat` function.
 
 ``` r

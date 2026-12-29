@@ -3,8 +3,9 @@ eyebrow: "Web app"
 lead: "Find a time, together: an API-first alternative to when2meet."
 title: "Samkoma"
 mark: samkoma
-image: "logo.png"
-image_alt: "The Samkoma app icon: a three-by-three grid of teal squares with the centre one bright white."
+image:
+  path: "logo.png"
+  alt: "The Samkoma app icon: a three-by-three grid of teal squares with the centre one bright white."
 date: 2026-06-19
 tags:
   - web-app

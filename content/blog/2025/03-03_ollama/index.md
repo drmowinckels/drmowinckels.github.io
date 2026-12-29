@@ -5,21 +5,19 @@ editor_options:
     wrap: sentence
 title: Harness Local LLMs and GitHub Copilot for Enhanced R Package Development
 format: hugo-md
-author: "Athanasia M. Mowinckel"
 date: '2025-03-03'
-categories: []
 tags:
   - R
-  - Ollama
+  - AI
   - API
-  - LLM
 slug: ollama
-image: images/featured.jpg
-image_alt: >-
-  A digital illustration combining the Ollama logo and the R statistical
-  software logo. The design features a clean and sleek integration of both
-  logos. The color scheme is tech-inspired, with smooth gradients and modern
-  aesthetics, ensuring a blend of the two logos.
+image:
+  path: images/featured.jpg
+  alt: >-
+    A digital illustration combining the Ollama logo and the R statistical
+    software logo. The design features a clean and sleek integration of both
+    logos. The color scheme is tech-inspired, with smooth gradients and modern
+    aesthetics, ensuring a blend of the two logos.
 summary: >-
   In this post I explore local large language models (LLMs) with R for code
   assistance, using tools like chores, ensure, gander, and continue in Positron.
@@ -27,7 +25,7 @@ summary: >-
   settings to optimize performance. Lastly, I switch to GitHub Copilot for
   better results, encountering rate limits but finding workarounds to control
   autocomplete triggers.
-seo: >-
+description: >-
   Unlocking code assistance with local LLMs & GitHub Copilot! Discover R
   optimization & streamline your workflow.
 ---
@@ -160,12 +158,9 @@ But we want more :D
 Chores (previously known as pal) can help out with certain repetitive tasks during package development.
 These are exactly the things I *love* getting help with, as stated in the package README
 
--   `"cli"`: [Convert to
-    cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
--   `"testthat"`: [Convert to testthat
-    3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
--   `"roxygen"`: [Document functions with
-    roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
+-   `"cli"`: [Convert to cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
+-   `"testthat"`: [Convert to testthat 3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
+-   `"roxygen"`: [Document functions with roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
 
 It's so convenient and helpful!
 
@@ -192,7 +187,7 @@ Adding keybindings in Positron is a little different.
 To add custom keybindings, open the keybindings helper with `cmd + k cmd + s` (keep `cmd` pressed and then type `k` then `s` in succession).
 From there, you can open the `keybindings.json` file from the upper right hand corner of the file pane.
 
-![](images/keybindings.png)
+![Positron Keyboard Shortcuts editor, with the button for opening keybindings.json in the top right corner.](images/keybindings.png)
 
 Now, add the following to create a shortcut using the `ctrl + cmd + c` combination.
 
@@ -223,7 +218,9 @@ So I went looking for other LLM's that might do the trick.
 <blockquote class="bluesky-embed" data-bluesky-uri="at://did:plc:sgdhwgqd2ulz4zf5i4n4clnd/app.bsky.feed.post/3liwdo3taty2y" data-bluesky-cid="bafyreidypleisvw3qgvsuvwayx6vxjtd44x5vbe2inm7m4djwz723dnaea">
 <p lang>
 
-I\'m working on a blogpost connecting #rstats with a local #Ollama #llm for code assistance. I\'m struggling to find a good model for this. Deepseek-r1 is nice for chatting, but I\'d like a model that can output pure code, without lots of reasoning.
+I\'m working on a blogpost connecting #rstats with a local #Ollama #llm for code assistance.
+I\'m struggling to find a good model for this.
+Deepseek-r1 is nice for chatting, but I\'d like a model that can output pure code, without lots of reasoning.
 
 I\'d love to hear from people with Ollama experience<br><br><a href="https://bsky.app/profile/did:plc:sgdhwgqd2ulz4zf5i4n4clnd/post/3liwdo3taty2y?ref_src=embed">\[image or embed\]</a>
 </p>
@@ -327,9 +324,9 @@ Continue is not too difficult to set up, if you actually set aside a little time
 First install the [extension from openVSX](https://open-vsx.org/extension/Continue/continue).
 Once its done installing, it should pop up in your sidebar, and by clicking it you can start setting up models you want to have access to.
 
-![](images/continue_ext.png)
-![](images/continue_model.png)
-![](images/continue_ollama.png)
+![Positron with the Continue extension's chat panel open in the sidebar, showing a chat input and getting-started tips.](images/continue_ext.png)
+![Continue chat model dropdown open, listing GPT-4o and an Add Chat model option.](images/continue_model.png)
+![Continue Add Chat model dialog with Ollama selected as provider and the model set to Autodetect.](images/continue_ollama.png)
 
 For Ollama, I have set it up for chat model and autocomplete model.
 For simplicity, I'm only showing the part of my config file for continue (it will open once you add a model through the wizard) that sets up the models.
@@ -369,8 +366,7 @@ That being said, I still think there is help from the models in this process, es
 
 One thing that was [pointed out to me on Bluesky](https://bsky.app/profile/matteomics.bsky.social/post/3lj45bgmgek2j) was that we could set the timeout limit for Ellmer.
 Because Ellmer is powering all these other tools, setting good options for ellmer seems like a good way to go.
-I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default)
-This did indeed help, and enabled me to run some larger models and things were looking much better.
+I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default) This did indeed help, and enabled me to run some larger models and things were looking much better.
 
 So now it looks like this for me.
 
@@ -409,7 +405,7 @@ options(
 If you already have your system connected to GitHub, check with `usethis::git_sitrep()` for your status from R and it will aid you in getting setup correctly for it.
 But I reiterate, I have a educator free copilot thing, so be careful you don't be charged if you don't have the same free access or permissions.
 
-![](images/continue_setup.png)
+![Continue Add Chat model dialog with OpenAI as provider, GPT-4o as model and an empty API key field.](images/continue_setup.png)
 
 My models setup in the continue config.json now looks like this:
 
@@ -441,11 +437,12 @@ My models setup in the continue config.json now looks like this:
 }
 ```
 
-Oh! I finally had auto-complete, which I missed so much.
+Oh!
+I finally had auto-complete, which I missed so much.
 And it was all so fast.
 Then, I started getting this error:
 
-![](images/continue_ratelimit.png)
+![Continue error popup: HTTP 429 Too Many Requests, rate limit of 50 requests per 86400 seconds exceeded.](images/continue_ratelimit.png)
 
 Oops!!
 Seems like I really fast hit rate limiting with that setup.
@@ -462,7 +459,7 @@ Firstly, I had a look on the [options Continue have for autocomplete](https://do
 
 I firstly set it up to ignore all markdown files, I don't want code assistance in those.
 
-![](images/continue_settings.png)
+![Continue user settings panel of toggles, with Disable autocomplete in files set to exclude Markdown and R Markdown style files.](images/continue_settings.png)
 
 I did that by listing them as files to be excluded with the string
 
