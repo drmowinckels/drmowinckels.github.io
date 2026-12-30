@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<!-- Kit email template: Email Templates > New > HTML. Colours are the light and dark tokens of the hugo-deco theme. -->
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Roboto:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 0; background-color: #f1f0e9; }
+  .content { font-family: Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.7; color: #1e2630; }
+  .content p { margin: 0 0 20px; }
+  .content a { color: #0e5857; }
+  .content img { max-width: 100%; height: auto; }
+  .content h1, .content h2 { font-family: "Poiret One", "Century Gothic", Futura, Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #0e5857; margin: 28px 0 16px; }
+  .content h1 { font-size: 32px; }
+  .content h2 { font-size: 28px; }
+  .content h3 { font-family: "Roboto Slab", Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.3; color: #1e2630; margin: 28px 0 8px; }
+  .content blockquote { margin: 20px 0; padding-left: 16px; border-left: 1px solid #6e3a2a; font-style: italic; }
+  .content hr { border: 0; border-top: 1px solid #bd6849; margin: 32px 0; }
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body, .page { background-color: #082329 !important; }
+    .content, .content h3 { color: #faf6ef !important; }
+    .content h1, .content h2, .content a { color: #b8cac4 !important; }
+    .content a.button { color: #faf6ef !important; }
+    .content blockquote { border-left-color: #dda084 !important; }
+    .rule { border-top-color: #cc8064 !important; }
+    .footer, .footer a { color: #c5c0b1 !important; }
+    .logo-light { display: none !important; }
+    .logo-dark { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1f0e9" style="background-color:#f1f0e9">
+<tr><td align="center" style="padding:32px 20px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
+    <tr><td align="center" style="padding-bottom:24px">
+      <a href="https://drmowinckels.io/" style="text-decoration:none">
+        <img class="logo-light" src="https://drmowinckels.io/img/newsletter_light.png" width="180" alt="Dr. Mowinckel's" style="display:block;border:0;width:180px;height:auto">
+        <!--[if !mso]><!--><img class="logo-dark" src="https://drmowinckels.io/img/newsletter_dark.png" width="180" alt="Dr. Mowinckel's" style="display:none;border:0;width:180px;height:auto"><!--<![endif]-->
+      </a>
+    </td></tr>
+    <tr><td class="rule" style="border-top:1px solid #bd6849;font-size:0;line-height:0;height:28px">&nbsp;</td></tr>
+    <tr><td class="content" style="font-family:Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;color:#1e2630">
+      {{ message_content }}
+    </td></tr>
+    <tr><td style="font-size:0;line-height:0;height:28px">&nbsp;</td></tr>
+    <tr><td class="footer rule" align="center" style="border-top:1px solid #bd6849;padding-top:20px;font-family:Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#555960">
+      <a href="https://drmowinckels.io/" style="color:#555960">drmowinckels.io</a> &nbsp;&middot;&nbsp;
+      <a href="{{ unsubscribe_url }}" style="color:#555960">Unsubscribe</a><br>
+      {{ address }}
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -82,5 +82,6 @@ The repo has GitHub Actions for:
 - Zenodo DOI assignment for posts
 - Social media announcements: `announce.yml` runs as the last job of `build-site.yaml` on main (or manually, dry run by default) and posts to Bluesky (a thread: title, image, tags and link, then the summary as replies), Mastodon and LinkedIn via Buffer, built from the post's title, summary, tags (R becomes #rstats) and image.
   Posted channels are recorded in the post's `announced:` field so reruns never double-post.
-- Newsletter: the same workflow creates a Kit broadcast (v4 API) with the post image and summary.
+- Newsletter: the same workflow creates a Kit broadcast (v4 API) with the post's cover image (the share card if it has none), title and summary.
+  The email's look comes from the account's default Kit template; its source is `.github/kit-template.html`, and edits there must be pasted into Kit by hand.
   Dry runs save it as a Kit draft so a test email can be sent from Kit
