@@ -19,13 +19,10 @@
 
 # Dr. Mowinckel’s
 
-This is the source for **<https://drmowinckels.io>**: my blog, talks, R
-packages and projects. I write mostly about R and research software,
-with some neuroimaging in there, and the occasional post on life with
-long covid.
+This is the source for **<https://drmowinckels.io>**: my blog, talks, R packages and projects.
+I write mostly about R and research software, with some neuroimaging in there, and the occasional post on life with long covid.
 
-The site is built with [Hugo](https://gohugo.io), and most of what keeps
-it fresh happens on its own in GitHub Actions.
+The site is built with [Hugo](https://gohugo.io), and most of what keeps it fresh happens on its own in GitHub Actions.
 
 ## The blog in numbers
 
@@ -33,8 +30,7 @@ it fresh happens on its own in GitHub Actions.
 
 📅 **10** of them in the last 12 months.
 
-✍️ Most recent (2026-11-26): [The NOT_CRAN Line I Don’t Remember
-Writing](https://drmowinckels.io/blog/2026/not-cran/).
+✍️ Most recent (2026-11-26): [The NOT_CRAN Line I Don’t Remember Writing](https://drmowinckels.io/blog/2026/not-cran/).
 
 😉 I’ll post as often as I am able, and hope people find it interesting.
 I’d love your feedback in the comments!
@@ -65,13 +61,11 @@ I’d love your feedback in the comments!
 
 ## Building it yourself
 
-I’ll be honest with you: you can’t, at least not all the way. The theme
-is private, so a fresh clone has an empty `themes/hugo-deco` folder and
-Hugo has nothing to draw the pages with.
+I’ll be honest with you: you can’t, at least not all the way.
+The theme is private, so a fresh clone has an empty `themes/hugo-deco` folder and Hugo has nothing to draw the pages with.
 
-Everything I’ve written is right here in `content/` though, and readable
-as it is. If it’s the code in a post you are after, each post’s folder
-holds the `.Rmd` or `.qmd` it was rendered from.
+Everything I’ve written is right here in `content/` though, and readable as it is.
+If it’s the code in a post you are after, each post’s folder holds the `.Rmd` or `.qmd` it was rendered from.
 
 For me, with access to the theme, it is:
 
@@ -83,18 +77,14 @@ hugo server
 
 ## Reusing and citing
 
-The writing and original images are licensed under [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0/): share and adapt
-them, credit me, and pass the same licence on. The logo, the wordmark,
-the Mowinckel Initials typeface and the theme are not part of that, and
-are all rights reserved. [LICENSE.md](LICENSE.md) has the details.
+The writing and original images are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): share and adapt them, credit me, and pass the same licence on.
+The logo, the wordmark, the Mowinckel Initials typeface and the theme are not part of that, and are all rights reserved.
+[LICENSE.md](LICENSE.md) has the details.
 
-Every post is archived on Zenodo with its own DOI, and has a ready-made
-citation at the bottom of its page.
+Every post is archived on Zenodo with its own DOI, and has a ready-made citation at the bottom of its page.
 
-Found a typo, or something that no longer works? [Open an
-issue](https://github.com/drmowinckels/drmowinckels.github.io/issues),
-or leave a comment under the post.
+Found a typo, or something that no longer works?
+[Open an issue](https://github.com/drmowinckels/drmowinckels.github.io/issues), or leave a comment under the post.
 
 ## All the posts
 
@@ -116,7 +106,7 @@ or leave a comment under the post.
 | 2026-04-01 | [Norway’s New ME/CFS Guidelines Got It Backwards](https://drmowinckels.io/blog/2026/mecfs-guidelines-norway/) |
 | 2026-03-02 | [Dotfiles: Taming Your Dev Environment (and Your AI Coding Agents)](https://drmowinckels.io/blog/2026/dotfiles-coding-agents/) |
 | 2026-02-02 | [Why Every R Package Wrapping External Tools Needs a sitrep() Function](https://drmowinckels.io/blog/2026/sitrep-functions/) |
-| 2026-01-19 | [Year in review \<U+2014\> 2025](https://drmowinckels.io/blog/2026/year-in-review-2025/) |
+| 2026-01-19 | [Year in review — 2025](https://drmowinckels.io/blog/2026/year-in-review-2025/) |
 | 2025-12-28 | [R Package Development Advent Calendar 2025: A Complete Journey](https://drmowinckels.io/blog/2025/rpackage-dev-calendar/) |
 | 2025-11-01 | [Mastering Apply: From Matrices to Multidimensional Neuroimaging Data](https://drmowinckels.io/blog/2025/apply-multidimensional/) |
 | 2025-10-31 | [Neon Ghosts with ggplot2](https://drmowinckels.io/blog/2025/neon-ghosts/) |
@@ -174,8 +164,6 @@ or leave a comment under the post.
 
 ------------------------------------------------------------------------
 
-*Automated README inspired by [Matt
-Dray](https://www.rostrum.blog/2021/04/14/gha-readme/) and [Piping Hot
-Data](https://github.com/shannonpileggi/pipinghotdata_distill/blob/master/README.Rmd).*
+*Automated README inspired by [Matt Dray](https://www.rostrum.blog/2021/04/14/gha-readme/) and [Piping Hot Data](https://github.com/shannonpileggi/pipinghotdata_distill/blob/master/README.Rmd).*
 
-*Updated 2026-12-30 20:17 CET*
+*Updated 2026-12-31 00:19 CET*
