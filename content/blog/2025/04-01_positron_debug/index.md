@@ -5,20 +5,19 @@ editor_options:
     wrap: sentence
 title: "Positron: current joys and pains"
 format: hugo-md
-author: Dr. Mowinckel
 date: "2025-04-01"
-categories: []
 tags:
   - R
   - Positron
   - IDE
-  - Debugging
+  - debugging
 slug: "positron-debugging"
-image: img/featured.png
-image_alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."
+image:
+  path: img/featured.png
+  alt: "The Positron logo reimagined as a spiral galaxy with a bright core and a swirling ring of stars and gas. The galaxy is set against a dark background with a few scattered stars."
 summary: |
   After 6 months, Positron's modern interface, polyglot support, & viewers are loved. Debugger quirks persist: console hangs, history issues, & tab focus. Data viewer lacks list support & labeled data. Despite pains, Positron's potential shines.
-seo: "Positron's pros & cons. From improved workflow transparency, to growing debugging pains."
+description: "Positron's pros & cons. From improved workflow transparency, to growing debugging pains."
 ---
 
 _This post was featured on [R Weekly](https://rweekly.org/2025-W15.html)_
@@ -26,7 +25,7 @@ _This post was featured on [R Weekly](https://rweekly.org/2025-W15.html)_
 _This post is on request from [Maëlle Salmon](https://masalmon.eu/), who has finally decided to give Positron a go!_
 
 I started using [Positron last year](/blog/2024/positron).
-We all know [I'm not working](/blog/2025/longcovid), so it's not like I've been totally immersed in Positron.
+We all know [I'm not working](/blog/2025/the-difficult-year/), so it's not like I've been totally immersed in Positron.
 I have, on the other hand, been doing some side-projects for myself and R-Ladies, and writing blog posts exclusively in Positron for about 6 months now.
 I have not needed RStudio for all this time, and it's at the point where I feel uninstalling it is just around the corner.
 
@@ -90,7 +89,9 @@ Instead, you need to enter the Debug section of the left sidebar.
 Unlike RStudio, your working environment _is not_ changed into the function you are debugging.
 In stead, you need to enter the Debug section of the left sidebar.
 
-[Screenshot of the Positron Debugger pane. Notice how my working environment (upper right) does not contain the debugging variable, but the debugger (left side) has it. ](img/debugger1.png)
+[Screenshot of the Positron Debugger pane.
+Notice how my working environment (upper right) does not contain the debugging variable, but the debugger (left side) has it.
+](img/debugger1.png)
 
 This is easy enough to get used to, and also highlights that while you are in the function, R technically still has access to your working environment, so that might still trip up your functions in other settings.
 
@@ -153,7 +154,8 @@ I'd you'd like to see a live demo of the debugger, you can see [James Balamuta's
 
 ### The data viewer
 
-So, the data viewer is really nice, and mimmicks RStudio's viewer well. It does have some exceptions, though.
+So, the data viewer is really nice, and mimmicks RStudio's viewer well.
+It does have some exceptions, though.
 While looking at normal data.frames, its very convenient.
 But it does not handle labelled data, which I have become a recent fan of thanks to [Shannon Pileggi](https://www.youtube.com/watch?v=eoI9QZdHBMw), while RStudio has had that support a really long time.
 It also does not give you the option to explore lists like a tree, like RStudio does.

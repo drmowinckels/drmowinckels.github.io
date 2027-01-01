@@ -5,28 +5,27 @@ editor_options:
     wrap: sentence
 title: Automate LinkedIn Carousels with R and Gemini
 format: hugo-md
-author: Dr. Mowinckel
 date: '2025-08-01'
-categories: []
 execute:
   cache: true
 tags:
   - R
   - API
 slug: linkedin_gemini
-image: r_gemini_carousel.png
-image_alt: >
-  A whimsical, anime-style drawing of anthropomorphized R-logo and Gemini logo
-  characters riding a merry-go-round. The R-logo character, a blue and gray
-  figure, is on a carousel alpaca, while the Gemini logo character, a colorful
-  star-shaped figure, is on a unicorn. They are both smiling and appear to be
-  having fun.
+image:
+  path: r_gemini_carousel.png
+  alt: >
+    A whimsical, anime-style drawing of anthropomorphized R-logo and Gemini logo
+    characters riding a merry-go-round. The R-logo character, a blue and gray
+    figure, is on a carousel alpaca, while the Gemini logo character, a colorful
+    star-shaped figure, is on a unicorn. They are both smiling and appear to be
+    having fun.
 summary: >
   Learn how to automate LinkedIn carousel creation with R and the free Gemini
   API. This post details a complete workflow, from connecting to the API and
   summarizing a blog post into structured points, to generating a custom Quarto
   document ready for manual review and posting.
-seo: >
+description: >
   Automate LinkedIn carousels with R and Gemini. Use the free API to summarize
   blog posts and generate professional, engaging content.
 ---
@@ -80,7 +79,7 @@ curl 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:g
 ```
 
 To use this in R, we can use the `httr2` package to make the API call.
-As mentioned in my [previous post](./blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
+As mentioned in my [previous post](/blog/2025/httr2_client/), httr2 also has a nice function [`curl_translate()`](https://httr2.r-lib.org/reference/curl_translate.html) for translating curl commands to an httr2 command chain.
 We will use that here to create a test call to the API.
 
 ``` r
@@ -617,7 +616,8 @@ dsum
     [1] "{\"title\": \"Decoding OAuth2 M2M with httr2\", \"slides\": [{\"title\": \"OAuth2: U2M vs M2M\", \"body\": \"Understanding the difference between User-to-Machine (U2M) and Machine-to-Machine (M2M) OAuth2 flows is crucial for successful API integration.  This post focuses on M2M.\", \"input\": null, \"output\": null}, {\"title\": \"M2M Authentication Flow\", \"body\": \"M2M uses client credentials (ID & secret) to directly obtain an access token, eliminating user interaction.  This simplifies programmatic access.\", \"input\": null, \"output\": null}, {\"title\": \"Setting up the httr2 Client\", \"body\": \"Create a robust httr2 client for your M2M needs using client ID, secret, and specifying `auth = \\\"header\\\"` for correct authentication.\", \"input\": \"httr2::oauth_client(id = client_id, secret = client_secret, name = client_name, token_url = \\\"https://authorization.nettskjema.no/oauth2/token\\\", auth = \\\"header\\\")\", \"output\": null}, {\"title\": \"Using the httr2 Client\", \"body\": \"Employ `req_oauth_client_credentials` to authenticate your requests with the newly created client.  It seamlessly handles token management.\", \"input\": \"httr2::request(\\\"https://nettskjema.no/api/v3/\\\") |> ns_req_auth() |> httr2::req_url_path_append(\\\"me\\\") |> httr2::req_perform() |> httr2::resp_body_json()\", \"output\": \"{\\n  \\\"isPersonalDataResponsible\\\": false,\\n  \\\"displayName\\\": \\\"ccda25ce-8256-4c6f-ba71-7a4357dc6caf@apiclient\\\",\\n  ...\\n}\\n\"}, {\"title\": \"Testing with VCR & Mocking\", \"body\": \"Use `vcr` to record and replay API calls, ensuring consistent test results.  Mock functions like `ns_has_auth` for reliable testing, avoiding external dependencies during testing.\", \"input\": null, \"output\": null}, {\"title\": \"Mocking ns_has_auth\", \"body\": \"Use `testthat::local_mocked_bindings` to mock the `ns_has_auth` function, ensuring tests always pass authentication checks regardless of environment variables.\", \"input\": \"testthat::local_mocked_bindings(ns_has_auth = function(...) TRUE, .package = \\\"nettskjemar\\\")\", \"output\": null}, {\"title\": \"GitHub Actions for API Testing\", \"body\": \"Implement a weekly GitHub Actions workflow to automatically test your API calls, ensuring your package remains compatible with the API over time.  Get email alerts for failures.\", \"input\": null, \"output\": null}, {\"title\": \"Knitting Vignettes with API Calls\", \"body\": \"Handle vignettes that require API interaction by creating separate `.orig` files and building them using an internal function.  This prevents build issues.\", \"input\": null, \"output\": null}], \"conclusion\": {\"title\": \"Mastering OAuth2 M2M Testing\", \"body\": \"Learn how to effectively test your OAuth2 M2M API interactions using httr2, VCR, and mocking. Share your mocking strategies in the comments!\"}}\n"
 
 Now we are getting closer, though you might still find that output daunting.
-And it is! Until we read that json into an R list!
+And it is!
+Until we read that json into an R list!
 
 ``` r
 jdsum <- jsonlite::fromJSON(dsum)
@@ -977,17 +977,6 @@ With the individual components of our workflow now in place, let's visualize how
 The following diagram illustrates the flow of communication between our R script and the Gemini API, from uploading the file to generating the final content.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 graph TD
     subgraph R Script

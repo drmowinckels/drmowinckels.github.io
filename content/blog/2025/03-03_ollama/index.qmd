@@ -5,34 +5,18 @@ editor_options:
     wrap: sentence
 title: Harness Local LLMs and GitHub Copilot for Enhanced R Package Development
 format: hugo-md
-author: Dr. Mowinckel
 date: '2025-03-03'
-categories: []
 tags:
   - R
-  - Ollama
+  - AI
   - API
-  - LLM
 slug: "ollama"
-image: images/featured.jpg
-image_alt: "A digital illustration combining the Ollama logo and the R statistical software logo. The design features a clean and sleek integration of both logos. The color scheme is tech-inspired, with smooth gradients and modern aesthetics, ensuring a blend of the two logos."
+image:
+  path: images/featured.jpg
+  alt: "A digital illustration combining the Ollama logo and the R statistical software logo. The design features a clean and sleek integration of both logos. The color scheme is tech-inspired, with smooth gradients and modern aesthetics, ensuring a blend of the two logos."
 summary: "In this post I explore local large language models (LLMs) with R for code assistance, using tools like chores, ensure, gander, and continue in Positron. The post explores R options and keybindings for various tools, adjusting settings to optimize performance. Lastly, I switch to GitHub Copilot for better results, encountering rate limits but finding workarounds to control autocomplete triggers."
-seo: "Unlocking code assistance with local LLMs & GitHub Copilot! Discover R optimization & streamline your workflow."
+description: "Unlocking code assistance with local LLMs & GitHub Copilot! Discover R optimization & streamline your workflow."
 ---
-
-```{r}
-#| include: false
-
-add_gif <- function(path){
-  if (knitr:::is_latex_output()) {
-    knitr::asis_output(sprintf(
-      '\\url(%s)', path
-    ))
-  } else {
-    knitr::include_graphics(path)
-  }
-}
-```
 
 Large Language Models as code helpers are really one of the biggest changes to programmers daily lives for a good while.
 While LLMs can't fix our applications for us, they can help us work a little faster and maybe get a first proof-of-concept out of the door.
@@ -40,18 +24,18 @@ Before starting to use Positron, I relied on GitHub co-pilot (I am a registered 
 After switching to Positron, I lost that connection as Positron does not have GitHub Co-pilot integration.
 
 Mostly, I was using the GPT run by my University to help me out when I needed it.
-But the back and forth between a browser and my IDE was a much less enjoyable experience than having it all in one place. 
+But the back and forth between a browser and my IDE was a much less enjoyable experience than having it all in one place.
 Especially when I've been working on an update to a work package wrapping an API and needed tests for the new functionality, a GPT is just not as great as a proper co-pilot.
 
 So, as I usually do, I complained to Maêlle, and through the R-Ladies grapevine (meaning [Hannah Frick](https://www.frick.ws/)) she told me about [this post](https://www.tidyverse.org/blog/2025/01/experiments-llm) on the Tidyverse blog about R packages to accomplish some functionality I was after.
-Knowing [Simon Couch](https://www.simonpcouch.com/), I was sure this had to be good. 
+Knowing [Simon Couch](https://www.simonpcouch.com/), I was sure this had to be good.
 I had notice him talk about his [chores](https://simonpcouch.github.io/chores/) package before, and thought it looked good, and then he adds two more packages [gander](https://simonpcouch.github.io/gander/) and [ensure](https://simonpcouch.github.io/ensure/) to help out during package development and testing.
 Genius!
 
-After reading the post, I knew I wanted to give them a go, and finally get my new setup LLM integrated. 
+After reading the post, I knew I wanted to give them a go, and finally get my new setup LLM integrated.
 But, I am also cheap, I don't want to pay for LLM usage.
-I fist had a look at my Unis LLM API, and I think my usage of it would be low enough that I would not be billed. 
-But that also meant having to figure out and set up an [ellmer](https://ellmer.tidyverse.org/) function to that API, and that was a little more work than I wanted right now. 
+I fist had a look at my Unis LLM API, and I think my usage of it would be low enough that I would not be billed.
+But that also meant having to figure out and set up an [ellmer](https://ellmer.tidyverse.org/) function to that API, and that was a little more work than I wanted right now.
 
 The next natural step was then to use [Ollama](https://ollama.com/) which can run locally on your own computer.
 Depending on the power of your computer, this is a good option for free LLM aid.
@@ -59,7 +43,7 @@ My Mac has 16 cores, so I thought it was worth a try.
 
 ## Working with Ollama
 
-First of all, you'll need to [download the Ollama application](https://ollama.com/download), and then install it as your OS requires. 
+First of all, you'll need to [download the Ollama application](https://ollama.com/download), and then install it as your OS requires.
 It runs on Mac, Linux and Windows, so people should be more or less covered.
 Once installed, you will need to get a model you can run.
 Ollama offers many [different models](https://ollama.com/search), so it's mostly about what you want.
@@ -81,7 +65,7 @@ deepseek-r1:latest    0a8c26691023    4.7 GB    5 days ago
 llama3.1:latest       46e0c10c039e    4.9 GB    5 days ago  
 ```
 
-Alrighty, we have some models we can run! 
+Alrighty, we have some models we can run!
 So, we'd better run them.
 
 ```sh
@@ -119,7 +103,7 @@ to check or find out? 😊
 
 Great.
 It's running and responding, and even "thinks" back to me, so I can evaluate if its understood my instructions.
-I also asked it to generate a tidyverse-style code for the Gapminder data to plot it. 
+I also asked it to generate a tidyverse-style code for the Gapminder data to plot it.
 And it did, the code was indeed somewhat bloated and did not grab the data from the correct source, however the code did work once some small things were adapted.
 Good proof of concept, that I could tidy up and work on further if I wanted.
 
@@ -128,7 +112,7 @@ Let us have a look at how that could look.
 
 ### Working with Ellmer
 
-[Ellmer](https://ellmer.tidyverse.org/) is Posits package for interacting with LLM's from within R. 
+[Ellmer](https://ellmer.tidyverse.org/) is Posits package for interacting with LLM's from within R.
 Ellmer already comes with a function to easily communicate with [Ollama as a chat](https://ellmer.tidyverse.org/reference/chat_ollama.html) from within R.
 
 Ellmer uses R6 objects, which I really need to get a little more comfy with.
@@ -158,20 +142,17 @@ And thanks for reminding me that you don't have feelings, because I am one of th
 (I want my slate clean when the AI uprising happens, maybe they will spare me.)
 
 Now we can chat with Ole from within R if we want.
-That can be quite convenient. 
-But we want more :D 
+That can be quite convenient.
+But we want more :D
 
 ### Setting up chores <a href="https://github.com/simonpcouch/chores"><img src="images/chores.png" align="right" height="138" alt="chores website" /></a>
 
 Chores (previously known as pal) can help out with certain repetitive tasks during package development.
 These are exactly the things I _love_ getting help with, as stated in the package README
 
-- `"cli"`: [Convert to
-  cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
-- `"testthat"`: [Convert to testthat
-  3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
-- `"roxygen"`: [Document functions with
-  roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
+- `"cli"`: [Convert to cli](https://simonpcouch.github.io/chores/reference/cli_helper.html)
+- `"testthat"`: [Convert to testthat 3](https://simonpcouch.github.io/chores/reference/testthat_helper.html)
+- `"roxygen"`: [Document functions with roxygen](https://simonpcouch.github.io/chores/reference/roxygen_helper.html)
 
 It's so convenient and helpful!
 
@@ -180,7 +161,7 @@ Chores uses ellmer chats, so we know from above already that we have an Ollama c
 
 Open your `.Rprofile` (either by knowing where it is or using `usethis::edit_r_profile()`).
 
-Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](blog/2024/rproject)).
+Depending on what you might already have in there, it can either be empty or have lots of stuff ([like I have](/blog/2024/rproject/)).
 You need to add this option about what ellmer chat option you want to use.
 
 ```r
@@ -198,7 +179,7 @@ Adding keybindings in Positron is a little different.
 To add custom keybindings, open the keybindings helper with `cmd + k cmd + s` (keep `cmd` pressed and then type `k` then `s` in succession).
 From there, you can open the `keybindings.json` file from the upper right hand corner of the file pane.
 
-![](images/keybindings.png)
+![Positron Keyboard Shortcuts editor, with the button for opening keybindings.json in the top right corner.](images/keybindings.png)
 
 Now, add the following to create a shortcut using the `ctrl + cmd + c` combination.
 
@@ -219,7 +200,7 @@ Of course, if you want another combination, you can alter the first part of the 
 
 At this point I tested my new chores plugin, and it was not good.
 To no fault of the tool, but to my choice of model!
-`deepseek-r1` is a reasoning model, where it thinks outloud before returning something verbose to you. 
+`deepseek-r1` is a reasoning model, where it thinks outloud before returning something verbose to you.
 That does not work well if you have code you want overwritten.
 My test-function was being overwritten with lots of verbose LLM thinking and resoning.
 Not that lovely output as shown in the chores README.
@@ -241,11 +222,7 @@ After some discussions on LinkedIn, Bluesky and Mastodon, I started properly tes
 I also reached out to Simon directly to ask if he had any tips.
 The downside is that I cannot run the full 32b model, but had to go all the way down to the 7b model, the larger models were just taking too long (and I assume that is because they are too large for my computer to really work).
 
-```{r}
-#| echo: false
-
-add_gif("screencast/chores.gif")
-```
+<video src="screencast/chores.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the chores add-in in Positron rewriting an R function with the local qwen2.5-coder 7b model."></video>
 
 That leaves a lot to be desired, really.
 It likely is doing poorly because I can't run a larger and better model.
@@ -256,7 +233,7 @@ So, that's a downside to running local models, the inability to run large models
 
 ### Setting up Ensure
 
-I'm not giving up though. 
+I'm not giving up though.
 Ok, so chores didnt do it yet, let me take [ensure](https://simonpcouch.github.io/ensure/) out for a ride and see.
 Ensure is supposed to help with generating tests for R functions in packages.
 I love that!
@@ -280,7 +257,7 @@ Darn!
 Oh well, hopefully they will get that sorted in not too long.
 
 
-### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="chores website" /></a>
+### Setting up gander <a href="https://github.com/simonpcouch/gander"><img src="images/gander.png" align="right" height="138" alt="gander website" /></a>
 
 Last one to try is Gander.
 This one is more flexible in a way, than both chores and ensure.
@@ -312,11 +289,7 @@ and some keybindings
 
 and let's give it a go!
 
-```{r}
-#| echo: false
-
-add_gif("screencast/gander.gif")
-```
+<video src="screencast/gander.mp4" width="640" height="548" controls loop muted playsinline preload="metadata" aria-label="Screencast: the gander add-in in Positron editing an R function with the local model."></video>
 
 Now, that is much better!
 The code still needs some fixing, but it is much better than what I got with chores.
@@ -338,13 +311,13 @@ Continue is not too difficult to set up, if you actually set aside a little time
 First install the [extension from openVSX](https://open-vsx.org/extension/Continue/continue).
 Once its done installing, it should pop up in your sidebar, and by clicking it you can start setting up models you want to have access to.
 
-![](images/continue_ext.png)
-![](images/continue_model.png)
-![](images/continue_ollama.png)
+![Positron with the Continue extension's chat panel open in the sidebar, showing a chat input and getting-started tips.](images/continue_ext.png)
+![Continue chat model dropdown open, listing GPT-4o and an Add Chat model option.](images/continue_model.png)
+![Continue Add Chat model dialog with Ollama selected as provider and the model set to Autodetect.](images/continue_ollama.png)
 
 For Ollama, I have set it up for chat model and autocomplete model.
 For simplicity, I'm only showing the part of my config file for continue (it will open once you add a model through the wizard) that sets up the models.
-There are lots more settings in the config for special commands. 
+There are lots more settings in the config for special commands.
 
 ```json
 {
@@ -366,11 +339,7 @@ There are lots more settings in the config for special commands.
 ```
 
 How does the chat look?
-```{r}
-#| echo: false
-
-add_gif("screencast/continue_ollama.gif")
-```
+<video src="screencast/continue_ollama.mp4" width="640" height="552" controls loop muted playsinline preload="metadata" aria-label="Screencast: the Continue chat panel in Positron answering a coding question through Ollama with the 14b model."></video>
 
 
 It does the job, verbose and all, but is quite slow.
@@ -385,8 +354,7 @@ That being said, I still think there is help from the models in this process, es
 
 One thing that was [pointed out to me on Bluesky](https://bsky.app/profile/matteomics.bsky.social/post/3lj45bgmgek2j) was that we could set the timeout limit for Ellmer.
 Because Ellmer is powering all these other tools, setting good options for ellmer seems like a good way to go.
-I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default)
-This did indeed help, and enabled me to run some larger models and things were looking much better.
+I added an option to increase the timeout limit for Ellmer requests to 3 minutes (rather than the 1 minute that is the default) This did indeed help, and enabled me to run some larger models and things were looking much better.
 
 So now it looks like this for me.
 
@@ -425,7 +393,7 @@ options(
 If you already have your system connected to GitHub, check with `usethis::git_sitrep()` for your status from R and it will aid you in getting setup correctly for it.
 But I reiterate, I have a educator free copilot thing, so be careful you don't be charged if you don't have the same free access or permissions.
 
-![](images/continue_setup.png)
+![Continue Add Chat model dialog with OpenAI as provider, GPT-4o as model and an empty API key field.](images/continue_setup.png)
 
 My models setup in the continue config.json now looks like this:
 
@@ -457,16 +425,17 @@ My models setup in the continue config.json now looks like this:
 }
 ```
 
-Oh! I finally had auto-complete, which I missed so much.
+Oh!
+I finally had auto-complete, which I missed so much.
 And it was all so fast.
 Then, I started getting this error:
 
-![](images/continue_ratelimit.png)
+![Continue error popup: HTTP 429 Too Many Requests, rate limit of 50 requests per 86400 seconds exceeded.](images/continue_ratelimit.png)
 
 Oops!!
 Seems like I really fast hit rate limiting with that setup.
 I wasn't used to that from co-pilot in VScode, it likely has some exception for that not to happen.
-That being said, the rate limit is for 50 requests per 24hours, so that is not a whole lot. 
+That being said, the rate limit is for 50 requests per 24hours, so that is not a whole lot.
 So I guess you'd only use this if you had no better options.
 
 I couldn't find a way to fix the rate limiting in continue itself, but did find a way where autocomplete would only be triggered if I asked it to (rather than automatically).
@@ -478,7 +447,7 @@ Firstly, I had a look on the [options Continue have for autocomplete](https://do
 
 I firstly set it up to ignore all markdown files, I don't want code assistance in those.
 
-![](images/continue_settings.png)
+![Continue user settings panel of toggles, with Disable autocomplete in files set to exclude Markdown and R Markdown style files.](images/continue_settings.png)
 
 I did that by listing them as files to be excluded with the string
 
@@ -502,11 +471,7 @@ Now I can trigger autocompletion in R files with `cmd + ctrl + l`.
 I also tried gander and chores and the results were really a lot nicer.
 Downside is only doing 50 of these per day... but I'm not working yet, so it won't be an issue for a good long while yet.
 
-```{r}
-#| echo: false
-
-add_gif("screencast/gh.gif")
-```
+<video src="screencast/gh.mp4" width="640" height="568" controls loop muted playsinline preload="metadata" aria-label="Screencast: Continue autocompleting R code in Positron with GitHub Copilot, triggered with cmd + ctrl + l."></video>
 
 ## Conclusion
 

@@ -1,18 +1,19 @@
 ---
 doi: 10.5281/zenodo.13273531
 title: 'Reorganising Hugo Content and Aliasing'
-author: 'Dr. Mowinckel'
 date: '2023-11-03'
 format: hugo-md
 slug: reorganising-hugo
 tags:
   - blogdown
-  - hugo
-  - bash
-image: image.png
+  - Hugo
+  - tooling
+image:
+  path: image.png
+  alt: "Abstract painting of translucent rectangular panels in red, orange, yellow and pink receding diagonally across a white background."
 citation: true
 summary: Revamping a website and organizing content can be challenging. Here's how I restructured my blog posts into yearly subfolders using a Bash script, added Hugo aliases for seamless redirects, and simplified file slugs for cleaner URLs. This automation ensures better content organization and link integrity.
-seo: Discover how to automate organizing blog posts into yearly subfolders, add Hugo aliases, and simplify URLs using a Bash script. Enhance your website's content management.
+description: "Automate organizing blog posts into yearly subfolders, add Hugo aliases, and simplify URLs using a Bash script."
 ---
 
 I'm working on a little website revamp, and on that occasion I have been thinking through some reorganisation of the file content of my website.
@@ -57,7 +58,8 @@ But there are some more things to consider.
 
 > What if people link to my blogposts, and I break the links?
 
-not good. I need to redirect them to where the content will be, from where it used to be.
+not good.
+I need to redirect them to where the content will be, from where it used to be.
 Hugo has a nice way of dealing with that, which they call [aliasing](https://gohugo.io/content-management/urls/).
 The concept is that, through an array in the front matter of the content markdown, you can specify the urls (on your site) that should redirect people to the specific page.
 
@@ -90,11 +92,7 @@ Now, we need to talk about the slug.
 
 No, not slugs, but urls!
 
-<iframe src="https://giphy.com/embed/5pUwbYWSX35GygAKTY" width="480" height="240" frameBorder="0" class="giphy-embed" allowFullScreen>
-</iframe>
-<p>
-<a href="https://giphy.com/gifs/harrypotter-5pUwbYWSX35GygAKTY">via GIPHY</a>
-</p>
+{{< giphy id="5pUwbYWSX35GygAKTY" alt="Ron Weasley from Harry Potter vomiting slugs into a bucket." >}}
 
 `/blog/2023/09-26-positconf-2023` is nice as a content naming scheme.
 Its organises subfolder by year, and still has the month and say as prefix, to sort nicely.
@@ -122,8 +120,7 @@ Now, I am inherently against doing such tasks manually.
 I can script this to make the move better, more consistent, and fast.
 
 I made the script below in bash to take care of all the pesky details for me.
-It makes the new subdirectories for year, moves the content there as needed,
-adds the yaml front matter for the aliases and slugs, and does it all in seconds.
+It makes the new subdirectories for year, moves the content there as needed, adds the yaml front matter for the aliases and slugs, and does it all in seconds.
 It did the job perfectly for me, and I am so happy with the result!
 
 ### Defining key variables
@@ -292,7 +289,8 @@ echo '---' >> "$dest_subdir/tmp2"
 Our front matter is done!
 But... we need to get the rest of the content in!
 
-In comes another piece of sed magic. Just like we could only grab the front matter before, we can now grab everything that is **not** the front matter!
+In comes another piece of sed magic.
+Just like we could only grab the front matter before, we can now grab everything that is **not** the front matter!
 
 ``` sh
 # add content
@@ -316,7 +314,8 @@ rm "$dest_subdir/tmp" "$dest_subdir/tmp3" "$dest_subdir/$(basename $file)"
 mv "$dest_subdir/tmp2" "$dest_subdir/index.md"
 ```
 
-Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish. Clean!
+Now, no matter if the originating file is `index.en.md` or not, I will have a file name as I wish.
+Clean!
 
 And that is it!
 
@@ -398,4 +397,4 @@ For one, this will *not* work for a multilingual site, it would need quite some 
 
 But I am all-in-all very happy with my new setup, and feel its a good first step towards a new and improved website!
 
-![](image.png)
+![Abstract painting of translucent rectangular panels in red, orange, yellow and pink receding diagonally across a white background.](image.png)

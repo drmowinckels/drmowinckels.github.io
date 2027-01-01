@@ -1,25 +1,22 @@
 ---
 doi: 10.5281/zenodo.18835306
 title: "Dotfiles: Taming Your Dev Environment (and Your AI Coding Agents)"
-author: Dr. Mowinckel
 date: '2026-03-02'
 tags:
   - tooling
-  - dotfiles
   - AI
-  - Claude Code
-  - OpenCode
 slug: dotfiles-coding-agents
-image: image.png
-image_alt: >- 
-  A minimalist isometric 3D illustration on a dark background showing a central glowing cube labeled ".dotfiles" with a git icon. Glowing neon lines radiate from the cube to icons representing "Shell Config," "Editor & Tooling," and "AI Agents (Claude & OpenCode)." A sidebar labeled "Skills Marketplace" displays specialized icons for R, Shiny, Quarto, and writing voices, illustrating a unified development environment.
-seo: >-
+image:
+  path: image.png
+  alt: >- 
+    A minimalist isometric 3D illustration on a dark background showing a central glowing cube labeled ".dotfiles" with a git icon. Glowing neon lines radiate from the cube to icons representing "Shell Config," "Editor & Tooling," and "AI Agents (Claude & OpenCode)." A sidebar labeled "Skills Marketplace" displays specialized icons for R, Shiny, Quarto, and writing voices, illustrating a unified development environment.
+description: >-
   How to manage dotfiles for consistent development environments, with a focus on configuring AI coding agents like Claude Code and OpenCode.
 summary: >
   My dotfiles repo has evolved from basic shell configs to a full system that keeps my AI coding agents in sync. Here's how I structure it, how the skill marketplace fits in, and how symlinks tie everything together.
 ---
 
-I formatted my Mac last year and was so thankful my colleague Inge had helped me setup a dotfiles repo years ago. 
+I formatted my Mac last year and was so thankful my colleague Inge had helped me setup a dotfiles repo years ago.
 If you're not familiar with the concept: [dotfiles](https://driesvints.com/blog/getting-started-with-dotfiles/) are the hidden configuration files that live in your home directory (`.zshrc`, `.gitconfig`, etc.), and a dotfiles repo is a way to version control them so you can restore your entire setup on a new machine.
 
 But here's the thing — my dotfiles have grown well beyond shell configs.
@@ -68,7 +65,7 @@ No "wait, which machine did I set that up on?"
 ## Configuring R
 
 I install R through Homebrew, using `cask 'r-app'`, which is the only R installation through Homebrew I have found that actually works as expected.
-I should probably start looking into using [Rix](https://github.com/ropensci/rix), but even with that a globally installed R-version is something I'd always want. 
+I should probably start looking into using [Rix](https://github.com/ropensci/rix), but even with that a globally installed R-version is something I'd always want.
 Next is my very simple file that installs the R-packages I regularly use and would always expect to be on my system.
 
 ```r
@@ -154,7 +151,7 @@ That last one is a real quality-of-life thing — when you're iterating on roxyg
 ```
 
 This is essentially "how I like things done" written down once instead of repeated in every conversation.
-But I do find I need to remind the models once in a while what I like and don't like. 
+But I do find I need to remind the models once in a while what I like and don't like.
 
 ### OpenCode
 
@@ -195,7 +192,7 @@ Skills repos contain their own directory hierarchies, and neither Claude nor Ope
 Claude Code's skill marketplace turned out to be a much better fit.
 There is a lovely post on [Skills and the Markedplace](https://snyk.io/articles/top-claude-skills-developers/) from Snyk, that explains in more details what they are and what to look out for.
 
-One thing I will mention for clarity, make sure to do your due dilligence when adding skills from a 3rd party. 
+One thing I will mention for clarity, make sure to do your due dilligence when adding skills from a 3rd party.
 It is absolutely possible to have injections in skills that pose [real security risks](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/).
 
 ### The Marketplace
@@ -361,7 +358,7 @@ There's something satisfying about that consistency.
 
 Here's a pattern I didn't plan for but turned out to be genuinely useful: when you add a new tool to your dotfiles, you can teach your AI agent about it at the same time.
 
-I recently set up [ast-grep](https://ast-grep.github.io/) for structural code search in R, inspired by [Emil Hvitfeldt's post](https://emilhvitfeldt.com/post/ast-grep-r-claude/) on using CLI tools with Claude Code.
+I recently set up [ast-grep](https://ast-grep.github.io/) for structural code search in R, inspired by [Emil Hvitfeldt's post](https://emilhvitfeldt.com/post/ast-grep-r-claude-code/) on using CLI tools with Claude Code.
 The setup involved the usual dotfiles pieces — Brewfile entry, config file, shell alias, install script for building the tree-sitter grammar.
 
 But I also added a section to `CLAUDE.md` explaining the syntax — that `_VAR` is the metavariable sigil (not `$VAR`, since R uses `$` for column access) and how to invoke it:
@@ -386,10 +383,14 @@ Inconsistent behavior between tools that I'd only notice when something came out
 
 Now:
 
-- **New machine?** Clone the repo, run `install.sh`, done.
-- **New AI tool?** Point it at the same instruction files.
-- **Better skill from the community?** Install it from the marketplace.
-- **Refined my preferences?** Edit once, applies everywhere.
+- **New machine?**
+  Clone the repo, run `install.sh`, done.
+- **New AI tool?**
+  Point it at the same instruction files.
+- **Better skill from the community?**
+  Install it from the marketplace.
+- **Refined my preferences?**
+  Edit once, applies everywhere.
 
 The AI coding agents are the newest addition to my dotfiles, but they follow the same principle as everything else: define it once, symlink it to where it needs to be, version control the whole thing.
 
@@ -400,7 +401,7 @@ Future you — reinstalling on a new machine at midnight with a deadline — wil
 ## Resources
 
 - [My dotfiles repo](https://github.com/drmowinckels/dotfiles) (feel free to fork and adapt)
-- [Emil Hvitfeldt's ast-grep post](https://emilhvitfeldt.com/post/ast-grep-r-claude/) — CLI tools for coding agents
+- [Emil Hvitfeldt's ast-grep post](https://emilhvitfeldt.com/post/ast-grep-r-claude-code/) — CLI tools for coding agents
 - [Posit Skills](https://github.com/posit-dev/skills) — Official R/Shiny/Quarto skills
 - [Alison Hill's straight-talk](https://github.com/apreshill/straight-talk) — Writing voice skills
 - [GitHub does dotfiles](https://dotfiles.github.io/) — Inspiration and examples

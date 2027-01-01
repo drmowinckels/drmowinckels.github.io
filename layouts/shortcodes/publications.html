@@ -1,0 +1,22 @@
+{{- $pubs := hugo.Data.publications -}}
+{{- $maxAuthors := 4 -}}
+<ol class="publications">
+  {{- range $pubs }}
+    {{- $authors := .authors }}
+    {{- $shown := first $maxAuthors $authors }}
+    {{- $meIndex := -1 }}
+    {{- range $i, $a := $authors }}{{ if $a.me }}{{ $meIndex = $i }}{{ end }}{{ end }}
+    <li>
+      <span class="authors">
+        {{- range $i, $a := $shown }}{{ if $i }}, {{ end }}{{ if $a.me }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}
+        {{- if ge $meIndex $maxAuthors }}, …, <strong>{{ (index $authors $meIndex).name }}</strong>{{ end }}
+        {{- if gt (len $authors) (len $shown) }} et al.{{ end -}}
+      </span>
+      ({{ .year }}).
+      {{- $title := $.Page.RenderString .title }}
+      {{ with .url }}<a href="{{ . }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}.
+      <em>{{ .venue }}</em>.
+      {{- with .cited_by }} <span class="cited">{{ . }} citations</span>{{ end }}
+    </li>
+  {{- end }}
+</ol>

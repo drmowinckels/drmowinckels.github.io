@@ -2,23 +2,20 @@
 doi: 10.5281/zenodo.22828847
 title: "Why ggseg Atlases Became Function Calls"
 format: hugo-md
-author: Dr. Mowinckel
 date: "2026-09-17"
 tags:
   - R
   - ggseg
-  - package-development
-  - namespaces
-  - api-design
+  - package development
 slug: atlases-as-functions
-seo: |
-  Why the ggseg atlases moved from lazy-loaded data objects to nullary
-  functions: R cannot re-export a dataset from one package's namespace into
-  another, and the whole ggsegverse depends on being able to.
+description: |
+  Why the ggseg atlases moved from lazy-loaded data objects to functions:
+  R cannot re-export a dataset from one package's namespace into another.
 summary: >
   Re-exporting lazy-loaded datasets is not possible in R-packages, since they don't exist in a package's namespace. This created a conundrum for me as I was reinventing how the ggseg-ecosystem would look like in the future. Here, I walk through the problem and solution I ended up with, with the help of good colleagues in rOpenSci.
-image: data_door.png
-image_alt: A 3D minimalist illustration comparing an open doorway to a bricked-off door. On the left, an open door glows with teal light, flanked by a giant pair of curved parentheses. Inside the doorway sits a glowing pedestal with a stylized brain outline and a small tag reading "dk()". On the right, a second door is completely walled off with grey bricks and a nameplate reading "dk". Below the doors, code text reads "ggplot() + geom_brain(atlas = dk())
+image:
+  path: data_door.png
+  alt: A 3D minimalist illustration comparing an open doorway to a bricked-off door. On the left, an open door glows with teal light, flanked by a giant pair of curved parentheses. Inside the doorway sits a glowing pedestal with a stylized brain outline and a small tag reading "dk()". On the right, a second door is completely walled off with grey bricks and a nameplate reading "dk". Below the doors, code text reads "ggplot() + geom_brain(atlas = dk())
 ---
 
 A little while ago, I started doing quite some substantial work on ggseg-packages.
@@ -81,7 +78,8 @@ For a dataset, it is not so pleasant.
 ## Let me show you, rather than assert it
 
 I did not want to take my own word for this, so I built the smallest possible demonstration.
-Two throwaway packages. `pkgA` ships both a function and a dataset:
+Two throwaway packages.
+`pkgA` ships both a function and a dataset:
 
 ```r
 # pkgA/R/a.R
@@ -112,8 +110,7 @@ ERROR: lazy loading failed for package 'pkgB'
 There it is.
 Drop the two `dkdata` lines and `pkgB` installs happily.
 
-The reason is that a dataset in `data/` never enters the package's _namespace_ at all.[^namespace]
-It lives in a separate lazy-load database that `::` knows how to reach into — `pkgA::dkdata` works fine — but `importFrom()` looks in the namespace, and the namespace does not have it.
+The reason is that a dataset in `data/` never enters the package's _namespace_ at all.[^namespace] It lives in a separate lazy-load database that `::` knows how to reach into — `pkgA::dkdata` works fine — but `importFrom()` looks in the namespace, and the namespace does not have it.
 There is no `export()` directive you can write to change that, because there is nothing in the namespace to export.
 
 So the ggsegverse, as I wanted it to exist, was not buildable with atlases as data objects.

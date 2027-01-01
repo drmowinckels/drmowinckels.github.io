@@ -1,21 +1,16 @@
 ---
 title: Customise your R startup message
-author: Dr. Mowinckel
 date: '2024-06-01'
-categories: []
 tags:
-  - r
-  - startup
-  - pride
+  - R
+  - tooling
 slug: "rproject"
-image: "startup.png"
+image:
+  path: "startup.png"
+  alt: "R startup message in a terminal listing the macOS version, system time and library paths, a rainbow bar of coloured blocks, then Hey Mo! You are gnarly!"
 format: hugo-md
-summary: |
-  We all know the R startup message. It tells us the version
-  of R we are running, the date, the platform we are running
-  on, and some informative tips on using R.
-  When you've been using R a while, though, it get old.
-  Let me show you how you can customise your startup message!
+summary: Customize your R startup experience by modifying the R startup message, adding useful system information, and fun elements like a praise or colour bar. Learn how to edit the `.Rprofile` file, clear the console, print system details, and add a personalised message using the {praise} and {cli} packages for an enjoyable R session.
+description: "Customize your R startup with personalized messages and system info. Edit the .Rprofile file using the {praise} and {cli} packages."
 ---
 
 ```{r, include = FALSE, cache = FALSE}
@@ -29,13 +24,13 @@ asciicast::init_knitr_engine(
 )
 ```
 
-I love customizing things. 
-I seem to never let anything I work with that can be customized, not be customized. 
-Colours of the software, websites I work on. 
+I love customizing things.
+I seem to never let anything I work with that can be customized, not be customized.
+Colours of the software, websites I work on.
 I just like having things the way *I* like having things.
 
-This ofcourse, also extends to R. 
-The R startup message is just, so much! 
+This ofcourse, also extends to R.
+The R startup message is just, so much!
 And when you have been working with it so long, it's just noise.
 
 I mean, look at this:
@@ -60,33 +55,34 @@ Type 'demo()' for some demos, 'help()' for on-line help, or
 Type 'q()' to quit R.
 ```
 
-Ok, it's all informative and meaningful information. 
+Ok, it's all informative and meaningful information.
 You just don't need that information every time, and wouldn't it be fun if we could make it more personal?
 
-I had wanted to do this for a while, but never really got around to it. 
+I had wanted to do this for a while, but never really got around to it.
 Mostly because I tried finding ways of clearing the startup message, but just couldn't figure it out.
 
-Enter Danielle Navarro and her amazingness. 
-Danielle is amazing in a multitude of ways, I respect and look up to her for so many reasons, coding and not. 
+Enter Danielle Navarro and her amazingness.
+Danielle is amazing in a multitude of ways, I respect and look up to her for so many reasons, coding and not.
 She had a post on mastodon with a custom startup message, and I was like, "I need to do that!".
 
 {{% toot server="fosstodon.org" user="djnavarro" toot="110541882131342960" %}}
 
 ## The user `.Rprofile`
 
-The way to customise this is through the `.Rprofile` file. This file is a script that is run every time you start R. 
+The way to customise this is through the `.Rprofile` file.
+This file is a script that is run every time you start R.
 It can be used to set up your environment, load packages, and do whatever you want to do every time you start R.
 
 > Be cautious! 
 > Don't load packages in the `.Rprofile` if you want to work reproducibly. 
 > It's better to load packages in your script, so it's transparent to anyone wanting to run it what it need.
 
-If you've used R a while, you have likely already tampered a little with this file. 
+If you've used R a while, you have likely already tampered a little with this file.
 Most commonly, we use it to set the default CRAN mirror, or to set the default options for R with the `options()` function.
 
-There are two `.Rprofile` files you can use. 
-One is in your home directory, and one is in the R project directory. 
-The one in your home directory is the one you should use for anything you want to always apply to your R session. 
+There are two `.Rprofile` files you can use.
+One is in your home directory, and one is in the R project directory.
+The one in your home directory is the one you should use for anything you want to always apply to your R session.
 The project `.Rprofile` is for things you want to apply only to that project.
 
 > Note! If you have a project Rprofile, the home Rprofile will not be executed. 
@@ -106,7 +102,7 @@ usethis::edit_r_profile(scope = "project")
 
 ## The common problem - CRAN mirror
 
-For instance, in my `.Rprofile` I set not only CRAN mirror, but also the `ggseg` and `lcbc` repositories, from the [R-universe](https://ggseg.r-universe.dev/builds) which contain important packages for me that don't exist on CRAN. 
+For instance, in my `.Rprofile` I set not only CRAN mirror, but also the `ggseg` and `lcbc` repositories, from the [R-universe](https://ggseg.r-universe.dev/builds) which contain important packages for me that don't exist on CRAN.
 Those settings can be set with the `options` function in R, in the `repos` argument.
 
 ```{r}
@@ -120,26 +116,29 @@ options(
 )
 ```
 
-Having this set means I don't have to set the repositories every time I install a package. 
-I can just use `install.packages` and it will know where to look. 
-It will look for the package I ask for in the order the repositories are listed. 
+Having this set means I don't have to set the repositories every time I install a package.
+I can just use `install.packages` and it will know where to look.
+It will look for the package I ask for in the order the repositories are listed.
 Which is super convenient, and saves me a lot of time.
 
 ## Your daily praise.
 
-But that was not the fun customisation I was talking about. That was just a useful customisation.
+But that was not the fun customisation I was talking about.
+That was just a useful customisation.
 
-Let us maybe have a little praise every time we start R! 
+Let us maybe have a little praise every time we start R!
 Days can be long and hard, and a little praise can go a long way.
 
-We can do this with the {praise} package. 
+We can do this with the {praise} package.
 The {praise} package contains a list of praises that you can use to get a random praise every time you run the function `praise()`.
 
 ```{r}
 praise::praise()
 ```
 
-See? Isn't that nice? And it will be a different phrase every time you start R, it's a nice little boost.
+See?
+Isn't that nice?
+And it will be a different phrase every time you start R, it's a nice little boost.
 
 To make this happen, we can add the following code to our `.Rprofile` file.
 
@@ -153,16 +152,16 @@ if("paise" %in% utils::installed.packages()){
 }
 ```
 
-There is a little to unpack in this code. 
-Firstly, we check if the package `praise` is installed. 
-I do this because R will error on startup if it is not and we don't want that. 
+There is a little to unpack in this code.
+Firstly, we check if the package `praise` is installed.
+I do this because R will error on startup if it is not and we don't want that.
 So if you are doing this on a new computer etc, you will need to install the package first to actually get your little piece of daily praise.
 
-We then use the `cat` function to print out the praise. 
-Because we want it to print in the console, not be returned as a value `## [1] "praise"`. 
+We then use the `cat` function to print out the praise.
+Because we want it to print in the console, not be returned as a value `## [1] "praise"`.
 We use the `sep` argument to separate the praise from the "Hey Mo!" string, and we want it to be a new line, which is indicated with the `\n` character.
 
-That is our first piece of fun customisation! 
+That is our first piece of fun customisation!
 But that will still print the normal startup message, and then append our own praise at the end.
 
 ``` r
@@ -190,7 +189,7 @@ You are awesome!
 
 ## Clearing the console
 
-We need a bit of code that clears the console before we print our praise. 
+We need a bit of code that clears the console before we print our praise.
 This will remove the old message before printing the new one.
 
 ``` r
@@ -200,20 +199,21 @@ system2("clear")
 cat("\014")
 ```
 
-Here we have two different ways to clear the console, because I interact with R in several ways. 
-I use RStudio, but I also use the terminal (and vscode), and I want the console to be cleared in both cases. 
+Here we have two different ways to clear the console, because I interact with R in several ways.
+I use RStudio, but I also use the terminal (and vscode), and I want the console to be cleared in both cases.
 These two lines of code will clear the console in both cases.
 
 ## Print some system information
 
-Now that we have cleared the console, we can print some system information. 
-This information is useful to have, and it's nice to see it every time you start R. 
-It can be useful to know what version of R you are running, what operating system you are on, and what time it is. 
+Now that we have cleared the console, we can print some system information.
+This information is useful to have, and it's nice to see it every time you start R.
+It can be useful to know what version of R you are running, what operating system you are on, and what time it is.
 This can be useful for debugging, and it's just nice to know.
 
 To do this, I'm going to use the {cli} package, which can print nice colours, bullet points and all sorts of fun things!
 
 ```{asciicast}
+#| fig-alt: "Terminal output printing the R version, macOS version and system time with cli"
 if("cli" %in% utils::installed.packages()){
   cli::cli_text(R.version.string)
   cli::cli_text("Running under {utils::osVersion}")
@@ -221,13 +221,13 @@ if("cli" %in% utils::installed.packages()){
 }
 ```
 
-As with praise, we start with checking if the package is installed. 
+As with praise, we start with checking if the package is installed.
 Just to be sure we don't get an error on startup.
 
 Then we'll print the R version, the operating system version, and the system time.
 
-Now that we have some meaningful system information, I also like to print my library paths as shown in the `.libPaths()` function. 
-This is useful to know where your packages are installed. 
+Now that we have some meaningful system information, I also like to print my library paths as shown in the `.libPaths()` function.
+This is useful to know where your packages are installed.
 In particular, this will also help expose if you are in an {renv} project, as the library paths will be different.
 
 ```{r}
@@ -238,13 +238,14 @@ In particular, this will also help expose if you are in an {renv} project, as th
 Now that we know where out libraries are set to, we can print this information in a nice way using the {cli} package, with `cli_bullets`.
 
 ```{asciicast}
+#| fig-alt: "Terminal output listing the two library paths as plain cli bullets"
 cli::cli_bullets(.libPaths())
 ```
 
-Now, I can keep it to that, but I'm gonna over-think it. 
-I want my bullets to actually start with bullets! 
-In {cli} we can accomplish this having each element in the vector have an asterisk as its name. 
-This will make the bullets appear as bullets in the console. 
+Now, I can keep it to that, but I'm gonna over-think it.
+I want my bullets to actually start with bullets!
+In {cli} we can accomplish this having each element in the vector have an asterisk as its name.
+This will make the bullets appear as bullets in the console.
 To accomplish this, I'm going to use the `setNames` function from the {stats} package.
 
 ```{r}
@@ -256,13 +257,14 @@ stats::setNames(.libPaths(),
 Now that we have all the pieces, we can feed them to cli_bullets.
 
 ```{asciicast}
+#| fig-alt: "Terminal output listing the two library paths, each prefixed with a bullet point"
 cli::cli_bullets(
   stats::setNames(.libPaths(),
                   rep("*", length(.libPaths())
                   )))
 ```
 
-Now we have a nice list of library paths, with bullets, in the console. 
+Now we have a nice list of library paths, with bullets, in the console.
 Let's put all we have for now together in our `.Rprofile` file.
 
 ``` r
@@ -271,6 +273,7 @@ cat("\014")
 ```
 
 ```{asciicast}
+#| fig-alt: "Terminal startup message with R version, OS, system time, bulleted library paths and a random praise for Mo"
 instl <- utils::installed.packages()
 if("cli" %in% instl){
   cli::cli_text(R.version.string)
@@ -300,7 +303,7 @@ The last bits of magic in my profile are a colour bar.
 My colourbar is R-Ladies purple, except for June, when its rainbow pride colours.
 It just makes my Pride month happier to see a rainbow in my console.
 
-But getting there is a little chore! 
+But getting there is a little chore!
 Let us start with the single colour purple bar, then expand to the pride bar later.
 We first make a vector of 10 purple colours.
 
@@ -309,19 +312,20 @@ colour <- rep("#88398a", 10)
 colour
 ```
 
-Now, we have to do some fancy work to make this into a colour bar. 
-We have to convert the hex colours to ANSI colours. 
+Now, we have to do some fancy work to make this into a colour bar.
+We have to convert the hex colours to ANSI colours.
 This is done using the `cli::make_ansi_style` function.
-We can use `sapply` to apply this function to each element in the vector. 
-If you don't know about the `apply` functions, then [I have a post on that](blog/2022/lets-get-applying). 
+We can use `sapply` to apply this function to each element in the vector.
+If you don't know about the `apply` functions, then [I have a post on that](/blog/2022/lets-get-applying/).
 In short, its a type of loop, that applies the same function to all values of a vector.
 
 ```{asciicast}
+#| fig-alt: "Terminal output of a list of ten cli ANSI style objects"
 colour <- rep("#88398a", 10)
 lapply(colour, cli::make_ansi_style) 
 ```
 
-Now we have a vector of ANSI colours, next we need to apply them to a character. 
+Now we have a vector of ANSI colours, next we need to apply them to a character.
 To make a colourbar, I'm going to use the ANSI character for 'LOWER THREE EIGHTHS BLOCK', which is a thick underscore, and I'm going to make it 6 characters long for each colour.
 
 ```{r}
@@ -336,10 +340,11 @@ thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 thick_bar
 ```
 
-Here is the true tricky part. 
+Here is the true tricky part.
 The ansi-colour style we have is actually a list of functions that can be applied to a string.
 
 ```{asciicast}
+#| fig-alt: "Terminal output of a single purple bar of six block characters, printed as a cli ANSI string"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 style <- cli::make_ansi_style("#88398a") 
 style(thick_bar)
@@ -348,6 +353,7 @@ style(thick_bar)
 Lastly, we need to `cat` this again, to print it nicely to the console.
 
 ```{asciicast}
+#| fig-alt: "A single purple bar of six block characters printed with cat"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 style <- cli::make_ansi_style("#88398a") 
 cat(style(thick_bar))
@@ -356,6 +362,7 @@ cat(style(thick_bar))
 Now, since we want a longer bar, we need to apply across all the 10 colours specified.
 
 ```{asciicast}
+#| fig-alt: "A long purple colour bar followed by a list of ten NULL values"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 lapply(colour, cli::make_ansi_style) |>
@@ -364,10 +371,12 @@ lapply(colour, cli::make_ansi_style) |>
   })
 ```
 
-The colourbar looks great. But all those NULLs, Ack! 
+The colourbar looks great.
+But all those NULLs, Ack!
 We can use `invisible` to suppress the output of the `cat` function.
 
 ```{asciicast}
+#| fig-alt: "A long purple colour bar with no extra output"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 
@@ -379,12 +388,13 @@ invisible(
 )
 ```
 
-Now we have a nice purple colour bar. 
-We are going to make the pride bar now. 
-We need to make a vector of the pride colours. 
+Now we have a nice purple colour bar.
+We are going to make the pride bar now.
+We need to make a vector of the pride colours.
 I'm going to use the hex codes for the pride flag colours.
 
 ```{asciicast}
+#| fig-alt: "A colour bar in the rainbow pride flag colours plus white, pink, light blue, brown and black"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- c("#e50000", "#ff8d00", "#ffee00",
                     "#028121", "#004cff", "#770088",
@@ -400,7 +410,7 @@ invisible(
 
 Now, we need something that will detect that we are in the month of June, so we can toggle the pride colours rather than the purple.
 
-The `Sys.Date()` function will give us the current date, and we can discern that its June by looking for "-06-" in the date. 
+The `Sys.Date()` function will give us the current date, and we can discern that its June by looking for "-06-" in the date.
 We can use this logic in the `grepl` function, which will return `TRUE` if the pattern is found in the string.
 
 ```{r}
@@ -411,6 +421,7 @@ grepl("-06-", Sys.Date() )
 Putting it all together as chunk together, we get a piece of code that will create our custom colourbar.
 
 ```{asciicast}
+#| fig-alt: "The combined colour bar code output, showing the pride colour bar because the post was rendered in June"
 thick_bar <- paste0(rep("\u2583", 6), collapse = "")
 colour <- rep("#88398a", 10)
 if(grepl("-06-", Sys.Date() )){
@@ -482,6 +493,7 @@ if(interactive()){
 ```
 
 ```{asciicast, verbose=FALSE}
+#| fig-alt: "Final custom R startup message with system info, bulleted library paths, a pride colour bar and a random praise for Mo"
 instl <- utils::installed.packages()
 if("cli" %in% instl){
   cli::cli_text(R.version.string)
@@ -524,4 +536,4 @@ if("praise" %in% instl){
 There you have it!
 The piece of (rather long) code that customised my R startup to something shorter, more informative and also that makes me smile every time.
 
-Do you customise your startup in any way, or put anything in particular in your `.Rprofile`? 
+Do you customise your startup in any way, or put anything in particular in your `.Rprofile`?

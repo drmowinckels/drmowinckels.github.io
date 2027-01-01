@@ -2,25 +2,20 @@
 doi: 10.5281/zenodo.21739201
 title: A Rust Crate, an R Package, and One Very Stubborn Windows Crash
 format: hugo-md
-author: Dr. Mowinckel
 date: '2026-08-01'
 tags:
   - R
-  - rust
-  - extendr
-  - cran
-  - package-development
+  - Rust
+  - package development
 slug: rust-in-r-rambutan
-image: featured.png
-image_alt: >
-  The rambutan R package hex logo. Three spiky rambutan fruits in shades of
-  maroon and dusty pink sit inside a pale pink hexagon; the largest is
-  half-peeled to reveal a smiling white face. The word "rambutan" runs across
-  the bottom in rounded dark red letters.
-seo: |
-  Wrapping the Rust lychee crate in an R package with extendr — deciding to
-  start outside CRAN, embedding a Tokio runtime in R, and the Windows exit crash
-  that took four attempts to fix.
+image:
+  path: featured.png
+  alt: >
+    The rambutan R package hex logo. Three spiky rambutan fruits in shades of
+    maroon and dusty pink sit inside a pale pink hexagon; the largest is
+    half-peeled to reveal a smiling white face. The word "rambutan" runs across
+    the bottom in rounded dark red letters.
+description: "Wrapping the Rust lychee crate in an R package with extendr: starting outside CRAN, a Tokio runtime in R, and a Windows exit crash that took four fixes."
 summary: >
   I had never ported a Rust crate to R, and I wanted more control over link
   checking than I was getting. So I wrapped lychee with extendr. This is the
@@ -206,17 +201,6 @@ check_url("https://www.r-project.org")
 That one line goes through four layers before it touches the network, and I found the shape of it genuinely clarifying once I could see it.
 
 ``` mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 flowchart TD
     subgraph r["R"]
@@ -351,7 +335,8 @@ But when I pulled the actual test output from the CI artifact, it read:
 
 Every test passed.
 Then the R process exited with `-1073740791`, which is `0xC0000409`, which is `STATUS_STACK_BUFFER_OVERRUN` --- Windows' stack-cookie check firing.
-Not a generic failure. A specific, native, "something corrupted memory during teardown" failure.
+Not a generic failure.
+A specific, native, "something corrupted memory during teardown" failure.
 
 The function worked.
 The result was correct.
@@ -396,7 +381,8 @@ The problem with a permanently red Windows job is not that it looks bad --- it's
 I needed CI that errored on errors I could actually do something about, so that the next real Windows bug would be visible instead of buried under this one.
 Marking it non-blocking bought that.
 
-It still felt bad. I always intended to come back.
+It still felt bad.
+I always intended to come back.
 
 ### The part that actually changed the game
 
@@ -468,7 +454,8 @@ That's a workaround, not a cure, and the `debug_assert!` is there to shout if so
 Three clean runs on the fast debug workflow, against a crash that had been 100% reproducible.
 Then the real thing: the full `R-CMD-check.yaml`, all five matrix targets, 120 tests, vignettes and all.
 
-`windows-latest` passed. 24 minutes and 47 seconds, genuinely green for the first time in the package's history.
+`windows-latest` passed.
+24 minutes and 47 seconds, genuinely green for the first time in the package's history.
 Then I removed the `continue-on-error`, pushed again, and watched it pass as a real blocking check.
 
 ## What I'd tell you before you start
@@ -500,7 +487,8 @@ Here's where I have to be honest with you, because the obvious ending to a post 
 urlchecker is already fast.
 It is pure R, it installs instantly, it has no system dependencies at all, and for the CRAN-style check it does the job.
 rambutan installs as a binary now, so that gap is smaller than it was when I started writing this --- but it is still a package with a Rust toolchain somewhere in its history, against one that is just R.
-And I have not benchmarked the actual checking. I have a fast async link checker underneath and a strong hunch, which is not the same as a number.
+And I have not benchmarked the actual checking.
+I have a fast async link checker underneath and a strong hunch, which is not the same as a number.
 If you handed me a stopwatch and asked me to justify the trade on speed alone, I could not, because I have not done the measurement.
 
 What I did get is the thing I actually went looking for.

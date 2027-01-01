@@ -1,7 +1,6 @@
 ---
 doi: 10.5281/zenodo.21373205
 title: "Year in review — 2025"
-author: "Dr. Mowinckel"
 date: "2026-01-19"
 format:
   hugo-md:
@@ -9,12 +8,13 @@ format:
       - ../../../../figure-to-markdown.lua
 tags:
   - R
-  - year-in-review
+  - reflections
 slug: year-in-review-2025
 summary: "A year of deliberate work despite post-COVID recovery: API explorations with httr2, the R Package Development Advent Calendar, ggseg improvements, and looking ahead to 2026."
-seo: "A concise look back at 2025: tooling, a package‑dev advent calendar, teaching, and coping with post‑COVID recovery."
-image: "newyear.jpg"
-image_alt: "image of a woman (me) with dark hair and glasses wearing mauve-burgundy dress, sitting next to an evergreen tree decorated with lights and Christmas ornaments"
+description: "A concise look back at 2025: tooling, a package‑dev advent calendar, teaching, and coping with post‑COVID recovery."
+image:
+  path: "newyear.jpg"
+  alt: "image of a woman (me) with dark hair and glasses wearing mauve-burgundy dress, sitting next to an evergreen tree decorated with lights and Christmas ornaments"
 ---
 
 2025 was a year of steady rebuilding: quieter than some years, but more deliberate and productive in the ways that matter.
@@ -54,7 +54,7 @@ Building that series forced me to tidy my own habits around testing, CI, documen
 
 ## ggseg development
 
-In the background, where noone could see (except maybe those looking at my github commit chart), I continued to maintain and improve the [ggseg](https://ggseg.github.io/) package for brain atlas visualization in R.
+In the background, where noone could see (except maybe those looking at my github commit chart), I continued to maintain and improve the [ggseg](https://ggsegverse.github.io/) package for brain atlas visualization in R.
 There have been a couple minor releases to make sure ggseg remains on CRAN – nothing major, but dependency packages keep evolving, and it's important to keep up.
 In addition to that, I have been working on a major overhaul of the internal data structures to improve performance and flexibility.
 In particular I'm working on reducing atlas size by optimizing how the underlying spatial data is stored and accessed.

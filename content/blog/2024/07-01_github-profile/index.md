@@ -1,16 +1,14 @@
 ---
 doi: 10.5281/zenodo.13274239
 title: Improving your GitHub Profile
-author: Dr. Mowinckel
 date: '2024-07-01'
-categories: []
 tags:
-  - r
+  - R
   - GitHub
   - GitHub Actions
 slug: "github-profile"
 summary: Improve your GitHub profile with these tips. Learn how to create a repository with your username, add stats, coding skills, preferred IDEs, blog stats, and more. Customize your profile to make it engaging and showcase your skills and interests effectively.
-seo: Improve your GitHub profile with these tips. Learn to add GitHub stats, coding skills, preferred IDEs, and blog stats. Customize your profile to showcase your skills and interests.
+description: "Improve your GitHub profile: add GitHub stats, coding skills, preferred IDEs, and blog stats to showcase your skills and interests."
 ---
 
 I've been meaning to improve my GitHub profile for a while, but I never got around to it.
@@ -87,22 +85,22 @@ That created the following table:
  </tr>
  <tr>
     <td>
-        <img src="https://skillicons.dev/icons?i=r,bash,git,sass,html,css,bootstrap,github,githubactions,md&perline=3" />
+        <img src="https://skillicons.dev/icons?i=r,bash,git,sass,html,css,bootstrap,github,githubactions,md&perline=3" alt="Skill icons for R, Bash, Git, Sass, HTML, CSS, Bootstrap, GitHub, GitHub Actions and Markdown" />
     </td>
     <td>
-      <img src="https://skillicons.dev/icons?i=js,php,regex&perline=3" />
+      <img src="https://skillicons.dev/icons?i=js,php,regex&perline=3" alt="Skill icons for JavaScript, PHP and regex" />
       <br>
-      <img src="https://img.shields.io/badge/Airtable-18BFFF?style=for-the-badge&logo=Airtable&logoColor=white" /><br>
-      <img src="https://img.shields.io/badge/Airflow-017CEE?style=for-the-badge&logo=Apache%20Airflow&logoColor=white" /><br>
-      <img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=Jenkins&logoColor=white" /><br>
+      <img src="https://img.shields.io/badge/Airtable-18BFFF?style=for-the-badge&logo=Airtable&logoColor=white" alt="Airtable badge" /><br>
+      <img src="https://img.shields.io/badge/Airflow-017CEE?style=for-the-badge&logo=Apache%20Airflow&logoColor=white" alt="Apache Airflow badge" /><br>
+      <img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=Jenkins&logoColor=white" alt="Jenkins badge" /><br>
     </td>
     <td>
-      <img src="https://skillicons.dev/icons?i=matlab" />
+      <img src="https://skillicons.dev/icons?i=matlab" alt="MATLAB skill icon" />
     </td>
  </tr>
 </table>
 
-Downside was that there were badges I could not find in either of the libraries. 
+Downside was that there were badges I could not find in either of the libraries.
 Which sucked, and it means they are missing.
 I've opened issue tickets on both libraries, so hopefully they will be added soon.
 
@@ -111,9 +109,9 @@ If you've followed me a while, you know I have _opinions_ on IDE's.
 So I thought I'd showcase the IDE's I prefer also.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white" />
-  <img src="https://img.shields.io/badge/RStudio-75AADB?style=for-the-badge&logo=RStudio&logoColor=white" />
-  <img src="https://img.shields.io/badge/Inkscape-000000?style=for-the-badge&logo=Inkscape&logoColor=white" />
+  <img src="https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white" alt="Visual Studio Code badge" />
+  <img src="https://img.shields.io/badge/RStudio-75AADB?style=for-the-badge&logo=RStudio&logoColor=white" alt="RStudio badge" />
+  <img src="https://img.shields.io/badge/Inkscape-000000?style=for-the-badge&logo=Inkscape&logoColor=white" alt="Inkscape badge" />
 </p>
 
 ### What I do in my down time
@@ -123,11 +121,11 @@ I love lots of things that are not tech related, but finding badges for those wa
 So I decided to stick to tech stuff.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Amazon%20Prime-00A8E1?style=for-the-badge&logo=netflix&logoColor=white" />
-  <img src="https://img.shields.io/badge/Netflix-E50914?style=for-the-badge&logo=netflix&logoColor=white" />
-  <img src="https://img.shields.io/badge/Steam-000000?style=for-the-badge&logo=steam&logoColor=white" />
-  <img src="https://img.shields.io/badge/Spotify-1ED760?&style=for-the-badge&logo=spotify&logoColor=white" />
-  <img src="https://camo.githubusercontent.com/0ff8e3b5f017aed3d006a903cb50b7d7d6fd1fa6bf8e1c020270c6c7c76d0870/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4170706c652b545626636f6c6f723d303030303030266c6f676f3d4170706c652b5456266c6f676f436f6c6f723d464646464646266c6162656c3d" />
+  <img src="https://img.shields.io/badge/Amazon%20Prime-00A8E1?style=for-the-badge&logo=netflix&logoColor=white" alt="Amazon Prime badge" />
+  <img src="https://img.shields.io/badge/Netflix-E50914?style=for-the-badge&logo=netflix&logoColor=white" alt="Netflix badge" />
+  <img src="https://img.shields.io/badge/Steam-000000?style=for-the-badge&logo=steam&logoColor=white" alt="Steam badge" />
+  <img src="https://img.shields.io/badge/Spotify-1ED760?&style=for-the-badge&logo=spotify&logoColor=white" alt="Spotify badge" />
+  <img src="https://img.shields.io/static/v1?style=for-the-badge&message=Apple+TV&color=000000&logo=Apple+TV&logoColor=FFFFFF&label=" alt="Apple TV badge" />
 </p>
 
 But I really would love to add badges for carpentry, ballet, gardening, and cooking.
@@ -138,8 +136,7 @@ I have a blog on my website, and I wanted to showcase some stats from that.
 I already have a [README workflow](https://github.com/drmowinckels/drmowinckels.github.io/blob/main/.github/workflows/render-readme.yml) on my website repository, where a github action renders a `README.Rmd` file to a `README.md` file, which includes some information regarding my blog posts.
 
 Here's where the R stuff comes in!
-The Rmd file includes R code that lists blogpost files,
-and summarises some stats based on that.
+The Rmd file includes R code that lists blogpost files, and summarises some stats based on that.
 The full file can be seen on [the github repo](https://github.com/drmowinckels/DrMowinckels/blob/main/README.Rmd), but I will highlight the part that is relevant for this post.
 
 ````
@@ -235,7 +232,7 @@ data.frame(
 
 
 
-![](github_profile.png)
+![GitHub profile page whose README shows a bio, a GitHub stats card, tables of skill icons, IDE badges, a timeline of published blog posts and streaming service badges.](github_profile.png)
 
 ## Conclusion
 

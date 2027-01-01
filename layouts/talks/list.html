@@ -1,0 +1,59 @@
+{{/*
+  Talks, drawn on the theme's centred alternating spine so the page reads
+  differently from the about page's CV column.
+
+  The entries come from `data/talks.json`, not from content — a talk is a row
+  the author already keeps, harvested from the slide repo by
+  `scripts/get_talks.sh`, and it was never worth a page of its own. Every talk
+  leads somewhere better than a page about it would: its deck.
+
+  So the title and the image both go straight to `url`, and the link row
+  names what is on the other end. That is also what the old site did; the
+  pages were an artefact of the theme move.
+
+  A row supplies title, summary, date, image, button and url. `button` is the
+  word the harvest script found on the slides — "Slides" for a deck, "Video"
+  for a recording — and it chooses the icon.
+*/}}
+
+{{ define "main" }}
+  <div class="plate{{ if .Params.backdrop }} has-backdrop{{ end }}">
+    {{ partial "page-backdrop.html" . }}
+    <header class="measure">
+      <div class="rule"></div>
+      <h1 class="h1">{{ .Title }}</h1>
+      {{- with .Params.lead | default .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    </header>
+
+    {{/* Anything the harvest did not recognise is still a link to the talk,
+         and a deck is what it is nine times in ten. */}}
+    {{- $buttons := dict
+          "video"     (dict "icon" "video" "label" (i18n "talk_video"))
+          "materials" (dict "icon" "code" "label" (i18n "talk_materials")) }}
+    {{- $slides := dict "icon" "presentation" "label" (i18n "talk_slides") }}
+
+    {{- $entries := slice }}
+    {{- range hugo.Data.talks }}
+      {{- $button := index $buttons (lower (.button | default "")) | default $slides }}
+      {{- $entries = $entries | append (dict
+            "date"  (time.AsTime .date)
+            "title" .title
+            "href"  .url
+            "image" .image
+            "lead"  .summary
+            "links" (slice (merge $button (dict "href" .url)))) }}
+    {{- end }}
+
+    {{/* The harvest writes newest first, but it is a shell script walking a
+         directory listing and the partial bands on the order it is given —
+         so the order is asserted here rather than assumed. */}}
+    {{- $entries = sort $entries "date" "desc" }}
+
+    {{- if $entries }}
+      {{ partial "timeline-centred.html" (dict "entries" $entries) }}
+    {{- else }}
+      <p class="lead">{{ i18n "no_posts" }}</p>
+    {{- end }}
+  </div>
+{{ end }}

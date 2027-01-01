@@ -1,25 +1,20 @@
 ---
 title: 'A Rust Crate, an R Package, and One Very Stubborn Windows Crash'
 format: hugo-md
-author: Dr. Mowinckel
 date: '2026-08-01'
 tags:
   - R
-  - rust
-  - extendr
-  - cran
-  - package-development
+  - Rust
+  - package development
 slug: rust-in-r-rambutan
-image: featured.png
-image_alt: >
-  The rambutan R package hex logo. Three spiky rambutan fruits in shades of
-  maroon and dusty pink sit inside a pale pink hexagon; the largest is
-  half-peeled to reveal a smiling white face. The word "rambutan" runs across
-  the bottom in rounded dark red letters.
-seo: |
-  Wrapping the Rust lychee crate in an R package with extendr — deciding to
-  start outside CRAN, embedding a Tokio runtime in R, and the Windows exit crash
-  that took four attempts to fix.
+image:
+  path: featured.png
+  alt: >
+    The rambutan R package hex logo. Three spiky rambutan fruits in shades of
+    maroon and dusty pink sit inside a pale pink hexagon; the largest is
+    half-peeled to reveal a smiling white face. The word "rambutan" runs across
+    the bottom in rounded dark red letters.
+description: "Wrapping the Rust lychee crate in an R package with extendr: starting outside CRAN, a Tokio runtime in R, and a Windows exit crash that took four fixes."
 summary: >
   I had never ported a Rust crate to R, and I wanted more control over link
   checking than I was getting. So I wrapped lychee with extendr. This is the
@@ -49,14 +44,14 @@ There is a newer, more explicit alternative called [savvy](https://github.com/yu
 CRAN has an official policy document, [Using Rust in CRAN packages](https://cran.r-project.org/web/packages/using_rust.html), and it is worth reading in full before you commit to anything.
 Here is what it actually says, so you can check me.
 
-On downloading dependencies at build time: 
+On downloading dependencies at build time:
 
 > Downloading should be avoided if at all possible.
 The package would become uninstallable if the Internet resources are temporarily or permanently unavailable, and CRAN packages are kept available for many years.
 
 The recommended alternative is that "in most cases all the Rust software can be bundled into the package via `cargo vendor`.
 
-On the toolchain: 
+On the toolchain:
 
 > test before submission with at least a two-year-old version of cargo, and preferably one four or more years old.
 
@@ -78,7 +73,7 @@ cargo tree -p lychee-lib --prefix none | sed 's/ (\*)//' | awk '{print $1" "$2}'
 #> 330
 ```
 
-330 transitive dependencies. 
+330 transitive dependencies.
 Now vendor them and see what a CRAN submission would have to carry:
 
 ```sh
@@ -157,22 +152,19 @@ So I went looking for something adjacent.
 A rambutan (_Nephelium lappaceum_) and a lychee (_Litchi chinensis_) are both in the [soapberry family, Sapindaceae](https://en.wikipedia.org/wiki/Rambutan) — same family, spikier packaging.
 That was that.
 
-![The rambutan R package hex logo. Three spiky rambutan fruits in shades of
-  maroon and dusty pink sit inside a pale pink hexagon; the largest is
-  half-peeled to reveal a smiling white face. The word "rambutan" runs across
-  the bottom in rounded dark red letters.](featured.png)
+![The rambutan R package hex logo. Three spiky rambutan fruits in shades of maroon and dusty pink sit inside a pale pink hexagon; the largest is half-peeled to reveal a smiling white face. The word "rambutan" runs across the bottom in rounded dark red letters.](featured.png)
 
 ## Running async Rust from inside R
 
-Rust has async/await in the language, but it ships no engine to run it. 
-An async fn doesn't do anything when you call it — it hands you back a future, which is a description of work rather than work in progress. 
+Rust has async/await in the language, but it ships no engine to run it.
+An async fn doesn't do anything when you call it — it hands you back a future, which is a description of work rather than work in progress.
 Something has to take that description and drive it to completion, and Rust deliberately leaves that to a library.
 
-Tokio is the library almost everyone picks. 
-It's the scheduler, the I/O event loop, and the timers — the part that actually turns "here is a plan to fetch 200 URLs" into 200 URLs being fetched. 
+Tokio is the library almost everyone picks.
+It's the scheduler, the I/O event loop, and the timers — the part that actually turns "here is a plan to fetch 200 URLs" into 200 URLs being fetched.
 `block_on()` is the door between the two worlds: give it a future, it runs the whole thing and hands you a plain value back.
 
-The closest R analogy I have is curl::multi_run() — you queue up a pile of requests, then one loop drives them all concurrently and you get results at the end. 
+The closest R analogy I have is curl::multi_run() — you queue up a pile of requests, then one loop drives them all concurrently and you get results at the end.
 Tokio is that loop, generalised to everything.
 
 Every public function in `lychee-lib` is an `async fn`.
@@ -207,17 +199,6 @@ check_url("https://www.r-project.org")
 That one line goes through four layers before it touches the network, and I found the shape of it genuinely clarifying once I could see it.
 
 ```mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    primaryColor: '#116162'
-    primaryTextColor: '#d9ebec'
-    primaryBorderColor: '#116162'
-    lineColor: '#116162'
-    secondaryColor: '#843c83'
-    tertiaryColor: '#d9ebec'
----
 
 flowchart TD
     subgraph r["R"]
@@ -298,7 +279,7 @@ extendr_module! {
 ```
 
 The types are the interesting part.
-`Vec<String>` is an R character vector. 
+`Vec<String>` is an R character vector.
 `Nullable<f64>` is a numeric that might be `NULL`, which is how R spells "unset" and Rust does not.
 Returning `Result<List, String>` means an `Err` becomes an R error, so a failure in Rust surfaces as `stop()` rather than a crash.
 That mapping is most of what extendr is for.
@@ -354,10 +335,11 @@ But when I pulled the actual test output from the CI artifact, it read:
 
 Every test passed.
 Then the R process exited with `-1073740791`, which is `0xC0000409`, which is `STATUS_STACK_BUFFER_OVERRUN` — Windows' stack-cookie check firing.
-Not a generic failure. A specific, native, "something corrupted memory during teardown" failure.
+Not a generic failure.
+A specific, native, "something corrupted memory during teardown" failure.
 
-The function worked. 
-The result was correct. 
+The function worked.
+The result was correct.
 The process just refused to die politely.
 
 In practice this only bites non-interactive use where someone checks the exit code — `Rscript` in a CI step, basically.
@@ -399,7 +381,8 @@ The problem with a permanently red Windows job is not that it looks bad — it's
 I needed CI that errored on errors I could actually do something about, so that the next real Windows bug would be visible instead of buried under this one.
 Marking it non-blocking bought that.
 
-It still felt bad. I always intended to come back.
+It still felt bad.
+I always intended to come back.
 
 ### The part that actually changed the game
 
@@ -471,14 +454,15 @@ That's a workaround, not a cure, and the `debug_assert!` is there to shout if so
 Three clean runs on the fast debug workflow, against a crash that had been 100% reproducible.
 Then the real thing: the full `R-CMD-check.yaml`, all five matrix targets, 120 tests, vignettes and all.
 
-`windows-latest` passed. 24 minutes and 47 seconds, genuinely green for the first time in the package's history.
+`windows-latest` passed.
+24 minutes and 47 seconds, genuinely green for the first time in the package's history.
 Then I removed the `continue-on-error`, pushed again, and watched it pass as a real blocking check.
 
 ## What I'd tell you before you start
 
 **Decide your distribution channel deliberately, and early.**
 Not necessarily CRAN — but decide, because it determines your MSRV, whether you vendor, and how big a dependency tree you can afford.
-Choosing to defer CRAN is a real strategy. 
+Choosing to defer CRAN is a real strategy.
 Drifting into it by accident is not.
 
 **"It works but the process dies" is a real category of bug.**
@@ -503,7 +487,8 @@ Here's where I have to be honest with you, because the obvious ending to a post 
 urlchecker is already fast.
 It is pure R, it installs instantly, it has no system dependencies at all, and for the CRAN-style check it does the job.
 rambutan installs as a binary now, so that gap is smaller than it was when I started writing this — but it is still a package with a Rust toolchain somewhere in its history, against one that is just R.
-And I have not benchmarked the actual checking. I have a fast async link checker underneath and a strong hunch, which is not the same as a number.
+And I have not benchmarked the actual checking.
+I have a fast async link checker underneath and a strong hunch, which is not the same as a number.
 If you handed me a stopwatch and asked me to justify the trade on speed alone, I could not, because I have not done the measurement.
 
 What I did get is the thing I actually went looking for.

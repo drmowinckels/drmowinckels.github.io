@@ -1,41 +1,51 @@
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
 
 name: Get Talks
+
+permissions:
+  contents: write
+  actions: write
 
 jobs:
   fetch:
     name: Get talks
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Get talks
+      - name: Fetch from talks_repo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cd content/talks && \
-            sh get_talks.sh
+        run: bash scripts/get_talks.sh
 
       - name: Commit and push if changed
+        id: commit
         run: |
-          git diff --quiet || git commit -am "Update talks" && git push
-        env:
-          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+          git add data/talks.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update talks"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # A push made with GITHUB_TOKEN does not trigger other workflows.
       - name: Trigger build
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             await github.rest.actions.createWorkflowDispatch({
-              owner: 'DrMowinckels',
-              repo: 'drmowinckels.github.io',
+              owner: context.repo.owner,
+              repo: context.repo.repo,
               workflow_id: 'build-site.yaml',
               ref: 'main'
             })
-

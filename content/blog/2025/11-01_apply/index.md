@@ -1,34 +1,28 @@
 ---
 doi: 10.5281/zenodo.17501184
 title: 'Mastering Apply: From Matrices to Multidimensional Neuroimaging Data'
-author: Dr. Mowinckel
 date: '2025-11-01'
-format:
-  hugo-md:
-    filters:
-      - ../../../../figure-to-markdown.lua
-categories:
-  - apply-series
+format: hugo-md
 tags:
   - R
   - apply
-  - matrices
-  - arrays
   - neuroimaging
-  - fMRI
+series:
+  - The apply family
 bibliography: reference.bib
 slug: apply-multidimensional
-image: img/mri_3d.png
-image_alt: "3D MRI Volume: Voxel Brain Within a Cube (Simplified)"
+image:
+  path: img/mri_3d.png
+  alt: "3D MRI Volume: Voxel Brain Within a Cube (Simplified)"
 summary: >-
   Deep dive into apply() for matrices and high-dimensional arrays. From basic
   row/column operations to complex fMRI analyses with 5D data. Learn to master
   the MARGIN parameter for neuroimaging and scientific computing.
-seo: Master apply() in R for multidimensional data analysis.
+description: Master apply() in R for multidimensional data analysis.
 ---
 
 
-In my [first apply post](lets-get-applying), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
+In my [first apply post](/blog/2022/lets-get-applying/), I briefly showed `apply()` converting columns to character, but I glossed over what makes `apply()` special.
 Here's the thing: `apply()` is actually quite different from `sapply()` and `mapply()`.
 While those work on lists and vectors, `apply()` is designed specifically for matrices and arrays.
 
@@ -53,7 +47,8 @@ Think of `MARGIN` as telling R "keep these dimensions, collapse everything else.
 That's where the magic happens.
 
 I'm going to be honest - when I first encountered `apply()`, the `MARGIN` parameter confused the heck out of me.
-"Why do I need to specify margins? What does that even mean?"
+"Why do I need to specify margins?
+What does that even mean?"
 But once it clicked, I realized how powerful this function is for working with structured data.
 Understanding `apply()` properly will save you from writing many unnecessary loops when working with matrix-like data.
 
@@ -91,7 +86,8 @@ apply(test_matrix, MARGIN = 1, FUN = sum)
 
     [1] 15 18 21 24
 
-Notice what happened? We got 4 values - one for each row.
+Notice what happened?
+We got 4 values - one for each row.
 `MARGIN = 1` means "for each row, apply the function and give me one result."
 So R took each row, summed up all the values in that row, and gave us back a vector of 4 sums.
 
@@ -117,8 +113,7 @@ Everything else gets collapsed by your function.
 ## Real-world example: Student grades
 
 Okay, let's move beyond toy examples.
-Imagine
-Each row is a student, each column is an assignment.
+Imagine Each row is a student, each column is an assignment.
 This is actually a really common data structure in many fields - observations in rows, variables in columns.
 
 ``` r
@@ -199,7 +194,8 @@ apply(grades, MARGIN = "Student", FUN = mean)
     Student 1 Student 2 Student 3 Student 4 Student 5 
         85.75     89.25     81.50     91.25     81.50 
 
-What about assignment difficulty? We can look at the average score for each assignment by working down the columns:
+What about assignment difficulty?
+We can look at the average score for each assignment by working down the columns:
 
 ``` r
 # Assignment averages (across rows for each column)
@@ -221,7 +217,8 @@ Compare this to what you'd have to do with a for loop - you'd need to initialize
 The function you pass to `apply()` can be anything that makes sense for your data.
 Let's explore some other common operations you might want to do with gradebook data.
 
-Want to know how consistent each student's performance is? Standard deviation tells you that:
+Want to know how consistent each student's performance is?
+Standard deviation tells you that:
 
 ``` r
 # Standard deviation for each student (higher = more variable)
@@ -323,7 +320,8 @@ trends
       Student 1   Student 2   Student 3   Student 4   Student 5 
     -0.10923907  0.02968261  0.74740932 -0.47557147  0.12403473 
 
-Student 3 has the strongest positive trend (0.7474093) - they started rough but ended strong! Good for them.
+Student 3 has the strongest positive trend (0.7474093) - they started rough but ended strong!
+Good for them.
 Student 4 has a negative trend (-0.4755715) - started great but faded.
 Maybe they need some extra help?
 
@@ -766,7 +764,7 @@ image(
 )
 ```
 
-<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" width="720" />
+<img src="index.markdown_strict_files/figure-markdown_strict/group-average-1.png" alt="Viridis heatmap of the group average fMRI signal for axial slice z=20 at timepoint 50, showing a brain outline with the brightest values along the frontal edge" width="720" />
 
 This gives you a 4D array representing the average response across all participants.
 This is your group template - what the "average brain" is doing during this task.
@@ -838,4 +836,5 @@ Just a clear statement of what you want: "for each \[row/column/slice/timepoint\
 This is the power of R's array-oriented thinking.
 Embrace it, and your code will be cleaner, faster, and easier to understand.
 
-Mueckstein, Kai AND Heinzel, Marie AND Görgen. 2024. "\"Modality-Based Multitasking and Practice - fMRI\"." OpenNeuro. <https://doi.org/doi:10.18112/openneuro.ds005038.v1.0.3>.
+Mueckstein, Kai AND Heinzel, Marie AND Görgen. 2024. "\"Modality-Based Multitasking and Practice - fMRI\"."
+OpenNeuro. <https://doi.org/doi:10.18112/openneuro.ds005038.v1.0.3>.

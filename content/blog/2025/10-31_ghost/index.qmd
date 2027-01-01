@@ -1,28 +1,30 @@
 ---
 title: "Neon Ghosts with ggplot2"
-author: Dr. Mowinckel
 date: "2025-10-31"
-categories: 
-  - fun
 tags:
   - R
-  - ggplot2
-  - halloween
+  - plotting
 slug: "neon-ghosts"
-image: index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png
-image_alt: A neon green ghost with glowing eyes and a wiggly mouth on a black background, created using ggplot2 in R.
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-1-1.png
+  alt: A neon green ghost with glowing eyes and a wiggly mouth on a black background, created using ggplot2 in R.
 format: hugo-md
 summary: Make your own glowing, wiggly ghosts in R with a dash of randomness and a lot of neon.
+description: Draw glowing, wiggly neon ghosts in R with ggplot2, using a random shape generator and layered neon glows for a Halloween plot.
 ---
 
-Ever wanted to make a haunted house in R? 
+Ever wanted to make a haunted house in R?
 Here’s a quick and fun way to conjure up a whole gang of neon ghosts using ggplot2.
 Each ghost is a little different — some tall, some stout, all a bit wobbly—thanks to a shape generator that randomizes their size and wiggle.
 
-The plotting function layers up neon glows for the outline, eyes, and mouth, then adds a faint fill and solid black features for that classic ghostly look. 
+The plotting function layers up neon glows for the outline, eyes, and mouth, then adds a faint fill and solid black features for that classic ghostly look.
 Try running it a few times to see what kind of spectral friends you get!
 
 ```{r}
+#| fig-alt:
+#|   - "A neon green ghost with black eyes and a jagged mouth, glowing against a black background"
+#|   - "A neon pink ghost with black eyes and a jagged mouth, glowing against a black background"
+#|   - "A neon blue ghost with black eyes and a jagged mouth, glowing against a black background"
 library(ggplot2)
 library(scales)
 

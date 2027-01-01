@@ -10,20 +10,21 @@ code-summary: Show code
 execute:
   warning: false
   message: false
-author: Dr. Mowinckel
 date: '2026-05-04'
-categories: []
 tags:
   - R
-  - health-data
+  - health data
   - longcovid
+series:
+  - Tracking long COVID with Visible
 slug: visible-year-two
-image: index.markdown_strict_files/figure-markdown_strict/stability-calendar-1.png
-image_alt: >-
-  A calendar heatmap of daily stability scores across two years, with each cell
-  coloured by the day's score. The first year is darker and patchier; the second
-  year is noticeably lighter and more even, especially through the spring of
-  2026.
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/stability-calendar-1.png
+  alt: >-
+    A calendar heatmap of daily stability scores across two years, with each cell
+    coloured by the day's score. The first year is darker and patchier; the second
+    year is noticeably lighter and more even, especially through the spring of
+    2026.
 summary: >
   It's been two years since I started tracking my Long Covid with the Visible
   app, and a year since I last sat down with the data here on the blog. This
@@ -33,27 +34,24 @@ summary: >
   phase-by-phase look at how my morning stability score moves across the
   menstrual cycle all make an appearance, alongside a quick check on whether
   last year's symptom clusters still hold up.
-seo: >-
-  Two years of Long Covid data with the Visible app — calendar heatmaps,
-  ridgeline plots, change-point detection, and stability score across menstrual
-  cycle phases.
+description: "Two years of Long Covid data with the Visible app: calendar heatmaps, ridgeline plots, change-point detection, and stability across menstrual cycle phases."
 ---
 
 
-It's been a full year since I [last dove into my Visible data here](../../../../blog/2025/visible-pca), and almost two since I [first wrote about it](../../../../blog/2025/visible).
+It's been a full year since I [last dove into my Visible data here](/blog/2025/visible-pca), and almost two since I [first wrote about it](/blog/2025/visible).
 A lot has happened in that time --- most importantly, I'm doing *better*.
 Not all the way better, but better.
 Better enough that I sometimes forget for a few hours that I'm sick, which I genuinely could not have said this time last year.
 
 This time, I thought I'd sit down with the same export again --- now with twice as much data --- and try out some new plots and analyses I haven't shown here before.
-I'm not going to re-do everything from before, so go check out [those](../../../../blog/2025/visible) [two](../../../../blog/2025/visible-pca) posts if you want the full backstory and the original analyses.
+I'm not going to re-do everything from before, so go check out [those](/blog/2025/visible) [two](/blog/2025/visible-pca) posts if you want the full backstory and the original analyses.
 What I *do* want to do is look at things year-over-year, see whether my slow improvement actually shows up clearly in the numbers, and try a few techniques I've been itching to play with.
 
 ## Loading two years of data
 
 Getting the data out is exactly as easy as last year --- Visible's "Export Health Data" button still gives a tidy CSV, and the structure hasn't changed.
 So I'll just plug the new export straight into the same cleaning pipeline I built last year.
-If the cleaning steps look unfamiliar, the [first post](../../../../blog/2025/visible) walks through them in detail.
+If the cleaning steps look unfamiliar, the [first post](/blog/2025/visible) walks through them in detail.
 
 Then I'll add a simple `year` indicator that splits the data roughly in half.
 **Year 1** is the period covered by last year's posts (April 2024 -- April 2025), and **Year 2** is everything since (May 2025 -- April 2026).
@@ -320,7 +318,8 @@ The early months of 2024 are dark and patchy --- lots of low scores scattered ne
 By late 2024 the colour is more even, mostly mid-range.
 And then the second half of 2025 onwards is noticeably brighter and more consistent.
 
-You can also see I had a bit of a destabilising period this year. It was around the end of February, and I had just got my Claude Max subscription.
+You can also see I had a bit of a destabilising period this year.
+It was around the end of February, and I had just got my Claude Max subscription.
 I got into a whole frenzy of feeling I could do *all the things* I wanted to but had not been cognitively able to now that I had Claude's help.
 But, yeah, I had a pretty big crash from that, and it took me almost 5 weeks to get back to feeling the same as before that crash.
 
@@ -377,7 +376,7 @@ The early months of 2024 have wide, lumpy distributions, with long tails out to 
 Most of the more recent months are narrower and more symmetric, with the long tails appearing less often.
 
 That tightening is the bit I find most reassuring.
-As I mentioned [last year](../../../../blog/2025/visible), big HRV spikes for me are usually a warning sign that a crash is coming.
+As I mentioned [last year](/blog/2025/visible), big HRV spikes for me are usually a warning sign that a crash is coming.
 So a tighter distribution doesn't just mean "more average days" --- it means fewer of the warning-sign spikes that used to arrive in clusters.
 Fewer spikes and fewer dips is the win here, not just "higher numbers on average".
 

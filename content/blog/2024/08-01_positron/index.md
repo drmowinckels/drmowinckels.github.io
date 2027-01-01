@@ -4,19 +4,17 @@ editor_options:
   markdown: 
     wrap: sentence
 title: Positron IDE - A new IDE for data science
-author: Dr. Mowinckel
 date: '2024-08-01'
-categories: []
 tags:
-  - r
-  - data science
+  - R
   - IDE
-  - positron
-  - vscode
+  - Positron
 slug: "positron"
-image: images/positron-logo.png
+image:
+  path: images/positron-logo.png
+  alt: "Positron logo: a white rounded letter P with a dot at its base on a blue rounded square."
 summary: Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it's a promising tool for data scientists.
-seo: Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio. Learn how to customize Positron and make it work for your projects.
+description: "Discover Positron, the new IDE for data science. Compare its features with VSCode and RStudio, and customize it for your projects."
 ---
 
 *This post was featured on [What's New in R](https://rfortherestofus.com/2024/09/whats-new-in-r-september-9-2024) by [R for the Rest of Us](https://rfortherestofus.com/).*
@@ -72,17 +70,17 @@ There are a lot of similarities to RStudio, in that its divided into various qua
 But it is arranged differently than RStudio, which makes sense since it is, afterall, something else.
 The default setup is as follows:
 
-![](images/positron-02.svg)
+![Annotated Positron welcome screen labelling the activity bar icons (explorer, search, source control, debugger, extensions, profile, settings), the search bar, editor, console panel, session and variables panes.](images/positron-02.svg)
 
 Anyone who has used VScode will notice how similar it is, but with a couple of changes.
 Now we also have an environment pane, and plots pane etc, things that make it easier to work with data and visualization.
-Really, really nice. 
+Really, really nice.
 It also has a specific place at the top right where you choose your interpreter.
 Since it's made for polyglots and data science in general, it's super nice for it to actually search through your system and detect what you have installed and give you the option to choose what you want to use.
 
 Let us have a look at what it looks like when you have a file and project open, and have run some code.
 
-![](images/positron-use.png)
+![Positron with an R Markdown file open, ggseg plot code run in the console below, the variables pane listing a brain atlas object and the plots pane showing the brain atlas plot.](images/positron-use.png)
 
 As you can see, we have everything we want to see all in one place.
 And you don't have to stick with this setup, you can customise as you want, and add as many quadrants as you want!
@@ -104,7 +102,7 @@ I'll go through some of the things I've done to make Positron work for me.
 
 With all the possible extensions, you can also make sure it works the way *you* want it to work.
 *Most* of the extensions for VScode work in Positron, but not all.
-It all depends if the developer of the extension also made it available on [Open VSX](https://open-vsx.org/). 
+It all depends if the developer of the extension also made it available on [Open VSX](https://open-vsx.org/).
 I'll go through some of the extensions I'm using.
 
 #### [Raindbow CSV](https://open-vsx.org/extension/mechatroner/rainbow-csv)
@@ -155,8 +153,7 @@ I always seem to bungle working with PR's locally, and this extension just makes
 ### Command Palette / Keybindings / Keystrokes
 
 The command palette is a great way to find commands, and you can also assign keystrokes to them.
-We can all agree that it's much easier to use a keystroke than to use the mouse, 
-and a good keystroke setup can really make you very much more efficient.
+We can all agree that it's much easier to use a keystroke than to use the mouse, and a good keystroke setup can really make you very much more efficient.
 
 Now, why have I combined all these three things together?
 Because, I don't really understand the difference between them and how they are stored.
@@ -187,7 +184,7 @@ I usually have my hugo server running, and want to see the rendered website, not
 You can also access the command palette from the bottom left corner, where you have the option to edit keystrokes directly.
 You can search terms and edit as you like.
 
-![](images/cmd-palette-1.png) ![](images/cmd-palette-2.png)
+![Positron gear menu opened from the bottom left corner, listing Command Palette, Profiles, Settings, Extensions, Keyboard Shortcuts and Themes.](images/cmd-palette-1.png) ![Positron command palette with an alphabetical list of commands and their keyboard shortcuts.](images/cmd-palette-2.png)
 
 Be aware though!
 One of VScode's (and therefore Positron's) gotcha's is its many keybindings.
@@ -199,7 +196,7 @@ Now, the last thing I will mention is the profiles.
 For those of us with _opinions_ and very idiosyncratic ways of working, this is a great feature.
 You can create different profiles for different projects, and have different settings for each.
 
-![](images/positron-profile.png)
+![Positron gear menu with the Profile submenu expanded, offering Default, Teaching and working profiles, with working checked.](images/positron-profile.png)
 
 Why do I love profiles so much, I can just customize RStudio to exactly what I want?
 True, but when I need to switch to the default setup when teaching, I need to _redo all my settings for one day_ and re-apply them later.
@@ -224,7 +221,7 @@ There are a couple of things I have noticed though, that I'd like to point out.
 ### Rmd rendering
 
 But I have found that working with `Rmd` files is not as smooth as I would like.
-Positron will use Quarto to render `Rmd` files, which is not as great at it as you would think. 
+Positron will use Quarto to render `Rmd` files, which is not as great at it as you would think.
 There is front matter differences and it's not been the greatest.
 If you need an excuse to switch all your `Rmd` to `qmd`, starting to use Positron might give you a kick in the right direction.
 
@@ -242,14 +239,12 @@ So you will need to alter the way you work with hugo websites if you want to use
 ### RStudio projects and the {here}-package
 
 The second this just not working for me are all my RStudio projects.
-Not that things don't work, but I have all my projects set up with the `{here}`-package, 
-and Positron does not seem to adhere to this.
+Not that things don't work, but I have all my projects set up with the `{here}`-package, and Positron does not seem to adhere to this.
 Now, Positron uses workspaces, which are fairly similar to RStudio projects.
 When you open positron in a folder, your working directory in R is set in that folder.
-So far, working with files from that folder is all fine. 
+So far, working with files from that folder is all fine.
 
-The problem arises if you open a sub-directory of your project,
-then {here} will start from that sub-directory, not the main directory of your RStudio project.
+The problem arises if you open a sub-directory of your project, then {here} will start from that sub-directory, not the main directory of your RStudio project.
 This can create some issues depending on how you work and how your project is set up.
 
 That being said, I think there will likely be a way to make magic happen even if this is the case.
@@ -262,12 +257,12 @@ It will have some bugs and issues, and it's not going to be perfect.
 But the team developing it are very resposive and seem genuinely happy for feedback and ideas, so I'm absolutely sure it will become a brilliant product.
 It's already half way there.
 
-If you want to learn more about Positron, there is a [session](https://reg.conf.posit.co/flow/posit/positconf24/publiccatalog/page/publiccatalog/session/1712707493462001KPj8) at this year's posit::conf about it, and I'm sure it will be very interesting.
+If you want to learn more about Positron, there is a [session](https://web.archive.org/web/20250925142831/https://reg.conf.posit.co/flow/posit/positconf24/publiccatalog/page/publiccatalog/session/1712707493462001KPj8) at this year's posit::conf about it, and I'm sure it will be very interesting.
 You can even attend [virtually](https://posit.co/blog/posit-conf-2024-virtual-experience-registration/) for really good prices (or even free given the right circumstances).
 
 And there are several others who have written about this new IDE already, so you can read more about it from [Appsilon](https://www.appsilon.com/post/introducing-positron), [Andrew Heiss](https://www.andrewheiss.com/blog/2024/07/08/fun-with-positron/), and [InfoWorld](https://www.infoworld.com/article/2510428/maker-of-rstudio-launches-new-r-and-python-ide.html).
 There are also lots of [youtube](https://www.youtube.com/results?search_query=positron+IDE) videos already, so you have lots of options to learn more.
 
 Now we need to convince VScode extension developers to make their extensions also published on Open VSX, so we can have all the extensions we need in Positron as well.
-What do you think? 
+What do you think?
 Will you give Positron a go?

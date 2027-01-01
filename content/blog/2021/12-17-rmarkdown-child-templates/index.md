@@ -1,22 +1,21 @@
 ---
 doi: 10.5281/zenodo.13273520
 title: Rmarkdown Child Templates
-author: Athanasia M. Mowinckel
 date: '2021-12-17'
-categories: []
 tags:
-  - knitr
-  - rmarkdown
+  - R Markdown
 output:
   html_document:
     keep_md: yes
 always_allow_html: yes
-image: parent-and-child-md.png
+image:
+  path: parent-and-child-md.png
+  alt: "Grey paper-cut silhouette of a mother and a small child sitting together under an arch of leafy, fruit-laden branches."
 slug: "rmarkdown-child-templates"
 aliases:
   - '/blog/2021-12-17-rmarkdown-child-templates'
 summary: Generate automated reports in Rmarkdown by creating reusable child templates. Learn to call child documents from a main Rmd using knitr and environment variables, enabling efficient and flexible report generation for survey data analysis. Follow this guide to streamline your workflow and reduce repetitive code.
-seo: Automate Rmarkdown reports with reusable child templates. Learn to use knitr for efficient and flexible report generation.
+description: Automate Rmarkdown reports with reusable child templates. Learn to use knitr for efficient and flexible report generation.
 ---
 
 I have recently been working on a set of analyses from a survey at work.
@@ -49,9 +48,10 @@ First off, we will make an Rmd file, by going to File -&gt; New file -&gt; Rmark
 
 ![Image of the RStudio UI showing how to create a new Rmarkdown file](main_pdf.png)
 
-Now we have a main document to create from. This is the document where we will call on other rmarkdown templates to be added.
+Now we have a main document to create from.
+This is the document where we will call on other rmarkdown templates to be added.
 
-I deleted everything in the [main document](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/main-document.Rmd) (we could have just created an empty one in the step before also).
+I deleted everything in the [main document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/content/blog/2021/12-17-rmarkdown-child-templates/main-document.Rmd) (we could have just created an empty one in the step before also).
 
 ```` md
 
@@ -91,7 +91,7 @@ penguins %>%
 
     ## Warning: Removed 2 rows containing missing values (geom_point).
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-2-1.png" alt="Scatter plot of penguin bill depth against bill length, showing distinct clusters of points" width="672" />
 
 ``` r
 library(tidyr)
@@ -120,7 +120,8 @@ penguins %>%
 We did quite a lot here, and I for once don’t intend on digging into the details of what I did.
 You can read lots about [pivoting](https://tidyr.tidyverse.org/articles/pivot.html#longer-2) on the tidyverse pages.
 
-ok. SO we now have an overall plot and table for all the penguins.
+ok.
+SO we now have an overall plot and table for all the penguins.
 But say I want to have one section for each of the three penguins species.
 And lets forget about grouping data and making colours in the plots to easily see the species.
 We want, one chapter per penguin species.
@@ -138,7 +139,7 @@ Since [child documents cannot be parametrised](https://github.com/yihui/knitr/is
 ## Making the child document
 
 Create a new Rmarkdown file like before, and name it something meaningful.
-I’ll call it [`species-child.Rmd`](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/species-child.Rmd), in this case, choose the “Create empty document” in the RStudio UI.
+I’ll call it [`species-child.Rmd`](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/static/blog/2021/12-17-rmarkdown-child-templates/species-child.Rmd), in this case, choose the “Create empty document” in the RStudio UI.
 
 This document will not have any other yaml than the type of output is should contain.
 
@@ -198,7 +199,9 @@ By using the `envir` option in the function, we can provide the species designat
 
 In your main document, add the below code, which creates a new environment, adds an object `species` with the string “Adelie” in it, knits the child document and saves the output to an object in the main document, an then prints the output into the main document.
 
-**NOTE** notice how the code chunk in the main document has `results = 'asis'` specified. This is important. Knitr will create the markdown needed to create the pdf, so the output of the code chunk is actually markdown that we want to be knitted to latex then pdf.
+**NOTE** notice how the code chunk in the main document has `results = 'asis'` specified.
+This is important.
+Knitr will create the markdown needed to create the pdf, so the output of the code chunk is actually markdown that we want to be knitted to latex then pdf.
 
 ```` md
 ```{r, results = 'asis'}
@@ -221,5 +224,5 @@ cat(res, sep = '\n')
 Now, we can copy and paste that code chunk for all three species, and have a neat little report made.
 You can have a look at the documents in the github repo of this post, and hopefully it will make some sense.
 
--   [Main document](https://github.com/Athanasiamo/DrMowinckels/tree/master/content/blog/2021-12-17-rmarkdown-child-templates/main-document.Rmd)
--   [Child document](https://github.com/Athanasiamo/DrMowinckels/tree/master/static/blog/2021-12-17-rmarkdown-child-templates/species-child.Rmd)
+-   [Main document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/content/blog/2021/12-17-rmarkdown-child-templates/main-document.Rmd)
+-   [Child document](https://github.com/drmowinckels/drmowinckels.github.io/tree/main/static/blog/2021/12-17-rmarkdown-child-templates/species-child.Rmd)

@@ -52,7 +52,7 @@ fi
 title=$(fm .title)
 page_path="blog/$(basename "$(dirname "$(dirname "$post")")")/$(fm .slug)"
 url="$SITE/$page_path/"
-alt=$(fm .image_alt)
+alt=$(fm .image.alt)
 tags=$(fm '.tags // [] | .[]' | jq -Rrs 'split("\n") | map(select(. != "") | if ascii_downcase == "r" then "rstats" else . end | "#" + gsub("[^A-Za-z0-9]"; "")) | reduce .[] as $t ([]; if any(.[]; ascii_downcase == ($t | ascii_downcase)) then . else . + [$t] end) | sort_by(. != "#rstats") | join(" ")')
 
 # The site sits behind Cloudflare, which blocks CI runners, so check the deploy via GitHub instead of the URL.
@@ -159,12 +159,16 @@ post_buffer() {
 }
 
 send_newsletter() {
-  local body html payload resp send_at=null
+  local body html payload resp send_at=null cover image=$image
   body=$(fm .summary)
-  html=$(jq -rn --arg body "$body" --arg img "$image" --arg alt "$alt" --arg url "$url" '
-    "<img src=\"" + $img + "\" alt=\"" + ($alt | @html) + "\" width=\"800\" style=\"display:block;max-width:100%;height:auto;margin:0 auto 1em;border-radius:4px\">"
+  # The share card repeats the logo and title the email already shows, so send the post's own cover.
+  cover=$(fm .image.path)
+  if [ -n "$cover" ] && git cat-file -e "FETCH_HEAD:$page_path/$cover" 2>/dev/null; then image="$url$cover"; fi
+  html=$(jq -rn --arg title "$title" --arg body "$body" --arg img "$image" --arg alt "$alt" --arg url "$url" '
+    "<img src=\"" + $img + "\" alt=\"" + ($alt | @html) + "\" width=\"600\" style=\"display:block;max-width:100%;height:auto;margin:0 auto 1em;border-radius:4px\">"
+    + "<h2>" + ($title | @html) + "</h2>"
     + ($body | split("\n\n") | map("<p>" + (. | @html) + "</p>") | join(""))
-    + "<p style=\"text-align:center\"><a href=\"" + $url + "\" style=\"display:inline-block;text-decoration:none;background-color:#0f6261;color:#ffffff;padding:12px 20px;border-radius:4px\">Read the full post</a></p>"')
+    + "<p style=\"text-align:center\"><a class=\"button\" href=\"" + $url + "\" style=\"display:inline-block;text-decoration:none;font-weight:600;background-color:#0e5857;color:#faf6ef;padding:12px 28px;border-radius:4px\">Read the full post</a></p>"')
   [ "$DRY_RUN" = "true" ] || send_at="\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\""
   payload=$(jq -n --arg title "$title" --arg preview "$(fm .summary)" --arg img "$image" \
     --arg alt "$alt" --arg html "$html" --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \

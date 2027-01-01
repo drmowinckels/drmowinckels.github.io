@@ -10,20 +10,17 @@ code-summary: Show code
 execute:
   warning: false
   message: false
-author: Dr. Mowinckel
 date: '2026-06-01'
-categories: []
 tags:
-  - quarto
-  - hugo
-  - lua
-  - blogging
+  - Quarto
+  - Hugo
 slug: quarto-hugo-figures
-image: figure_filter.png
-image_alt: >-
-  A simplified diagram showing a Quarto qmd document on the left flowing through
-  a Lua filter labelled figure-to-markdown into a Hugo theme on the right, with
-  the figure being converted from HTML to a clean markdown image syntax.
+image:
+  path: figure_filter.png
+  alt: >-
+    A simplified diagram showing a Quarto qmd document on the left flowing through
+    a Lua filter labelled figure-to-markdown into a Hugo theme on the right, with
+    the figure being converted from HTML to a clean markdown image syntax.
 summary: >
   My Hugo blog renders Quarto-generated figures with my own theme's image render
   hook, which means I want figures to come out as plain markdown image syntax —
@@ -32,7 +29,7 @@ summary: >
   filter does, how to wire it up either per-document or project-wide via
   `_quarto.yml`, and the small caption convention that makes it work cleanly
   with most Hugo themes.
-seo: >-
+description: >-
   How to convert Quarto figures to clean markdown image syntax for Hugo themes
   using a small Lua filter and _quarto.yml configuration.
 ---
@@ -155,8 +152,10 @@ If so, it pulls out the image source, the alt text, and any separate caption, an
 
 The four branches handle the cases where:
 
-1.  **Both alt and caption exist and differ** --- emit `![alt](src "caption")`. Markdown's title attribute is the slot most Hugo render hooks pick up as the caption text, while the alt text in the brackets becomes the `alt` attribute.
-2.  **Only caption exists** --- use the caption as the alt text. (For Quarto's `hugo-md` output, this is the most common case, because the alt and caption tend to come out identical in the AST.)
+1.  **Both alt and caption exist and differ** --- emit `![alt](src "caption")`.
+    Markdown's title attribute is the slot most Hugo render hooks pick up as the caption text, while the alt text in the brackets becomes the `alt` attribute.
+2.  **Only caption exists** --- use the caption as the alt text.
+    (For Quarto's `hugo-md` output, this is the most common case, because the alt and caption tend to come out identical in the AST.)
 3.  **There's a title but no caption** --- preserve the title as the caption slot.
 4.  **Just alt** --- emit a plain `![alt](src)`.
 
@@ -254,10 +253,18 @@ For most posts, though, a single descriptive `fig-cap` is enough.
 
 There are a few reasons I think it's worth the small bit of setup:
 
-1.  **Consistency across image sources.** Once every figure goes through the same render hook, plot images and prose-embedded images get the same caption styling, lazy loading, srcset, and dark-mode behaviour. No "this image is from a code chunk and renders slightly differently" oddities.
-2.  **Clean diffs in your `index.md`.** When a Quarto render produces simple markdown image lines instead of multi-line HTML blocks, your generated markdown is easier to read and diff. Useful for catching unintended changes when re-rendering.
-3.  **Theme portability.** If you switch Hugo themes one day, the filter keeps working. Themes vary a lot in how they handle raw HTML figures, but virtually all of them support markdown image render hooks.
-4.  **It's tiny.** Fifteen-ish lines of Lua, one entry in `_quarto.yml`. Almost nothing to maintain.
+1.  **Consistency across image sources.**
+    Once every figure goes through the same render hook, plot images and prose-embedded images get the same caption styling, lazy loading, srcset, and dark-mode behaviour.
+    No "this image is from a code chunk and renders slightly differently" oddities.
+2.  **Clean diffs in your `index.md`.**
+    When a Quarto render produces simple markdown image lines instead of multi-line HTML blocks, your generated markdown is easier to read and diff.
+    Useful for catching unintended changes when re-rendering.
+3.  **Theme portability.**
+    If you switch Hugo themes one day, the filter keeps working.
+    Themes vary a lot in how they handle raw HTML figures, but virtually all of them support markdown image render hooks.
+4.  **It's tiny.**
+    Fifteen-ish lines of Lua, one entry in `_quarto.yml`.
+    Almost nothing to maintain.
 
 ## Where to grab the filter
 

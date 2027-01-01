@@ -9,19 +9,20 @@ code-summary: "Show code"
 execute:
   warning: false
   message: false
-author: Dr. Mowinckel
 date: '2026-05-04'
-categories: []
 tags:
   - R
-  - health-data
+  - health data
   - longcovid
+series:
+  - Tracking long COVID with Visible
 slug: "visible-year-two"
-image: index.markdown_strict_files/figure-markdown_strict/stability-calendar-1.png
-image_alt: "A calendar heatmap of daily stability scores across two years, with each cell coloured by the day's score. The first year is darker and patchier; the second year is noticeably lighter and more even, especially through the spring of 2026."
+image:
+  path: index.markdown_strict_files/figure-markdown_strict/stability-calendar-1.png
+  alt: "A calendar heatmap of daily stability scores across two years, with each cell coloured by the day's score. The first year is darker and patchier; the second year is noticeably lighter and more even, especially through the spring of 2026."
 summary: |
   It's been two years since I started tracking my Long Covid with the Visible app, and a year since I last sat down with the data here on the blog. This post is a follow-up — same data, but now with twice as much of it, a clearer improvement arc, and some new plots and analyses I hadn't tried before. Calendar heatmaps, ridgeline plots, change-point detection, and a phase-by-phase look at how my morning stability score moves across the menstrual cycle all make an appearance, alongside a quick check on whether last year's symptom clusters still hold up.
-seo: "Two years of Long Covid data with the Visible app — calendar heatmaps, ridgeline plots, change-point detection, and stability score across menstrual cycle phases."
+description: "Two years of Long Covid data with the Visible app: calendar heatmaps, ridgeline plots, change-point detection, and stability across menstrual cycle phases."
 ---
 
 ```{r}
@@ -430,9 +431,10 @@ The early months of 2024 are dark and patchy — lots of low scores scattered ne
 By late 2024 the colour is more even, mostly mid-range.
 And then the second half of 2025 onwards is noticeably brighter and more consistent.
 
-You can also see I had a bit of a destabilising period this year. It was around the end of February, and I had just got my Claude Max subscription.
+You can also see I had a bit of a destabilising period this year.
+It was around the end of February, and I had just got my Claude Max subscription.
 I got into a whole frenzy of feeling I could do _all the things_ I wanted to but had not been cognitively able to now that I had Claude's help.
-But, yeah, I had a pretty big crash from that, and it took me almost 5 weeks to get back to feeling the same as before that crash. 
+But, yeah, I had a pretty big crash from that, and it took me almost 5 weeks to get back to feeling the same as before that crash.
 
 I keep returning to this plot.
 It's the most honest visual summary of "how the last two years have been" that I've made.
@@ -488,7 +490,7 @@ As I mentioned [last year](/blog/2025/visible), big HRV spikes for me are usuall
 So a tighter distribution doesn't just mean "more average days" — it means fewer of the warning-sign spikes that used to arrive in clusters.
 Fewer spikes and fewer dips is the win here, not just "higher numbers on average".
 
-That being said, the last couple months look a little worse again, which is likely because I have been increasing activity quite a lot. 
+That being said, the last couple months look a little worse again, which is likely because I have been increasing activity quite a lot.
 I might need to remember to give myself a little more rest once in a while.
 
 ## When did things actually turn?
@@ -570,9 +572,9 @@ Despite asking for up to four change points, the algorithm only commits to **one
 That's almost exactly when I went into rehab, and the period right after when my stability score quietly settled into a higher, less chaotic regime.
 
 Honestly, I find this surprising.
-I have a very clear timeline in my head and journal, corroborated by my wife, that my improvement started earlier. 
+I have a very clear timeline in my head and journal, corroborated by my wife, that my improvement started earlier.
 The slope kind of looks like that too, but it seems the stability data does not have enough variation in it to show this.
-This makes sense, its just a 5-point scale. 
+This makes sense, its just a 5-point scale.
 We likely need data with more variability in the measurement to get a clearer answer.
 
 ### Does HRV agree?
@@ -1375,7 +1377,7 @@ I want to rely on my own personal experience and how my body feels, now that I h
 Like I learned from my smart watch, I have learned lessons from the Visible app.
 Now, its time to rely on my self.
 
-However, seeing the possible downward trends in my HRV (increased spread in measurements and lowering of my mean level), I will continue taking measurements untill I am certain that is not what is happening. 
+However, seeing the possible downward trends in my HRV (increased spread in measurements and lowering of my mean level), I will continue taking measurements untill I am certain that is not what is happening.
 
 After all, what is the point of these analyses if not to help me make decisions to improve my recovery?
 
