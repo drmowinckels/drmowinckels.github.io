@@ -1,4 +1,4 @@
-{{- $pubs := hugo.Data.publications -}}
+{{- $pubs := sort (partial "data-entries.html" "publications") "date" "desc" -}}
 {{- $maxAuthors := 4 -}}
 <ol class="publications">
   {{- range $pubs }}

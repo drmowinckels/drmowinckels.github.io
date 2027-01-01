@@ -51,7 +51,7 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
 }
 
 DATA_SCHEMAS = {
-    "packages.json": {
+    "packages": {
         "name": str,
         "title": str,
         "description": str,
@@ -59,14 +59,14 @@ DATA_SCHEMAS = {
         "source": "url?",
         "docs": "url?",
     },
-    "publications.json": {
+    "publications": {
         "title": str,
         "year": int,
         "venue": str,
         "url": "url",
         "authors": list,
     },
-    "talks.json": {"title": str, "date": str, "url": "url"},
+    "talks": {"title": str, "date": str, "url": "url"},
 }
 
 FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|\Z)", re.S | re.M)
@@ -209,33 +209,31 @@ def check_source():
             aliases[key] = path.relative_to(ROOT)
 
     for name, schema in DATA_SCHEMAS.items():
-        path = DATA / name
-        try:
-            records = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as error:
-            problem(path, f"cannot be read as JSON: {error}")
-            continue
-        if not isinstance(records, list) or not records:
-            problem(path, "should be a non-empty list of records")
-            continue
-        for i, record in enumerate(records):
-            if not isinstance(record, dict):
-                problem(path, f"record {i} is not an object: {record!r}")
+        files = sorted((DATA / name).glob("*.json"))
+        if not files:
+            problem(DATA / name, "should hold one JSON file per record")
+        for path in files:
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as error:
+                problem(path, f"cannot be read as JSON: {error}")
                 continue
-            label = f"record {i} ({record.get('title') or record.get('name') or '?'})"
+            if not isinstance(record, dict):
+                problem(path, f"is not an object: {record!r}")
+                continue
             for field, kind in schema.items():
                 value = record.get(field)
                 if kind == "url?" and value is None:
                     continue
                 if kind in ("url", "url?"):
                     if not (isinstance(value, str) and re.match(r"https?://\S+$", value)):
-                        problem(path, f"{label}: {field} is not an http(s) URL: {value!r}")
+                        problem(path, f"{field} is not an http(s) URL: {value!r}")
                 elif (
                     not isinstance(value, kind)
                     or (kind is int and isinstance(value, bool))
                     or (kind is str and not value.strip())
                 ):
-                    problem(path, f"{label}: {field} should be a non-empty {kind.__name__}, got {value!r}")
+                    problem(path, f"{field} should be a non-empty {kind.__name__}, got {value!r}")
 
 
 class BodyImages(HTMLParser):

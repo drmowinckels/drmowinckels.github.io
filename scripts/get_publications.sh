@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Writes data/publications.json from OpenAlex, keyed on ORCID.
+# Writes data/publications/ (one file per work, named after its DOI) and
+# data/metrics/publications.json (citation counts) from OpenAlex, keyed on ORCID.
 # Keeps peer-reviewed journal work and theses; drops the Zenodo blog DOIs,
 # software, datasets, errata, author responses and repository duplicates.
 set -euo pipefail
 
 orcid="0000-0002-5756-0223"
-out="$(dirname "$0")/../data/publications.json"
+here="$(dirname "$0")"
+entries_file=$(mktemp)
+trap 'rm -f "$entries_file"' EXIT
 url="https://api.openalex.org/works?filter=author.orcid:${orcid}&per_page=200&sort=publication_date:desc"
 
 response=$(curl -fsS "$url")
@@ -26,6 +29,7 @@ jq --arg orcid "https://orcid.org/${orcid}" '
     | {
         title,
         year: .publication_year,
+        date: .publication_date,
         venue: (if .type == "dissertation" then "Thesis"
                 else .primary_location.source.display_name end),
         url: (.doi // .primary_location.landing_page_url),
@@ -34,6 +38,7 @@ jq --arg orcid "https://orcid.org/${orcid}" '
                    | { name: .author.display_name,
                        me: (.author.orcid == $orcid) } ]
       }
-  ]' <<<"$response" >"$out"
+  ]' <<<"$response" >"$entries_file"
 
-echo "$(jq length "$out") publications → $out"
+bash "$here/split_data.sh" "$entries_file" publications \
+  '.url // .title | sub("^https?://(dx\\.)?doi\\.org/"; "")' cited_by

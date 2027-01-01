@@ -1,0 +1,11 @@
+{{- /* The entries in data/<name>/, one file each, as a slice, with the counts
+       from data/metrics/<name>.json merged back in. Callers sort: a folder
+       of files has no order of its own.
+
+       {{ $pubs := partial "data-entries.html" "publications" }} */ -}}
+{{- $metrics := index (hugo.Data.metrics | default dict) . | default dict -}}
+{{- $entries := slice -}}
+{{- range $file, $entry := index hugo.Data . -}}
+  {{- $entries = $entries | append (merge $entry (index $metrics $file | default dict)) -}}
+{{- end -}}
+{{- return $entries -}}

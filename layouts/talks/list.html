@@ -2,7 +2,7 @@
   Talks, drawn on the theme's centred alternating spine so the page reads
   differently from the about page's CV column.
 
-  The entries come from `data/talks.json`, not from content — a talk is a row
+  The entries come from `data/talks/`, not from content — a talk is a row
   the author already keeps, harvested from the slide repo by
   `scripts/get_talks.sh`, and it was never worth a page of its own. Every talk
   leads somewhere better than a page about it would: its deck.
@@ -34,7 +34,7 @@
     {{- $slides := dict "icon" "presentation" "label" (i18n "talk_slides") }}
 
     {{- $entries := slice }}
-    {{- range hugo.Data.talks }}
+    {{- range sort (partial "data-entries.html" "talks") "slug" "desc" }}
       {{- $button := index $buttons (lower (.button | default "")) | default $slides }}
       {{- $entries = $entries | append (dict
             "date"  (time.AsTime .date)
@@ -45,9 +45,9 @@
             "links" (slice (merge $button (dict "href" .url)))) }}
     {{- end }}
 
-    {{/* The harvest writes newest first, but it is a shell script walking a
-         directory listing and the partial bands on the order it is given —
-         so the order is asserted here rather than assumed. */}}
+    {{/* One file per talk has no order of its own, and the partial bands
+         on the order it is given. Slug first settles talks on the same day,
+         as the slide folders sort; sort is stable. */}}
     {{- $entries = sort $entries "date" "desc" }}
 
     {{- if $entries }}

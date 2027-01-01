@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Writes data/talks.json from the front matter of each deck in talks_repo.
+# Writes data/talks/ (one file per deck, named after its folder) from the
+# front matter of each deck in talks_repo.
 # Needs gh (authenticated), yq and jq.
 set -euo pipefail
 
 owner=drmowinckels
 repo=talks_repo
-out="$(dirname "$0")/../data/talks.json"
+here="$(dirname "$0")"
+entries_file=$(mktemp)
+trap 'rm -f "$entries_file"' EXIT
 raw="https://raw.githubusercontent.com/$owner/$repo/main/slides"
 
 folders=$(gh api "repos/$owner/$repo/contents/slides" \
@@ -33,6 +36,7 @@ for folder in $folders; do
     --arg site "https://drmowinckels.io/$repo/slides" '
     def blank: . == null or . == "";
     {
+      slug: $folder,
       title,
       summary: (.subtitle | if blank then null else gsub("^[-[:space:]]+|[-[:space:]]+$"; "") end),
       date: ($folder | split("-")[0] | gsub("\\."; "-")),
@@ -46,10 +50,9 @@ for folder in $folders; do
 done
 
 if [ ${#entries[@]} -eq 0 ]; then
-  echo "No talks found; leaving $out untouched" >&2
+  echo "No talks found; leaving data/talks untouched" >&2
   exit 1
 fi
 
-printf '%s\n' "${entries[@]}" | jq -s '.' >"$out.tmp"
-mv "$out.tmp" "$out"
-echo "${#entries[@]} talks → $out"
+printf '%s\n' "${entries[@]}" | jq -s '.' >"$entries_file"
+bash "$here/split_data.sh" "$entries_file" talks '.slug'

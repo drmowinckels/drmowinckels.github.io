@@ -25,11 +25,9 @@ Body.
 """
 
 GOOD_DATA = {
-    "packages.json": [
-        {"name": "p", "title": "P", "description": "d", "on_cran": True, "source": None, "docs": "https://x.org"}
-    ],
-    "publications.json": [{"title": "T", "year": 2020, "venue": "V", "url": "https://doi.org/x", "authors": ["A"]}],
-    "talks.json": [{"title": "T", "date": "2020-01-01", "url": "https://x.org"}],
+    "packages": {"name": "p", "title": "P", "description": "d", "on_cran": True, "source": None, "docs": "https://x.org"},
+    "publications": {"title": "T", "year": 2020, "venue": "V", "url": "https://doi.org/x", "authors": ["A"]},
+    "talks": {"title": "T", "date": "2020-01-01", "url": "https://x.org"},
 }
 
 
@@ -37,8 +35,8 @@ class Site:
     def __init__(self):
         self.dir = tempfile.TemporaryDirectory()
         self.root = Path(self.dir.name)
-        for name, records in GOOD_DATA.items():
-            self.write(f"data/{name}", json.dumps(records))
+        for name, record in GOOD_DATA.items():
+            self.write(f"data/{name}/one.json", json.dumps(record))
 
     def write(self, rel, text):
         path = self.root / rel
@@ -129,8 +127,8 @@ class SourceChecks(unittest.TestCase):
 
     def test_data_records_are_checked(self):
         self.site.post()
-        self.site.write("data/talks.json", json.dumps([{"title": "T", "date": "2020", "url": "not a url"}]))
-        self.assertEqual(self.site.check_source(), ["record 0 (T): url is not an http(s) URL: 'not a url'"])
+        self.site.write("data/talks/one.json", json.dumps({"title": "T", "date": "2020", "url": "not a url"}))
+        self.assertEqual(self.site.check_source(), ["url is not an http(s) URL: 'not a url'"])
 
     def test_tags_must_be_a_list_of_words(self):
         self.site.post(GOOD_POST.replace("tags: [R]", "tags: R"))
@@ -185,26 +183,26 @@ class SourceChecks(unittest.TestCase):
         self.site.write("content/talks/_index.md", "---\n---\n")
         self.assertEqual(self.site.check_source(), [])
 
-    def test_a_data_file_must_hold_records(self):
+    def test_a_data_folder_must_hold_records(self):
         self.site.post()
-        self.site.write("data/talks.json", "[]")
-        self.site.write("data/publications.json", json.dumps([["not", "a", "record"]]))
+        (self.site.root / "data/talks/one.json").unlink()
+        self.site.write("data/publications/one.json", json.dumps(["not", "a", "record"]))
         self.assertCountEqual(
             self.site.check_source(),
-            ["should be a non-empty list of records", "record 0 is not an object: ['not', 'a', 'record']"],
+            ["should hold one JSON file per record", "is not an object: ['not', 'a', 'record']"],
         )
 
     def test_a_year_is_a_number_not_a_flag(self):
         self.site.post()
-        record = dict(GOOD_DATA["publications.json"][0], year=True)
-        self.site.write("data/publications.json", json.dumps([record]))
-        self.assertEqual(self.site.check_source(), ["record 0 (T): year should be a non-empty int, got True"])
+        record = dict(GOOD_DATA["publications"], year=True)
+        self.site.write("data/publications/one.json", json.dumps(record))
+        self.assertEqual(self.site.check_source(), ["year should be a non-empty int, got True"])
 
     def test_optional_package_urls_may_be_null_but_not_junk(self):
         self.site.post()
-        record = dict(GOOD_DATA["packages.json"][0], docs="ftp://x")
-        self.site.write("data/packages.json", json.dumps([record]))
-        self.assertEqual(self.site.check_source(), ["record 0 (P): docs is not an http(s) URL: 'ftp://x'"])
+        record = dict(GOOD_DATA["packages"], docs="ftp://x")
+        self.site.write("data/packages/one.json", json.dumps(record))
+        self.assertEqual(self.site.check_source(), ["docs is not an http(s) URL: 'ftp://x'"])
 
 
 class BuiltChecks(unittest.TestCase):
