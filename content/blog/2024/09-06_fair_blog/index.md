@@ -8,6 +8,7 @@ title: Making your blog FAIR
 date: "2024-09-06"
 tags:
   - R
+  - R Weekly highlight
   - open science
   - GitHub
 slug: fair-blog

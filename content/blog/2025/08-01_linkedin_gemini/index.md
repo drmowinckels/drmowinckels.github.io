@@ -10,6 +10,7 @@ execute:
   cache: true
 tags:
   - R
+  - R Weekly highlight
   - API
 slug: linkedin_gemini
 image:

@@ -4,6 +4,7 @@ title: Let's Get Apply'ing
 date: '2022-11-07'
 tags:
   - R
+  - R Weekly highlight
   - apply
 series:
   - The apply family

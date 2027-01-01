@@ -4,6 +4,7 @@ title: Teaching you - teaching me
 date: '2024-02-01'
 tags:
   - R
+  - R Weekly highlight
   - teaching
 slug: "teaching-unlocks"
 summary: Teaching is rewarding, especially in coding workshops. Reflecting on experiences from Digital Scholarship Days at the University of Oslo, I learned valuable lessons from learners about Quarto slides, project management, and teaching challenges. Continuous improvement in teaching methods benefits both instructors and learners.

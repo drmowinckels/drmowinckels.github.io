@@ -6,6 +6,7 @@ format: hugo-md
 date: "2026-11-26"
 tags:
   - R
+  - R Weekly highlight
   - package development
 slug: not-cran
 description: |

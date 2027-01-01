@@ -41,6 +41,11 @@ summary: Brief Summary of the post, longer than SEO, narrative form.
 ---
 ```
 
+A post published on another site (rOpenSci, The Carpentries) gets a page with no body, `layout: redirect`, `sitemap: {disable: true}` and an `external:` map of `url` and `site`.
+It gets a garnet card that links straight to the original, and no DOI or announcement.
+
+Add the tag `R Weekly highlight` once an issue of R Weekly lists the post under its Highlight heading.
+
 ## Hugo Development
 
 Use `/hugo-site` for site structure changes, theme modifications, or layout work.

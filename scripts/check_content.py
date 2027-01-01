@@ -27,7 +27,7 @@ ALLOWED_TAGS = {
     "advent calendar", "AI", "API", "apply", "blogdown", "debugging", "ggseg", "git", "GitHub",
     "GitHub Actions", "health data", "Hugo", "IDE", "longcovid", "mecfs", "neuroimaging",
     "open science", "package development", "plotting", "Positron", "Quarto", "R", "R Markdown",
-    "reflections", "RStudio", "Rust", "statistics", "teaching", "tooling",
+    "R Weekly highlight", "reflections", "RStudio", "Rust", "statistics", "teaching", "tooling",
 }
 BLOG_KEYS = set(BLOG_REQUIRED) | {
     "aliases",
@@ -43,10 +43,13 @@ BLOG_KEYS = set(BLOG_REQUIRED) | {
     "draft",
     "editor_options",
     "execute",
+    "external",
     "format",
     "image",
+    "layout",
     "output",
     "series",
+    "sitemap",
     "toc",
 }
 
@@ -155,6 +158,20 @@ def check_post(path, fm):
             if isinstance(tag, str) and tag not in ALLOWED_TAGS:
                 problem(path, f"tag {tag!r} is not one of the site's tags (see ALLOWED_TAGS)")
     check_image(path, fm)
+    check_external(path, fm)
+
+
+def check_external(path, fm):
+    """external is where a post was published, and its page only redirects there."""
+    external = fm.get("external")
+    if (external is not None) != (fm.get("layout") == "redirect"):
+        problem(path, "external and layout: redirect go together")
+    if external is None:
+        return
+    if not isinstance(external, dict) or set(external) != {"url", "site"} or not all(external.values()):
+        problem(path, f"external should be a map of url and site, got {external!r}")
+    elif not re.match(r"https?://\S+$", str(external["url"])):
+        problem(path, f"external url is not an http(s) URL: {external['url']!r}")
 
 
 SYNCED_KEYS = ("title", "date", "slug", "tags", "series", "summary", "description", "image")

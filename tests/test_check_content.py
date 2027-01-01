@@ -172,6 +172,19 @@ class SourceChecks(unittest.TestCase):
         self.site.write("content/blog/2025/a-post/index.qmd", GOOD_POST.replace("alt: A bar chart.", "alt: A line chart."))
         self.assertEqual(self.site.check_source(), ["image differs from index.qmd; re-render, or copy it across"])
 
+    def test_a_post_published_elsewhere_redirects_there(self):
+        external = "layout: redirect\nexternal:\n  url: https://x.org/post/\n  site: X\nslug: a-post\n"
+        self.site.post(GOOD_POST.replace("slug: a-post\n", external))
+        self.assertEqual(self.site.check_source(), [])
+        for broken, message in (
+            (external.replace("layout: redirect\n", ""), "external and layout: redirect go together"),
+            ("layout: redirect\nslug: a-post\n", "external and layout: redirect go together"),
+            (external.replace("  site: X\n", ""), "external should be a map of url and site, got {'url': 'https://x.org/post/'}"),
+            (external.replace("https://x.org/post/", "x.org"), "external url is not an http(s) URL: 'x.org'"),
+        ):
+            self.site.post(GOOD_POST.replace("slug: a-post\n", broken))
+            self.assertEqual(self.site.check_source(), [message])
+
     def test_a_single_string_alias_counts_as_one_alias(self):
         self.site.post(GOOD_POST.replace("slug: a-post\n", "slug: a-post\naliases: /old/\n"))
         self.assertEqual(self.site.check_source(), [])
