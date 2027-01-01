@@ -1,0 +1,1 @@
+document.querySelectorAll(".r-universe-count").forEach(async e=>{const{universe:t,prefix:n="",exclude:s=""}=e.dataset,o=new Set(s.split(/\s+/));try{const s=await fetch(`https://${t}.r-universe.dev/api/packages`);if(!s.ok)return;const i=(await s.json()).filter(e=>e.Title&&e.Package.startsWith(n)&&!o.has(e.Package)).length;i&&(e.textContent=i)}catch{}})

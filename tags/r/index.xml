@@ -1,376 +1,381 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>R on Dr. Mowinckel&#39;s</title>
-    <link>https://drmowinckels.io/tags/r/</link>
-    <description>Recent content in R on Dr. Mowinckel&#39;s</description>
-    <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 20:11:04 +0100</lastBuildDate>
-    <atom:link href="https://drmowinckels.io/tags/r/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>The NOT_CRAN Line I Don&#39;t Remember Writing</title>
-      <link>https://drmowinckels.io/blog/2026/not-cran/</link>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/not-cran/</guid>
-      <description>While getting the ggsegverse ready for CRAN, my &lt;code&gt;--as-cran&lt;/code&gt; checks went red in ways CRAN would never see. The culprit was a single &lt;code&gt;NOT_CRAN=TRUE&lt;/code&gt; in my &lt;code&gt;.Renviron&lt;/code&gt; that I have no memory of writing. Here is what that variable actually does, why it turned out to be useful, and the small change that made it stop lying to me.</description>
-    </item>
-    <item>
-      <title>Why ggseg Atlases Became Function Calls</title>
-      <link>https://drmowinckels.io/blog/2026/atlases-as-functions/</link>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/atlases-as-functions/</guid>
-      <description>Re-exporting lazy-loaded datasets is not possible in R-packages, since they don&amp;rsquo;t exist in a package&amp;rsquo;s namespace. This created a conundrum for me as I was reinventing how the ggseg-ecosystem would look like in the future. Here, I walk through the problem and solution I ended up with, with the help of good colleagues in rOpenSci.</description>
-    </item>
-    <item>
-      <title>A Rust Crate, an R Package, and One Very Stubborn Windows Crash</title>
-      <link>https://drmowinckels.io/blog/2026/rust-in-r-rambutan/</link>
-      <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/rust-in-r-rambutan/</guid>
-      <description>I had never ported a Rust crate to R, and I wanted more control over link checking than I was getting. So I wrapped lychee with extendr. This is the whole trip: why I started outside CRAN on purpose, how you run async Rust from inside R, the Windows crash that took four attempts to fix, and an honest look at whether the result was actually worth it.</description>
-    </item>
-    <item>
-      <title>Two Years of Visible: New Angles on the Long Covid Data</title>
-      <link>https://drmowinckels.io/blog/2026/visible-year-two/</link>
-      <pubDate>Mon, 04 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/visible-year-two/</guid>
-      <description>It&amp;rsquo;s been two years since I started tracking my Long Covid with the Visible app, and a year since I last sat down with the data here on the blog. This post is a follow-up — same data, but now with twice as much of it, a clearer improvement arc, and some new plots and analyses I hadn&amp;rsquo;t tried before. Calendar heatmaps, ridgeline plots, change-point detection, and a phase-by-phase look at how my morning stability score moves across the menstrual cycle all make an appearance, alongside a quick check on whether last year&amp;rsquo;s symptom clusters still hold up.</description>
-    </item>
-    <item>
-      <title>Why Every R Package Wrapping External Tools Needs a sitrep() Function</title>
-      <link>https://drmowinckels.io/blog/2026/sitrep-functions/</link>
-      <pubDate>Mon, 02 Feb 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/sitrep-functions/</guid>
-      <description>Stop playing &amp;ldquo;diagnostics ping-pong&amp;rdquo; with your users. This post explores why the _sitrep() (situation report) pattern — popularized by the usethis package — is a game-changer for R packages wrapping APIs or external software. Learn how to build structured validation functions that power both early error-handling and comprehensive system reports, featuring real-world implementation examples from the meetupr and freesurfer packages.</description>
-    </item>
-    <item>
-      <title>Year in review — 2025</title>
-      <link>https://drmowinckels.io/blog/2026/year-in-review-2025/</link>
-      <pubDate>Mon, 19 Jan 2026 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2026/year-in-review-2025/</guid>
-      <description>A year of deliberate work despite post-COVID recovery: API explorations with httr2, the R Package Development Advent Calendar, ggseg improvements, and looking ahead to 2026.</description>
-    </item>
-    <item>
-      <title>R Package Development Advent Calendar 2025: A Complete Journey</title>
-      <link>https://drmowinckels.io/blog/2025/rpackage-dev-calendar/</link>
-      <pubDate>Sun, 28 Dec 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/rpackage-dev-calendar/</guid>
-      <description>A comprehensive guide to modern R package development, covering setup, documentation, testing, CI/CD, and CRAN submission, a summary of a social media advent calendar.</description>
-    </item>
-    <item>
-      <title>Mastering Apply: From Matrices to Multidimensional Neuroimaging Data</title>
-      <link>https://drmowinckels.io/blog/2025/apply-multidimensional/</link>
-      <pubDate>Sat, 01 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/apply-multidimensional/</guid>
-      <description>Deep dive into apply() for matrices and high-dimensional arrays. From basic row/column operations to complex fMRI analyses with 5D data. Learn to master the MARGIN parameter for neuroimaging and scientific computing.</description>
-    </item>
-    <item>
-      <title>Neon Ghosts with ggplot2</title>
-      <link>https://drmowinckels.io/blog/2025/neon-ghosts/</link>
-      <pubDate>Fri, 31 Oct 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/neon-ghosts/</guid>
-      <description>Make your own glowing, wiggly ghosts in R with a dash of randomness and a lot of neon.</description>
-    </item>
-    <item>
-      <title>Mapply: When You Need to Iterate Over Multiple Inputs</title>
-      <link>https://drmowinckels.io/blog/2025/mapply/</link>
-      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/mapply/</guid>
-      <description>Learn when and how to use mapply for applying functions with multiple varying arguments. This guide shows practical examples of processing data when you need to pair multiple inputs element-wise.</description>
-    </item>
-    <item>
-      <title>Hugo modules vs. Git submodules: manage your website more easily</title>
-      <link>https://drmowinckels.io/blog/2025/submodules/</link>
-      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/submodules/</guid>
-      <description>Explore the dynamics of Hugo modules and Git submodules in managing site dependencies efficiently. I go through their features, advantages, and practical  applications in web development, centering on my experience with Hugo and Git.</description>
-    </item>
-    <item>
-      <title>Automate LinkedIn Carousels with R and Gemini</title>
-      <link>https://drmowinckels.io/blog/2025/linkedin_gemini/</link>
-      <pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/linkedin_gemini/</guid>
-      <description>Learn how to automate LinkedIn carousel creation with R and the free Gemini API. This post details a complete workflow, from connecting to the API and summarizing a blog post into structured points, to generating a custom Quarto document ready for manual review and posting.</description>
-    </item>
-    <item>
-      <title>Decoding OAuth2 M2M with httr2: Client Setup &amp; API Testing</title>
-      <link>https://drmowinckels.io/blog/2025/httr2_client/</link>
-      <pubDate>Tue, 01 Jul 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/httr2_client/</guid>
-      <description>This post details the process of setting up an OAuth2 Machine-to-Machine (M2M) client using the httr2 package in R.  It covers client creation, handling authentication flows, and comprehensively testing API calls using the vcr package for request recording and testthat for mocking functions to ensure robust and reliable package development.</description>
-    </item>
-    <item>
-      <title>Unmasking Long Covid: PCA &amp; Clustering Analysis of Symptom Syndromes</title>
-      <link>https://drmowinckels.io/blog/2025/visible-pca/</link>
-      <pubDate>Mon, 02 Jun 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/visible-pca/</guid>
-      <description>This blog post delves into the my personal Long Covid data, collected via the Visible app, using Principal Component Analysis (PCA). I detail four key clusters: Menstruation, Exertion, Emotional, and Neurological and then compare these clusters to the principal components derived from PCA. The analysis aims to provide a validated, data-driven framework for exploring my symptoms during this condition, using clear visualisations to showcase the results.</description>
-    </item>
-    <item>
-      <title>A year with Visible Long-Covid Tracking</title>
-      <link>https://drmowinckels.io/blog/2025/visible/</link>
-      <pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/visible/</guid>
-      <description>This post dives into a year of tracking Long Covid symptoms and progress using the Visible app. Dr. Mowinckel, a quantitative scientist, shares their experience monitoring heart rate, heart rate variability (HRV), daily symptoms, and functional capacity using the app&amp;rsquo;s features and the FUNCAP27 questionnaire. Discover how this data provides insights into pacing strategies, identifies potential warning signs like HRV spikes, and reveals meaningful clusters of interconnected symptoms and experiences. Explore the journey of living with and managing Long Covid through the lens of personal health data.</description>
-    </item>
-    <item>
-      <title>Positron: current joys and pains</title>
-      <link>https://drmowinckels.io/blog/2025/positron-debugging/</link>
-      <pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/positron-debugging/</guid>
-      <description>After 6 months, Positron&amp;rsquo;s modern interface, polyglot support, &amp;amp; viewers are loved. Debugger quirks persist: console hangs, history issues, &amp;amp; tab focus. Data viewer lacks list support &amp;amp; labeled data. Despite pains, Positron&amp;rsquo;s potential shines.</description>
-    </item>
-    <item>
-      <title>Harness Local LLMs and GitHub Copilot for Enhanced R Package Development</title>
-      <link>https://drmowinckels.io/blog/2025/ollama/</link>
-      <pubDate>Mon, 03 Mar 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/ollama/</guid>
-      <description>In this post I explore local large language models (LLMs) with R for code assistance, using tools like chores, ensure, gander, and continue in Positron. The post explores R options and keybindings for various tools, adjusting settings to optimize performance. Lastly, I switch to GitHub Copilot for better results, encountering rate limits but finding workarounds to control autocomplete triggers.</description>
-    </item>
-    <item>
-      <title>Cracking the LinkedIn API through R</title>
-      <link>https://drmowinckels.io/blog/2025/linkedin-api/</link>
-      <pubDate>Sat, 01 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2025/linkedin-api/</guid>
-      <description>I share my experience integrating R with the LinkedIn API, focusing on personal authentication and posting processes. The documentation and workflow were complex, but with help from the rOpenSci community, I successfully navigated the challenges. I detail steps for API access, authentication, and creating posts, highlighting key obstacles like managing OAuth tokens, API products, and endpoints.</description>
-    </item>
-    <item>
-      <title>Posting to Bluesky from R</title>
-      <link>https://drmowinckels.io/blog/2024/bluesky/</link>
-      <pubDate>Mon, 02 Dec 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/bluesky/</guid>
-      <description>With the recent mass exodus from Xitter, Bluesky has emerged as a new home for the R community. Discover how to join the community with starter packs and automate posting to Bluesky from R using GitHub Actions. Explore detailed steps for setup and automation, making it easy to share your latest blog posts on social media platforms.</description>
-    </item>
-    <item>
-      <title>Reading in multiple files without loops</title>
-      <link>https://drmowinckels.io/blog/2024/lapply-files/</link>
-      <pubDate>Fri, 01 Nov 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/lapply-files/</guid>
-      <description>Learn how to use apply-functions in R to read multiple files efficiently. This guide covers the basics of using sapply and lapply to iterate over files quickly, eliminating the need for loops.</description>
-    </item>
-    <item>
-      <title>Creating post summary with AI from Hugging Face</title>
-      <link>https://drmowinckels.io/blog/2024/ai-blog-summary/</link>
-      <pubDate>Mon, 07 Oct 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/ai-blog-summary/</guid>
-      <description>Optimize your blog&amp;rsquo;s SEO and Zenodo metadata with automated summaries using Hugging Face&amp;rsquo;s text summarization models. Learn how to connect to the Hugging Face API, prepare content, and integrate summaries into your markdown files using R and the httr2 package.</description>
-    </item>
-    <item>
-      <title>Making your blog FAIR</title>
-      <link>https://drmowinckels.io/blog/2024/fair-blog/</link>
-      <pubDate>Fri, 06 Sep 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/fair-blog/</guid>
-      <description>Making your blog FAIR (Findable, Accessible, Interoperable, and Reusable) by archiving posts on Zenodo and adding DOIs. Learn how to use Hugo, GitHub actions, and the Zenodo API to ensure your content is preserved. Enhance your blog&amp;rsquo;s visibility and reliability.</description>
-    </item>
-    <item>
-      <title>Positron IDE - A new IDE for data science</title>
-      <link>https://drmowinckels.io/blog/2024/positron/</link>
-      <pubDate>Thu, 01 Aug 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/positron/</guid>
-      <description>Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it&amp;rsquo;s a promising tool for data scientists.</description>
-    </item>
-    <item>
-      <title>Improving your GitHub Profile</title>
-      <link>https://drmowinckels.io/blog/2024/github-profile/</link>
-      <pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/github-profile/</guid>
-      <description>Improve your GitHub profile with these tips. Learn how to create a repository with your username, add stats, coding skills, preferred IDEs, blog stats, and more. Customize your profile to make it engaging and showcase your skills and interests effectively.</description>
-    </item>
-    <item>
-      <title>Customise your R startup message</title>
-      <link>https://drmowinckels.io/blog/2024/rproject/</link>
-      <pubDate>Sat, 01 Jun 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/rproject/</guid>
-      <description>Customize your R startup experience by modifying the R startup message, adding useful system information, and fun elements like a praise or colour bar. Learn how to edit the &lt;code&gt;.Rprofile&lt;/code&gt; file, clear the console, print system details, and add a personalised message using the {praise} and {cli} packages for an enjoyable R session.</description>
-    </item>
-    <item>
-      <title>The IDEs I use</title>
-      <link>https://drmowinckels.io/blog/2024/ide/</link>
-      <pubDate>Wed, 01 May 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/ide/</guid>
-      <description>Explore my programming IDE journey, from MATLAB and gedit to RStudio and VSCode. Learn about the strengths of each IDE for different languages and tasks, and why I switch between RStudio and VSCode depending on the project. Insights on optimizing your coding environment for efficiency and productivity.</description>
-    </item>
-    <item>
-      <title>Too much git cleaning</title>
-      <link>https://drmowinckels.io/blog/2024/git-clean-woes/</link>
-      <pubDate>Mon, 01 Apr 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/git-clean-woes/</guid>
-      <description>Learn how to handle git mistakes and recover lost work with simple solutions. Explore commands like &lt;code&gt;git clean&lt;/code&gt; and &lt;code&gt;git reset&lt;/code&gt;, and discover how to undo mistakes using &lt;code&gt;ctrl + z&lt;/code&gt; in RStudio. Gain confidence in your git journey with tips from experienced developers and helpful resources.</description>
-    </item>
-    <item>
-      <title>Setting up a Freesurfer LMM through R</title>
-      <link>https://drmowinckels.io/blog/2024/freesurfer-lmm-r/</link>
-      <pubDate>Fri, 01 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/freesurfer-lmm-r/</guid>
-      <description>Learn to create model matrices for Freesurfer Linear Mixed Models (LMM) in R using built-in functions. This guide walks you through manually creating model matrices, utilizing the &lt;code&gt;model.matrix&lt;/code&gt; function, and standardizing variables. Includes creating a function to streamline the process, making neuroimaging data analysis more efficient.</description>
-    </item>
-    <item>
-      <title>Teaching you - teaching me</title>
-      <link>https://drmowinckels.io/blog/2024/teaching-unlocks/</link>
-      <pubDate>Thu, 01 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2024/teaching-unlocks/</guid>
-      <description>Teaching is rewarding, especially in coding workshops. Reflecting on experiences from Digital Scholarship Days at the University of Oslo, I learned valuable lessons from learners about Quarto slides, project management, and teaching challenges. Continuous improvement in teaching methods benefits both instructors and learners.</description>
-    </item>
-    <item>
-      <title>Posit::conf 2023</title>
-      <link>https://drmowinckels.io/blog/2023/positconf-2023/</link>
-      <pubDate>Tue, 26 Sep 2023 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2023/positconf-2023/</guid>
-      <description>Attending Posit::conf (formerly RStudio::conf) in Chicago was an exhilarating experience filled with learning, speaking engagements, insightful workshops, and connecting with the R and Data Science communities. Highlights included workshops on R fundamentals and package development, exciting updates on Quarto, and invaluable networking opportunities.</description>
-    </item>
-    <item>
-      <title>Advent of R Functions</title>
-      <link>https://drmowinckels.io/blog/2022/advent-of-r-functions/</link>
-      <pubDate>Thu, 01 Dec 2022 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2022/advent-of-r-functions/</guid>
-      <description>Explore 15 essential pieces of R code to streamline your data analysis and visualization workflow. From creating directories and handling files to customizing ggplot and working with logit scales, these snippets can help you enhance your programming efficiency and maintain cleaner scripts.</description>
-    </item>
-    <item>
-      <title>Let&#39;s Get Apply&#39;ing</title>
-      <link>https://drmowinckels.io/blog/2022/lets-get-applying/</link>
-      <pubDate>Mon, 07 Nov 2022 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2022/lets-get-applying/</guid>
-      <description>Learn to replace loops with vectorized apply functions in R for efficient data manipulation. This guide covers converting loops to functions using sapply and mapply, enhancing your programming skills by making code more readable and less error-prone.</description>
-    </item>
-    <item>
-      <title>New {ggseg} with Geom!</title>
-      <link>https://drmowinckels.io/blog/2021/new-ggseg-with-geom/</link>
-      <pubDate>Sun, 14 Mar 2021 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2021/new-ggseg-with-geom/</guid>
-      <description>We released a new version of the ggseg R-package for visualizing brain atlases. It features a &lt;code&gt;geom_brain&lt;/code&gt; function and &lt;code&gt;position_brain&lt;/code&gt; for flexible brain slice positioning in ggplot2. This update enhances atlas plotting, offering more customization and improved visuals.</description>
-    </item>
-    <item>
-      <title>New Year&#39;s Wishes</title>
-      <link>https://drmowinckels.io/blog/2020/new-year-s-wishes/</link>
-      <pubDate>Thu, 31 Dec 2020 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2020/new-year-s-wishes/</guid>
-      <description>Here&amp;rsquo;s a ggplot2 holiday card wishing you a better 2021! Explore how to create a festive holiday plot in R with ggplot2. Understanding the preparation of data for plotting, using &lt;code&gt;geom_circle&lt;/code&gt;, adding blur effects, and customizing text. This exercise enhances your skills in working with ggplot2 and thinking critically about data structures and visual outputs.</description>
-    </item>
-    <item>
-      <title>R-Package Advent Calendar 2020</title>
-      <link>https://drmowinckels.io/blog/2020/r-package-advent-calendar/</link>
-      <pubDate>Fri, 25 Dec 2020 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2020/r-package-advent-calendar/</guid>
-      <description>This year, I started a Twitter advent calendar showcasing one R-package per day, each of which I find essential for my work. The aim is to highlight useful packages, both familiar and lesser-known, and offer insights into their functionalities. Follow along to discover packages from CRAN, BioConductor, GitHub, and more, and perhaps find new tools to enhance your work.</description>
-    </item>
-    <item>
-      <title>The Linear Regression Family in R</title>
-      <link>https://drmowinckels.io/blog/2020/the-linear-regression-family-in-r/</link>
-      <pubDate>Wed, 24 Jun 2020 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2020/the-linear-regression-family-in-r/</guid>
-      <description>Linear regression is essential in psychology, often disguised as t-tests or ANOVAs. This guide explains running linear models in R, comparing t-tests, Pearson correlations, ANOVAs, ANCOVAs, and more. Understand how to specify models, run tests, and interpret them with real data examples. Gain confidence in translating your hypotheses into linear models and applying statistical methods effectively.</description>
-    </item>
-    <item>
-      <title>Changing your Blogdown Workflow</title>
-      <link>https://drmowinckels.io/blog/2020/changing-you-blogdown-workflow/</link>
-      <pubDate>Mon, 25 May 2020 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2020/changing-you-blogdown-workflow/</guid>
-      <description>Updating my hugo setup on netlify took over a year of delays due to complexities. After extensive work, I transitioned from knitting &lt;code&gt;.html&lt;/code&gt; to &lt;code&gt;.md&lt;/code&gt;, fixed theme issues, and resolved netlify CSS problems. Follow my step-by-step guide to smoothly update your blogdown website. Learn to make use of hugo&amp;rsquo;s page bundles, adjust configurations, and ensure seamless rendering both locally and on netlify. This guide addresses key changes you might face, from altering your workflow to understanding theme changes and troubleshooting rendering issues.</description>
-    </item>
-    <item>
-      <title>Using Freesurfer annotation files to plot in R</title>
-      <link>https://drmowinckels.io/blog/2020/using-freesurfer-annotation-files-to-plot-in-r/</link>
-      <pubDate>Thu, 30 Apr 2020 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2020/using-freesurfer-annotation-files-to-plot-in-r/</guid>
-      <description>For neuroimaging, toggling between R and imaging software like FSL or Freesurfer is common. We segment large 3D brain data into meaningful regions. Our ggseg and ggseg3d packages visualize the brain&amp;rsquo;s Desikan-Killany atlas in 2D and 3D. Learn the steps to convert Freesurfer annotation files to mesh files using the ggsegExtra package for enhanced brain data visualization.</description>
-    </item>
-    <item>
-      <title>Do you wanna build a snowman?</title>
-      <link>https://drmowinckels.io/blog/2019/do-you-wanna-build-a-snowman/</link>
-      <pubDate>Wed, 11 Dec 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/do-you-wanna-build-a-snowman/</guid>
-      <description>Celebrate with another Christmas special! Following last year&amp;rsquo;s festive ggplot tree, build an interactive snowman using R, ggplot2, ggforce, and gganimate. Learn to create a snowman from circles, add features like a face, arms, and accessories, and animate falling snow. Enhance your R skills and holiday spirit with this detailed tutorial, ending with a personalized &amp;ldquo;Merry Christmas!&amp;rdquo; message.</description>
-    </item>
-    <item>
-      <title>ggseg3d - creating interactive brain segmentation plots with plotly</title>
-      <link>https://drmowinckels.io/blog/2019/ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly/</link>
-      <pubDate>Fri, 06 Dec 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly/</guid>
-      <description>Discover how to create interactive 3D brain atlas plots using the ggseg3d package in R. Learn to visualize neuroimaging data with plotly, including setting up and customizing brain atlas plots. Ideal for neuroscientists and data scientists working with brain segmentation data.</description>
-    </item>
-    <item>
-      <title>Plotting GAMM interactions with ggplot2</title>
-      <link>https://drmowinckels.io/blog/2019/plotting-gamm-interactions-with-ggplot2/</link>
-      <pubDate>Sat, 16 Nov 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/plotting-gamm-interactions-with-ggplot2/</guid>
-      <description>Discover how to visualize Generalized Additive Mixed Models (GAMMs) with interactions in R using ggplot2 and mgcv. This tutorial covers numeric and factor interactions, creating prediction datasets, and generating smooth plots. Ideal for enhancing your data analysis and visualization skills.</description>
-    </item>
-    <item>
-      <title>R for Psychologists - part II</title>
-      <link>https://drmowinckels.io/blog/2019/r-for-psychologists-part-ii/</link>
-      <pubDate>Wed, 17 Jul 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/r-for-psychologists-part-ii/</guid>
-      <description>Improve your data visualization skills in R with this comprehensive guide on creating plots using ggplot2. Learn to wrangle data, create long-format datasets, and produce various types of plots, including histograms, scatter plots, and regression lines. Ideal for psychologists transitioning from SPSS to R.</description>
-    </item>
-    <item>
-      <title>Building tidy tools - a quick recap of RStudio::conf 2019 workshop &amp; teeny demonstration</title>
-      <link>https://drmowinckels.io/blog/2019/building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop/</link>
-      <pubDate>Sat, 02 Feb 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop/</guid>
-      <description>Discover the key steps to building R packages effectively with insights from the &amp;ldquo;Building tidy tools&amp;rdquo; workshop at RStudio::conf. Learn about package setup, unit testing, documentation, naming conventions, and using essential tools like &lt;code&gt;usethis&lt;/code&gt;, &lt;code&gt;testthat&lt;/code&gt;, and &lt;code&gt;pkgdown&lt;/code&gt;. Create your first package with practical examples and improve your package development workflow.</description>
-    </item>
-    <item>
-      <title>Why RStudio::conf is the best conference experience I have had</title>
-      <link>https://drmowinckels.io/blog/2019/why-rstudio-conf-is-the-best-conference-experience-i-have-had/</link>
-      <pubDate>Sat, 19 Jan 2019 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2019/why-rstudio-conf-is-the-best-conference-experience-i-have-had/</guid>
-      <description>Reflecting on the unique experience of RStudio::conf, this blog post highlights the community-driven atmosphere, inclusivity, diverse attendance, and the genuine support for speakers. Discover why RStudio::conf stands out among other conferences and how it fosters an inspiring environment for R enthusiasts.</description>
-    </item>
-    <item>
-      <title>Christmas tree in ggplot</title>
-      <link>https://drmowinckels.io/blog/2018/christmas-tree-in-ggplot/</link>
-      <pubDate>Thu, 13 Dec 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/christmas-tree-in-ggplot/</guid>
-      <description>Celebrate Christmas with a fun and festive Christmas tree plot in ggplot2! Follow this tutorial to create your own animated Christmas tree in R, complete with baubles, a tree topper, and falling snow using gganimate. Learn how to use ggplot2 and gganimate for creative data visualizations.</description>
-    </item>
-    <item>
-      <title>R for psychologists - just dive into it!</title>
-      <link>https://drmowinckels.io/blog/2018/r-just-dive-into-it/</link>
-      <pubDate>Fri, 09 Nov 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/r-just-dive-into-it/</guid>
-      <description>Learn the basics of using R and RStudio for psychologists. This tutorial covers reading SPSS data, recoding variables, using pipes, creating simple plots, transforming data to a tall format, and running linear models. Discover how to transition from SPSS to R and take advantage of its powerful data analysis capabilities.</description>
-    </item>
-    <item>
-      <title>Get the brain animated!</title>
-      <link>https://drmowinckels.io/blog/2018/get-the-brain-animated/</link>
-      <pubDate>Mon, 01 Oct 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/get-the-brain-animated/</guid>
-      <description>Explore how to create animated visualizations of brain data using the ggseg and gganimate packages in R. Learn to prepare data for animations, customize plots, and generate smooth transitions to visualize changes across different conditions such as age.</description>
-    </item>
-    <item>
-      <title>Introducing the ggseg R-package for brain segmentations</title>
-      <link>https://drmowinckels.io/blog/2018/introducing-the-ggseg-r-package-for-brain-segmentations/</link>
-      <pubDate>Thu, 30 Aug 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/introducing-the-ggseg-r-package-for-brain-segmentations/</guid>
-      <description>Discover ggseg, an R package designed for plotting brain segmentations directly in R with ggplot2. Learn how to visualize results from different brain atlases, customize plots, and integrate your own data. Ideal for neuroimaging researchers needing to plot segmented brain data efficiently.</description>
-    </item>
-    <item>
-      <title>Circular plots in R and adding images</title>
-      <link>https://drmowinckels.io/blog/2018/circluar-plots-in-r-and-adding-images/</link>
-      <pubDate>Fri, 25 May 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/circluar-plots-in-r-and-adding-images/</guid>
-      <description>&lt;p&gt;Last post was definately my most succesful (and I have so much experience :P). But it was fun with all the feedback and appreciation. So I&amp;rsquo;ll continue with a little more plotting. Circular plots are becoming more and more popular in for visualising associatetions between different phenomena. I think they look pretty cool, and while I have not yet published a paper with it, I did prep a lot of scripts for plotting my analysis results with it, with BRAINS! because, brains make it better. Always.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Adding external images to plots</title>
-      <link>https://drmowinckels.io/blog/2018/adding-external-images-to-plots/</link>
-      <pubDate>Mon, 07 May 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/adding-external-images-to-plots/</guid>
-      <description>Learn how to add external images to your ggplot visualizations in R. This tutorial covers steps to read images and plot them alongside your data, useful for enhancing interpretation and presentation in fields like neuroimaging. Discover how to use functions like &lt;code&gt;readPNG&lt;/code&gt;, &lt;code&gt;rasterGrob&lt;/code&gt;, and &lt;code&gt;annotation_custom&lt;/code&gt; for integrating images with your plots.</description>
-    </item>
-    <item>
-      <title>GAMM random effects</title>
-      <link>https://drmowinckels.io/blog/2018/gamm-random-effects/</link>
-      <pubDate>Thu, 05 Apr 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/gamm-random-effects/</guid>
-      <description>Explore the use of Generalized Additive Mixed Models (GAMMs) with random effects using &lt;code&gt;mgcv&lt;/code&gt; in R. This blog post covers the differences between specifying random effects in &lt;code&gt;mgcv&lt;/code&gt; compared to other packages like &lt;code&gt;lme4&lt;/code&gt; and walks through a detailed example with simulated data. Learn about &lt;code&gt;gamm&lt;/code&gt; model output, interpreting random effects, and plot comparisons of different model specifications.</description>
-    </item>
-    <item>
-      <title>GAMM spaghetti plots in R with ggplot</title>
-      <link>https://drmowinckels.io/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/</link>
-      <pubDate>Thu, 08 Mar 2018 00:00:00 +0000</pubDate>
-      <guid>https://drmowinckels.io/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/</guid>
-      <description>Discover how to plot Generalized Additive Mixed Models (GAMMs) using ggplot2 in R. This tutorial covers generating simulated data, creating GAMM models with mgcv, predicting single predictor effects, and using the itsadug package for smooth predictions. Learn the steps to visualize complex models and create informative plots.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>R on Dr. Mowinckel&#39;s</title>
+		<link>https://drmowinckels.io/tags/r/</link>
+		<description>Recent content in R on Dr. Mowinckel&#39;s</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 01 Jan 2027 12:59:49 +0100</lastBuildDate>
+		
+			<atom:link href="https://drmowinckels.io/tags/r/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>The NOT_CRAN Line I Don&#39;t Remember Writing</title>
+				<link>https://drmowinckels.io/blog/2026/not-cran/</link>
+				<pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/not-cran/</guid>
+				<description>While getting the ggsegverse ready for CRAN, my &lt;code&gt;--as-cran&lt;/code&gt; checks went red in ways CRAN would never see. The culprit was a single &lt;code&gt;NOT_CRAN=TRUE&lt;/code&gt; in my &lt;code&gt;.Renviron&lt;/code&gt; that I have no memory of writing. Here is what that variable actually does, why it turned out to be useful, and the small change that made it stop lying to me.</description>
+			</item>
+			<item>
+				<title>Why ggseg Atlases Became Function Calls</title>
+				<link>https://drmowinckels.io/blog/2026/atlases-as-functions/</link>
+				<pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/atlases-as-functions/</guid>
+				<description>Re-exporting lazy-loaded datasets is not possible in R-packages, since they don&amp;rsquo;t exist in a package&amp;rsquo;s namespace. This created a conundrum for me as I was reinventing how the ggseg-ecosystem would look like in the future. Here, I walk through the problem and solution I ended up with, with the help of good colleagues in rOpenSci.</description>
+			</item>
+			<item>
+				<title>A Rust Crate, an R Package, and One Very Stubborn Windows Crash</title>
+				<link>https://drmowinckels.io/blog/2026/rust-in-r-rambutan/</link>
+				<pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/rust-in-r-rambutan/</guid>
+				<description>I had never ported a Rust crate to R, and I wanted more control over link checking than I was getting. So I wrapped lychee with extendr. This is the whole trip: why I started outside CRAN on purpose, how you run async Rust from inside R, the Windows crash that took four attempts to fix, and an honest look at whether the result was actually worth it.</description>
+			</item>
+			<item>
+				<title>Two Years of Visible: New Angles on the Long Covid Data</title>
+				<link>https://drmowinckels.io/blog/2026/visible-year-two/</link>
+				<pubDate>Mon, 04 May 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/visible-year-two/</guid>
+				<description>It&amp;rsquo;s been two years since I started tracking my Long Covid with the Visible app, and a year since I last sat down with the data here on the blog. This post is a follow-up — same data, but now with twice as much of it, a clearer improvement arc, and some new plots and analyses I hadn&amp;rsquo;t tried before. Calendar heatmaps, ridgeline plots, change-point detection, and a phase-by-phase look at how my morning stability score moves across the menstrual cycle all make an appearance, alongside a quick check on whether last year&amp;rsquo;s symptom clusters still hold up.</description>
+			</item>
+			<item>
+				<title>Why Every R Package Wrapping External Tools Needs a sitrep() Function</title>
+				<link>https://drmowinckels.io/blog/2026/sitrep-functions/</link>
+				<pubDate>Mon, 02 Feb 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/sitrep-functions/</guid>
+				<description>Stop playing &amp;ldquo;diagnostics ping-pong&amp;rdquo; with your users. This post explores why the _sitrep() (situation report) pattern — popularized by the usethis package — is a game-changer for R packages wrapping APIs or external software. Learn how to build structured validation functions that power both early error-handling and comprehensive system reports, featuring real-world implementation examples from the meetupr and freesurfer packages.</description>
+			</item>
+			<item>
+				<title>Year in review — 2025</title>
+				<link>https://drmowinckels.io/blog/2026/year-in-review-2025/</link>
+				<pubDate>Mon, 19 Jan 2026 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2026/year-in-review-2025/</guid>
+				<description>A year of deliberate work despite post-COVID recovery: API explorations with httr2, the R Package Development Advent Calendar, ggseg improvements, and looking ahead to 2026.</description>
+			</item>
+			<item>
+				<title>R Package Development Advent Calendar 2025: A Complete Journey</title>
+				<link>https://drmowinckels.io/blog/2025/rpackage-dev-calendar/</link>
+				<pubDate>Sun, 28 Dec 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/rpackage-dev-calendar/</guid>
+				<description>A comprehensive guide to modern R package development, covering setup, documentation, testing, CI/CD, and CRAN submission, a summary of a social media advent calendar.</description>
+			</item>
+			<item>
+				<title>Mastering Apply: From Matrices to Multidimensional Neuroimaging Data</title>
+				<link>https://drmowinckels.io/blog/2025/apply-multidimensional/</link>
+				<pubDate>Sat, 01 Nov 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/apply-multidimensional/</guid>
+				<description>Deep dive into apply() for matrices and high-dimensional arrays. From basic row/column operations to complex fMRI analyses with 5D data. Learn to master the MARGIN parameter for neuroimaging and scientific computing.</description>
+			</item>
+			<item>
+				<title>Neon Ghosts with ggplot2</title>
+				<link>https://drmowinckels.io/blog/2025/neon-ghosts/</link>
+				<pubDate>Fri, 31 Oct 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/neon-ghosts/</guid>
+				<description>Make your own glowing, wiggly ghosts in R with a dash of randomness and a lot of neon.</description>
+			</item>
+			<item>
+				<title>Mapply: When You Need to Iterate Over Multiple Inputs</title>
+				<link>https://drmowinckels.io/blog/2025/mapply/</link>
+				<pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/mapply/</guid>
+				<description>Learn when and how to use mapply for applying functions with multiple varying arguments. This guide shows practical examples of processing data when you need to pair multiple inputs element-wise.</description>
+			</item>
+			<item>
+				<title>Hugo modules vs. Git submodules: manage your website more easily</title>
+				<link>https://drmowinckels.io/blog/2025/submodules/</link>
+				<pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/submodules/</guid>
+				<description>Explore the dynamics of Hugo modules and Git submodules in managing site dependencies efficiently. I go through their features, advantages, and practical  applications in web development, centering on my experience with Hugo and Git.</description>
+			</item>
+			<item>
+				<title>Automate LinkedIn Carousels with R and Gemini</title>
+				<link>https://drmowinckels.io/blog/2025/linkedin_gemini/</link>
+				<pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/linkedin_gemini/</guid>
+				<description>Learn how to automate LinkedIn carousel creation with R and the free Gemini API. This post details a complete workflow, from connecting to the API and summarizing a blog post into structured points, to generating a custom Quarto document ready for manual review and posting.</description>
+			</item>
+			<item>
+				<title>Decoding OAuth2 M2M with httr2: Client Setup &amp; API Testing</title>
+				<link>https://drmowinckels.io/blog/2025/httr2_client/</link>
+				<pubDate>Tue, 01 Jul 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/httr2_client/</guid>
+				<description>This post details the process of setting up an OAuth2 Machine-to-Machine (M2M) client using the httr2 package in R.  It covers client creation, handling authentication flows, and comprehensively testing API calls using the vcr package for request recording and testthat for mocking functions to ensure robust and reliable package development.</description>
+			</item>
+			<item>
+				<title>Unmasking Long Covid: PCA &amp; Clustering Analysis of Symptom Syndromes</title>
+				<link>https://drmowinckels.io/blog/2025/visible-pca/</link>
+				<pubDate>Mon, 02 Jun 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/visible-pca/</guid>
+				<description>This blog post delves into the my personal Long Covid data, collected via the Visible app, using Principal Component Analysis (PCA). I detail four key clusters: Menstruation, Exertion, Emotional, and Neurological and then compare these clusters to the principal components derived from PCA. The analysis aims to provide a validated, data-driven framework for exploring my symptoms during this condition, using clear visualisations to showcase the results.</description>
+			</item>
+			<item>
+				<title>A year with Visible Long-Covid Tracking</title>
+				<link>https://drmowinckels.io/blog/2025/visible/</link>
+				<pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/visible/</guid>
+				<description>This post dives into a year of tracking Long Covid symptoms and progress using the Visible app. Dr. Mowinckel, a quantitative scientist, shares their experience monitoring heart rate, heart rate variability (HRV), daily symptoms, and functional capacity using the app&amp;rsquo;s features and the FUNCAP27 questionnaire. Discover how this data provides insights into pacing strategies, identifies potential warning signs like HRV spikes, and reveals meaningful clusters of interconnected symptoms and experiences. Explore the journey of living with and managing Long Covid through the lens of personal health data.</description>
+			</item>
+			<item>
+				<title>Positron: current joys and pains</title>
+				<link>https://drmowinckels.io/blog/2025/positron-debugging/</link>
+				<pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/positron-debugging/</guid>
+				<description>After 6 months, Positron&amp;rsquo;s modern interface, polyglot support, &amp;amp; viewers are loved. Debugger quirks persist: console hangs, history issues, &amp;amp; tab focus. Data viewer lacks list support &amp;amp; labeled data. Despite pains, Positron&amp;rsquo;s potential shines.</description>
+			</item>
+			<item>
+				<title>Harness Local LLMs and GitHub Copilot for Enhanced R Package Development</title>
+				<link>https://drmowinckels.io/blog/2025/ollama/</link>
+				<pubDate>Mon, 03 Mar 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/ollama/</guid>
+				<description>In this post I explore local large language models (LLMs) with R for code assistance, using tools like chores, ensure, gander, and continue in Positron. The post explores R options and keybindings for various tools, adjusting settings to optimize performance. Lastly, I switch to GitHub Copilot for better results, encountering rate limits but finding workarounds to control autocomplete triggers.</description>
+			</item>
+			<item>
+				<title>Cracking the LinkedIn API through R</title>
+				<link>https://drmowinckels.io/blog/2025/linkedin-api/</link>
+				<pubDate>Sat, 01 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2025/linkedin-api/</guid>
+				<description>I share my experience integrating R with the LinkedIn API, focusing on personal authentication and posting processes. The documentation and workflow were complex, but with help from the rOpenSci community, I successfully navigated the challenges. I detail steps for API access, authentication, and creating posts, highlighting key obstacles like managing OAuth tokens, API products, and endpoints.</description>
+			</item>
+			<item>
+				<title>Posting to Bluesky from R</title>
+				<link>https://drmowinckels.io/blog/2024/bluesky/</link>
+				<pubDate>Mon, 02 Dec 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/bluesky/</guid>
+				<description>With the recent mass exodus from Xitter, Bluesky has emerged as a new home for the R community. Discover how to join the community with starter packs and automate posting to Bluesky from R using GitHub Actions. Explore detailed steps for setup and automation, making it easy to share your latest blog posts on social media platforms.</description>
+			</item>
+			<item>
+				<title>Reading in multiple files without loops</title>
+				<link>https://drmowinckels.io/blog/2024/lapply-files/</link>
+				<pubDate>Fri, 01 Nov 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/lapply-files/</guid>
+				<description>Learn how to use apply-functions in R to read multiple files efficiently. This guide covers the basics of using sapply and lapply to iterate over files quickly, eliminating the need for loops.</description>
+			</item>
+			<item>
+				<title>Creating post summary with AI from Hugging Face</title>
+				<link>https://drmowinckels.io/blog/2024/ai-blog-summary/</link>
+				<pubDate>Mon, 07 Oct 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/ai-blog-summary/</guid>
+				<description>Optimize your blog&amp;rsquo;s SEO and Zenodo metadata with automated summaries using Hugging Face&amp;rsquo;s text summarization models. Learn how to connect to the Hugging Face API, prepare content, and integrate summaries into your markdown files using R and the httr2 package.</description>
+			</item>
+			<item>
+				<title>Making your blog FAIR</title>
+				<link>https://drmowinckels.io/blog/2024/fair-blog/</link>
+				<pubDate>Fri, 06 Sep 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/fair-blog/</guid>
+				<description>Making your blog FAIR (Findable, Accessible, Interoperable, and Reusable) by archiving posts on Zenodo and adding DOIs. Learn how to use Hugo, GitHub actions, and the Zenodo API to ensure your content is preserved. Enhance your blog&amp;rsquo;s visibility and reliability.</description>
+			</item>
+			<item>
+				<title>Positron IDE - A new IDE for data science</title>
+				<link>https://drmowinckels.io/blog/2024/positron/</link>
+				<pubDate>Thu, 01 Aug 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/positron/</guid>
+				<description>Positron, an IDE developed for data science, combines the best features of RStudio and Visual Studio Code. Learn about its features, customization options, and extensions. Discover how Positron compares to other popular IDEs and why it&amp;rsquo;s a promising tool for data scientists.</description>
+			</item>
+			<item>
+				<title>Improving your GitHub Profile</title>
+				<link>https://drmowinckels.io/blog/2024/github-profile/</link>
+				<pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/github-profile/</guid>
+				<description>Improve your GitHub profile with these tips. Learn how to create a repository with your username, add stats, coding skills, preferred IDEs, blog stats, and more. Customize your profile to make it engaging and showcase your skills and interests effectively.</description>
+			</item>
+			<item>
+				<title>Customise your R startup message</title>
+				<link>https://drmowinckels.io/blog/2024/rproject/</link>
+				<pubDate>Sat, 01 Jun 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/rproject/</guid>
+				<description>Customize your R startup experience by modifying the R startup message, adding useful system information, and fun elements like a praise or colour bar. Learn how to edit the &lt;code&gt;.Rprofile&lt;/code&gt; file, clear the console, print system details, and add a personalised message using the {praise} and {cli} packages for an enjoyable R session.</description>
+			</item>
+			<item>
+				<title>The IDEs I use</title>
+				<link>https://drmowinckels.io/blog/2024/ide/</link>
+				<pubDate>Wed, 01 May 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/ide/</guid>
+				<description>Explore my programming IDE journey, from MATLAB and gedit to RStudio and VSCode. Learn about the strengths of each IDE for different languages and tasks, and why I switch between RStudio and VSCode depending on the project. Insights on optimizing your coding environment for efficiency and productivity.</description>
+			</item>
+			<item>
+				<title>Too much git cleaning</title>
+				<link>https://drmowinckels.io/blog/2024/git-clean-woes/</link>
+				<pubDate>Mon, 01 Apr 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/git-clean-woes/</guid>
+				<description>Learn how to handle git mistakes and recover lost work with simple solutions. Explore commands like &lt;code&gt;git clean&lt;/code&gt; and &lt;code&gt;git reset&lt;/code&gt;, and discover how to undo mistakes using &lt;code&gt;ctrl + z&lt;/code&gt; in RStudio. Gain confidence in your git journey with tips from experienced developers and helpful resources.</description>
+			</item>
+			<item>
+				<title>Setting up a Freesurfer LMM through R</title>
+				<link>https://drmowinckels.io/blog/2024/freesurfer-lmm-r/</link>
+				<pubDate>Fri, 01 Mar 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/freesurfer-lmm-r/</guid>
+				<description>Learn to create model matrices for Freesurfer Linear Mixed Models (LMM) in R using built-in functions. This guide walks you through manually creating model matrices, utilizing the &lt;code&gt;model.matrix&lt;/code&gt; function, and standardizing variables. Includes creating a function to streamline the process, making neuroimaging data analysis more efficient.</description>
+			</item>
+			<item>
+				<title>Teaching you - teaching me</title>
+				<link>https://drmowinckels.io/blog/2024/teaching-unlocks/</link>
+				<pubDate>Thu, 01 Feb 2024 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2024/teaching-unlocks/</guid>
+				<description>Teaching is rewarding, especially in coding workshops. Reflecting on experiences from Digital Scholarship Days at the University of Oslo, I learned valuable lessons from learners about Quarto slides, project management, and teaching challenges. Continuous improvement in teaching methods benefits both instructors and learners.</description>
+			</item>
+			<item>
+				<title>Posit::conf 2023</title>
+				<link>https://drmowinckels.io/blog/2023/positconf-2023/</link>
+				<pubDate>Tue, 26 Sep 2023 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2023/positconf-2023/</guid>
+				<description>Attending Posit::conf (formerly RStudio::conf) in Chicago was an exhilarating experience filled with learning, speaking engagements, insightful workshops, and connecting with the R and Data Science communities. Highlights included workshops on R fundamentals and package development, exciting updates on Quarto, and invaluable networking opportunities.</description>
+			</item>
+			<item>
+				<title>Advent of R Functions</title>
+				<link>https://drmowinckels.io/blog/2022/advent-of-r-functions/</link>
+				<pubDate>Thu, 01 Dec 2022 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2022/advent-of-r-functions/</guid>
+				<description>Explore 15 essential pieces of R code to streamline your data analysis and visualization workflow. From creating directories and handling files to customizing ggplot and working with logit scales, these snippets can help you enhance your programming efficiency and maintain cleaner scripts.</description>
+			</item>
+			<item>
+				<title>Let&#39;s Get Apply&#39;ing</title>
+				<link>https://drmowinckels.io/blog/2022/lets-get-applying/</link>
+				<pubDate>Mon, 07 Nov 2022 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2022/lets-get-applying/</guid>
+				<description>Learn to replace loops with vectorized apply functions in R for efficient data manipulation. This guide covers converting loops to functions using sapply and mapply, enhancing your programming skills by making code more readable and less error-prone.</description>
+			</item>
+			<item>
+				<title>New {ggseg} with Geom!</title>
+				<link>https://drmowinckels.io/blog/2021/new-ggseg-with-geom/</link>
+				<pubDate>Sun, 14 Mar 2021 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2021/new-ggseg-with-geom/</guid>
+				<description>We released a new version of the ggseg R-package for visualizing brain atlases. It features a &lt;code&gt;geom_brain&lt;/code&gt; function and &lt;code&gt;position_brain&lt;/code&gt; for flexible brain slice positioning in ggplot2. This update enhances atlas plotting, offering more customization and improved visuals.</description>
+			</item>
+			<item>
+				<title>New Year&#39;s Wishes</title>
+				<link>https://drmowinckels.io/blog/2020/new-year-s-wishes/</link>
+				<pubDate>Thu, 31 Dec 2020 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2020/new-year-s-wishes/</guid>
+				<description>Here&amp;rsquo;s a ggplot2 holiday card wishing you a better 2021! Explore how to create a festive holiday plot in R with ggplot2. Understanding the preparation of data for plotting, using &lt;code&gt;geom_circle&lt;/code&gt;, adding blur effects, and customizing text. This exercise enhances your skills in working with ggplot2 and thinking critically about data structures and visual outputs.</description>
+			</item>
+			<item>
+				<title>R-Package Advent Calendar 2020</title>
+				<link>https://drmowinckels.io/blog/2020/r-package-advent-calendar/</link>
+				<pubDate>Fri, 25 Dec 2020 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2020/r-package-advent-calendar/</guid>
+				<description>This year, I started a Twitter advent calendar showcasing one R-package per day, each of which I find essential for my work. The aim is to highlight useful packages, both familiar and lesser-known, and offer insights into their functionalities. Follow along to discover packages from CRAN, BioConductor, GitHub, and more, and perhaps find new tools to enhance your work.</description>
+			</item>
+			<item>
+				<title>The Linear Regression Family in R</title>
+				<link>https://drmowinckels.io/blog/2020/the-linear-regression-family-in-r/</link>
+				<pubDate>Wed, 24 Jun 2020 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2020/the-linear-regression-family-in-r/</guid>
+				<description>Linear regression is essential in psychology, often disguised as t-tests or ANOVAs. This guide explains running linear models in R, comparing t-tests, Pearson correlations, ANOVAs, ANCOVAs, and more. Understand how to specify models, run tests, and interpret them with real data examples. Gain confidence in translating your hypotheses into linear models and applying statistical methods effectively.</description>
+			</item>
+			<item>
+				<title>Changing your Blogdown Workflow</title>
+				<link>https://drmowinckels.io/blog/2020/changing-you-blogdown-workflow/</link>
+				<pubDate>Mon, 25 May 2020 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2020/changing-you-blogdown-workflow/</guid>
+				<description>Updating my hugo setup on netlify took over a year of delays due to complexities. After extensive work, I transitioned from knitting &lt;code&gt;.html&lt;/code&gt; to &lt;code&gt;.md&lt;/code&gt;, fixed theme issues, and resolved netlify CSS problems. Follow my step-by-step guide to smoothly update your blogdown website. Learn to make use of hugo&amp;rsquo;s page bundles, adjust configurations, and ensure seamless rendering both locally and on netlify. This guide addresses key changes you might face, from altering your workflow to understanding theme changes and troubleshooting rendering issues.</description>
+			</item>
+			<item>
+				<title>Using Freesurfer annotation files to plot in R</title>
+				<link>https://drmowinckels.io/blog/2020/using-freesurfer-annotation-files-to-plot-in-r/</link>
+				<pubDate>Thu, 30 Apr 2020 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2020/using-freesurfer-annotation-files-to-plot-in-r/</guid>
+				<description>For neuroimaging, toggling between R and imaging software like FSL or Freesurfer is common. We segment large 3D brain data into meaningful regions. Our ggseg and ggseg3d packages visualize the brain&amp;rsquo;s Desikan-Killany atlas in 2D and 3D. Learn the steps to convert Freesurfer annotation files to mesh files using the ggsegExtra package for enhanced brain data visualization.</description>
+			</item>
+			<item>
+				<title>Do you wanna build a snowman?</title>
+				<link>https://drmowinckels.io/blog/2019/do-you-wanna-build-a-snowman/</link>
+				<pubDate>Wed, 11 Dec 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/do-you-wanna-build-a-snowman/</guid>
+				<description>Celebrate with another Christmas special! Following last year&amp;rsquo;s festive ggplot tree, build an interactive snowman using R, ggplot2, ggforce, and gganimate. Learn to create a snowman from circles, add features like a face, arms, and accessories, and animate falling snow. Enhance your R skills and holiday spirit with this detailed tutorial, ending with a personalized &amp;ldquo;Merry Christmas!&amp;rdquo; message.</description>
+			</item>
+			<item>
+				<title>ggseg3d - creating interactive brain segmentation plots with plotly</title>
+				<link>https://drmowinckels.io/blog/2019/ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly/</link>
+				<pubDate>Fri, 06 Dec 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/ggseg3d-creating-interactive-brain-segmentation-plots-with-plotly/</guid>
+				<description>Discover how to create interactive 3D brain atlas plots using the ggseg3d package in R. Learn to visualize neuroimaging data with plotly, including setting up and customizing brain atlas plots. Ideal for neuroscientists and data scientists working with brain segmentation data.</description>
+			</item>
+			<item>
+				<title>Plotting GAMM interactions with ggplot2</title>
+				<link>https://drmowinckels.io/blog/2019/plotting-gamm-interactions-with-ggplot2/</link>
+				<pubDate>Sat, 16 Nov 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/plotting-gamm-interactions-with-ggplot2/</guid>
+				<description>Discover how to visualize Generalized Additive Mixed Models (GAMMs) with interactions in R using ggplot2 and mgcv. This tutorial covers numeric and factor interactions, creating prediction datasets, and generating smooth plots. Ideal for enhancing your data analysis and visualization skills.</description>
+			</item>
+			<item>
+				<title>R for Psychologists - part II</title>
+				<link>https://drmowinckels.io/blog/2019/r-for-psychologists-part-ii/</link>
+				<pubDate>Wed, 17 Jul 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/r-for-psychologists-part-ii/</guid>
+				<description>Improve your data visualization skills in R with this comprehensive guide on creating plots using ggplot2. Learn to wrangle data, create long-format datasets, and produce various types of plots, including histograms, scatter plots, and regression lines. Ideal for psychologists transitioning from SPSS to R.</description>
+			</item>
+			<item>
+				<title>Building tidy tools - a quick recap of RStudio::conf 2019 workshop &amp; teeny demonstration</title>
+				<link>https://drmowinckels.io/blog/2019/building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop/</link>
+				<pubDate>Sat, 02 Feb 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/building-tidy-tools-a-quick-recap-of-rstudio-conf-2019-workshop/</guid>
+				<description>Discover the key steps to building R packages effectively with insights from the &amp;ldquo;Building tidy tools&amp;rdquo; workshop at RStudio::conf. Learn about package setup, unit testing, documentation, naming conventions, and using essential tools like &lt;code&gt;usethis&lt;/code&gt;, &lt;code&gt;testthat&lt;/code&gt;, and &lt;code&gt;pkgdown&lt;/code&gt;. Create your first package with practical examples and improve your package development workflow.</description>
+			</item>
+			<item>
+				<title>Why RStudio::conf is the best conference experience I have had</title>
+				<link>https://drmowinckels.io/blog/2019/why-rstudio-conf-is-the-best-conference-experience-i-have-had/</link>
+				<pubDate>Sat, 19 Jan 2019 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2019/why-rstudio-conf-is-the-best-conference-experience-i-have-had/</guid>
+				<description>Reflecting on the unique experience of RStudio::conf, this blog post highlights the community-driven atmosphere, inclusivity, diverse attendance, and the genuine support for speakers. Discover why RStudio::conf stands out among other conferences and how it fosters an inspiring environment for R enthusiasts.</description>
+			</item>
+			<item>
+				<title>Christmas tree in ggplot</title>
+				<link>https://drmowinckels.io/blog/2018/christmas-tree-in-ggplot/</link>
+				<pubDate>Thu, 13 Dec 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/christmas-tree-in-ggplot/</guid>
+				<description>Celebrate Christmas with a fun and festive Christmas tree plot in ggplot2! Follow this tutorial to create your own animated Christmas tree in R, complete with baubles, a tree topper, and falling snow using gganimate. Learn how to use ggplot2 and gganimate for creative data visualizations.</description>
+			</item>
+			<item>
+				<title>R for psychologists - just dive into it!</title>
+				<link>https://drmowinckels.io/blog/2018/r-just-dive-into-it/</link>
+				<pubDate>Fri, 09 Nov 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/r-just-dive-into-it/</guid>
+				<description>Learn the basics of using R and RStudio for psychologists. This tutorial covers reading SPSS data, recoding variables, using pipes, creating simple plots, transforming data to a tall format, and running linear models. Discover how to transition from SPSS to R and take advantage of its powerful data analysis capabilities.</description>
+			</item>
+			<item>
+				<title>Get the brain animated!</title>
+				<link>https://drmowinckels.io/blog/2018/get-the-brain-animated/</link>
+				<pubDate>Mon, 01 Oct 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/get-the-brain-animated/</guid>
+				<description>Explore how to create animated visualizations of brain data using the ggseg and gganimate packages in R. Learn to prepare data for animations, customize plots, and generate smooth transitions to visualize changes across different conditions such as age.</description>
+			</item>
+			<item>
+				<title>Introducing the ggseg R-package for brain segmentations</title>
+				<link>https://drmowinckels.io/blog/2018/introducing-the-ggseg-r-package-for-brain-segmentations/</link>
+				<pubDate>Thu, 30 Aug 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/introducing-the-ggseg-r-package-for-brain-segmentations/</guid>
+				<description>Discover ggseg, an R package designed for plotting brain segmentations directly in R with ggplot2. Learn how to visualize results from different brain atlases, customize plots, and integrate your own data. Ideal for neuroimaging researchers needing to plot segmented brain data efficiently.</description>
+			</item>
+			<item>
+				<title>Circular plots in R and adding images</title>
+				<link>https://drmowinckels.io/blog/2018/circluar-plots-in-r-and-adding-images/</link>
+				<pubDate>Fri, 25 May 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/circluar-plots-in-r-and-adding-images/</guid>
+				<description>Create visually appealing circular plots (chord diagrams) in R using the circlize package. Learn to integrate brain images with your data to showcase relationships between different brain networks. Step-by-step guide on setting up pairs of data, customizing colors, and adding external images to your plots.</description>
+			</item>
+			<item>
+				<title>Adding external images to plots</title>
+				<link>https://drmowinckels.io/blog/2018/adding-external-images-to-plots/</link>
+				<pubDate>Mon, 07 May 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/adding-external-images-to-plots/</guid>
+				<description>Learn how to add external images to your ggplot visualizations in R. This tutorial covers steps to read images and plot them alongside your data, useful for enhancing interpretation and presentation in fields like neuroimaging. Discover how to use functions like &lt;code&gt;readPNG&lt;/code&gt;, &lt;code&gt;rasterGrob&lt;/code&gt;, and &lt;code&gt;annotation_custom&lt;/code&gt; for integrating images with your plots.</description>
+			</item>
+			<item>
+				<title>GAMM random effects</title>
+				<link>https://drmowinckels.io/blog/2018/gamm-random-effects/</link>
+				<pubDate>Thu, 05 Apr 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/gamm-random-effects/</guid>
+				<description>Explore the use of Generalized Additive Mixed Models (GAMMs) with random effects using &lt;code&gt;mgcv&lt;/code&gt; in R. This blog post covers the differences between specifying random effects in &lt;code&gt;mgcv&lt;/code&gt; compared to other packages like &lt;code&gt;lme4&lt;/code&gt; and walks through a detailed example with simulated data. Learn about &lt;code&gt;gamm&lt;/code&gt; model output, interpreting random effects, and plot comparisons of different model specifications.</description>
+			</item>
+			<item>
+				<title>GAMM spaghetti plots in R with ggplot</title>
+				<link>https://drmowinckels.io/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/</link>
+				<pubDate>Thu, 08 Mar 2018 00:00:00 +0000</pubDate>
+				<guid>https://drmowinckels.io/blog/2018/gamm-spaghetti-plots-in-r-with-ggplot/</guid>
+				<description>Discover how to plot Generalized Additive Mixed Models (GAMMs) using ggplot2 in R. This tutorial covers generating simulated data, creating GAMM models with mgcv, predicting single predictor effects, and using the itsadug package for smooth predictions. Learn the steps to visualize complex models and create informative plots.</description>
+			</item>
+	</channel>
 </rss>
