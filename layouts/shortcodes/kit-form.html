@@ -1,0 +1,10 @@
+{{- /* {{< kit-form id="6909775" label="Subscribe" >}} posts straight to Kit: no embed script, no Kit CSS. */ -}}
+{{- $css := resources.Get "css/kit-form.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<form class="kit-form" action="https://app.kit.com/forms/{{ .Get "id" }}/subscriptions" method="post">
+  <label class="eyebrow" for="kit-email">Email address</label>
+  <div class="kit-form-row">
+    <input id="kit-email" class="kit-form-input" type="email" name="email_address" autocomplete="email" required>
+    {{ partial "btn.html" (dict "label" (.Get "label" | default "Subscribe") "type" "submit") }}
+  </div>
+</form>

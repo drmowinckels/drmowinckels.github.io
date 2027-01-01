@@ -1,5 +1,7 @@
 ---
-output: github_document
+output:
+  github_document:
+    pandoc_args: ["--wrap=preserve"]
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -11,18 +13,36 @@ knitr::opts_chunk$set(
   fig.path = "README-files/",
   fig.retina = 3,
   out.width = "100%",
+  dev.args = list(bg = "transparent"),
   echo = FALSE,
   message = FALSE
 )
 ```
 
-<center>
-![](assets/img/logo.png){width=50%}
-</center>
+```{=html}
+<p align="center">
+  <a href="https://drmowinckels.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/img/lockup_dark.svg">
+      <img src="assets/img/lockup_light.svg" alt="Dr. Mowinckel's" width="280">
+    </picture>
+  </a>
+</p>
+<p align="center"><em>R, brains and other things I build</em></p>
+<p align="center">
+  <a href="https://drmowinckels.io">Website</a> ·
+  <a href="https://drmowinckels.io/blog/">Blog</a> ·
+  <a href="https://drmowinckels.io/index.xml">RSS</a> ·
+  <a href="https://drmowinckels.kit.com/f8d3131d6d">Newsletter</a>
+</p>
+```
 
-# DrMowinckels website repo!
+# Dr. Mowinckel's
 
-Source for **<https://drmowinckels.io>** — a [Hugo](https://gohugo.io) site about R, brain imaging, and the occasional post on long Covid life.
+This is the source for **<https://drmowinckels.io>**: my blog, talks, R packages and projects.
+I write mostly about R and research software, with some neuroimaging in there, and the occasional post on life with long covid.
+
+The site is built with [Hugo](https://gohugo.io), and most of what keeps it fresh happens on its own in GitHub Actions.
 
 ```{r posts}
 posts <- list.files(
@@ -32,69 +52,136 @@ posts <- list.files(
   full.names = TRUE
 )
 
-postdf <- do.call(rbind, lapply(posts, function(x) {
-  yml <- rmarkdown::yaml_front_matter(x)
-  data.frame(
-    title = yml$title,
-    date  = as.Date(yml$date),
-    slug  = yml$slug,
-    link  = sprintf(
-      "[%s](https://drmowinckels.io/blog/%s)",
-      yml$title, yml$slug
-    ),
-    stringsAsFactors = FALSE
-  )
-}))
+front <- lapply(posts, rmarkdown::yaml_front_matter)
+is_draft <- vapply(front, function(yml) isTRUE(yml$draft), logical(1))
+has_slug <- vapply(front, function(yml) !is.null(yml$slug), logical(1))
+keep <- !is_draft & has_slug
+
+postdf <- data.frame(
+  title = vapply(front[keep], function(yml) yml$title, character(1)),
+  date = as.Date(vapply(
+    front[keep],
+    function(yml) as.character(yml$date),
+    character(1)
+  )),
+  slug = vapply(front[keep], function(yml) yml$slug, character(1)),
+  year = basename(dirname(dirname(posts[keep])))
+)
+postdf$link <- sprintf(
+  "[%s](https://drmowinckels.io/blog/%s/%s/)",
+  postdf$title,
+  postdf$year,
+  postdf$slug
+)
 postdf <- postdf[order(postdf$date, decreasing = TRUE), ]
 
-today        <- Sys.Date()
-min_date     <- min(postdf$date)
-max_date     <- max(postdf$date)
-last_year    <- postdf[postdf$date >= today - 365, ]
-n_last_year  <- nrow(last_year)
+today <- Sys.Date()
+n_last_year <- sum(postdf$date >= today - 365)
 ```
 
-## Some stats
+## The blog in numbers
 
-🎉 DrMowinckels has **`r nrow(postdf)`** posts since **`r min_date`**!
+🎉 **`r nrow(postdf)`** posts since **`r format(min(postdf$date), "%B %Y")`**.
 
-📅 In the last 12 months: **`r n_last_year`** posts — roughly monthly.
+📅 **`r n_last_year`** of them in the last 12 months.
 
-✍️ Most recent post (`r max_date`): `r postdf$link[1]`.
+✍️ Most recent (`r max(postdf$date)`): `r postdf$link[1]`.
 
 😉 I'll post as often as I am able, and hope people find it interesting.
 I'd love your feedback in the comments!
 
+```{r plot, fig.width = 10, fig.height = 3, fig.alt = "Bar chart of the number of blog posts published each year."}
+years <- seq(
+  as.integer(format(min(postdf$date), "%Y")),
+  as.integer(format(max(postdf$date), "%Y"))
+)
+year_counts <- table(factor(format(postdf$date, "%Y"), levels = years))
+latest <- names(year_counts) == format(max(postdf$date), "%Y")
+mid_grey <- "#8a8a8a"
 
-```{r 'plot', fig.width=10, fig.height=3}
-year_counts <- table(format(postdf$date, "%Y"))
-op <- par(mar = c(3, 4, 2, 1))
+op <- par(
+  mar = c(3, 4, 1, 1),
+  col.axis = mid_grey,
+  col.lab = mid_grey,
+  fg = mid_grey
+)
 barplot(
   year_counts,
-  col    = "cyan3",
+  col = ifelse(latest, "#cc8064", "#618f8c"),
   border = NA,
-  main   = "Posts per year",
-  ylab   = "Posts",
-  las    = 1
+  ylab = "Posts",
+  las = 1
 )
 par(op)
 ```
 
-<details><summary>📂 Click to expand a full list of posts (newest first)</summary>
+## What's in here
 
-```{r posts-table, results='asis'}
+| Where | What |
+| --- | --- |
+| `content/blog/` | Every post, one folder each, filed by year. Posts are written in R Markdown or Quarto and committed with their rendered `index.md`. |
+| `content/` | The other rooms: about, talks, projects, R packages, design, newsletter. |
+| `data/` | Publications, packages and talks, fetched on a schedule rather than typed by hand. |
+| `scripts/` | The fetchers behind `data/`, and the content check that runs on every pull request. |
+| `layouts/`, `assets/` | The few templates, shortcodes and images that belong to this site rather than to the theme. |
+| `themes/hugo-deco` | The theme, as a git submodule. It lives in a private repository. |
+
+## What runs on its own
+
+| When | What happens |
+| --- | --- |
+| Every push and pull request | The content is checked (front matter, data files, image alt text), the site is built, and pull requests get a Netlify preview. |
+| A new post lands on `main` | It gets a DOI from Zenodo, then is announced on Bluesky, Mastodon and LinkedIn, and sent to the newsletter. |
+| Every morning | Pull requests labelled `pending` are merged once their post date has arrived, which is how I schedule posts. |
+| Sundays | Publications are fetched from OpenAlex, packages from r-universe, and talks from my slides repository. |
+| Mondays | Every external link is checked, and the broken ones are collected in an issue. |
+| Wednesdays | This README is rebuilt, numbers and all. |
+
+## Building it yourself
+
+I'll be honest with you: you can't, at least not all the way.
+The theme is private, so a fresh clone has an empty `themes/hugo-deco` folder and Hugo has nothing to draw the pages with.
+
+Everything I've written is right here in `content/` though, and readable as it is.
+If it's the code in a post you are after, each post's folder holds the `.Rmd` or `.qmd` it was rendered from.
+
+For me, with access to the theme, it is:
+
+```sh
+git clone --recurse-submodules git@github.com:drmowinckels/drmowinckels.github.io.git
+cd drmowinckels.github.io
+hugo server
+```
+
+## Reusing and citing
+
+The writing and original images are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): share and adapt them, credit me, and pass the same licence on.
+The logo, the wordmark, the Mowinckel Initials typeface and the theme are not part of that, and are all rights reserved.
+[LICENSE.md](LICENSE.md) has the details.
+
+Every post is archived on Zenodo with its own DOI, and has a ready-made citation at the bottom of its page.
+
+Found a typo, or something that no longer works?
+[Open an issue](https://github.com/drmowinckels/drmowinckels.github.io/issues), or leave a comment under the post.
+
+## All the posts
+
+<details><summary>📂 Click to expand the full list, newest first</summary>
+
+```{r posts-table, results = "asis"}
 knitr::kable(
   data.frame(
-    Date  = postdf$date,
+    Date = postdf$date,
     Title = postdf$link
   ),
   row.names = FALSE
 )
 ```
+
 </details>
 
 ---
 
-_Automated readme inspired by [Matt Dray](https://www.rostrum.blog/2021/04/14/gha-readme/) and [Piping Hot Data](https://github.com/shannonpileggi/pipinghotdata_distill/blob/master/README.Rmd)._
+_Automated README inspired by [Matt Dray](https://www.rostrum.blog/2021/04/14/gha-readme/) and [Piping Hot Data](https://github.com/shannonpileggi/pipinghotdata_distill/blob/master/README.Rmd)._
 
 _Updated `r format(Sys.time(), "%Y-%m-%d %H:%M %Z")`_
