@@ -35,7 +35,7 @@ jobs:
         env:
           INPUT_POST: ${{ inputs.post }}
         run: |
-          post=${INPUT_POST:-$(grep -L '^external:' content/blog/2*/*/index.md | sort | tail -n1)}
+          post=${INPUT_POST:-$(bash scripts/latest_post.sh)}
           echo "POST=${post}" >> "$GITHUB_ENV"
 
       - name: Announce

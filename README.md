@@ -81,7 +81,7 @@ The writing and original images are licensed under [CC BY-SA 4.0](https://creati
 The logo, the wordmark, the Mowinckel Initials typeface and the theme are not part of that, and are all rights reserved.
 [LICENSE.md](LICENSE.md) has the details.
 
-Every post is archived on Zenodo with its own DOI, and has a ready-made citation at the bottom of its page.
+Every post written for this site is archived on Zenodo with its own DOI, and has a ready-made citation at the bottom of its page.
 
 Found a typo, or something that no longer works?
 [Open an issue](https://github.com/drmowinckels/drmowinckels.github.io/issues), or leave a comment under the post.

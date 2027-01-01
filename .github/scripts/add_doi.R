@@ -51,7 +51,8 @@ find_end <- function(x) {
 needs_doi <- function(x) {
   frontmatter <- rmarkdown::yaml_front_matter(x)
 
-  if ("doi" %in% names(frontmatter)) {
+  # A post published elsewhere is not ours to archive
+  if (any(c("doi", "external") %in% names(frontmatter))) {
     return(FALSE)
   }
 

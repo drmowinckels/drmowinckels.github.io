@@ -31,12 +31,9 @@ jobs:
 
       - name: 📝 Get latest blog post 📝
         id: check-post
-        env:
-          BLOG_PATH: "content/blog"
         run: |
-          # Find the latest blog post; one published elsewhere gets no DOI or announcement
-          latest_post=$(grep -L '^external:' "${BLOG_PATH}"/2*/*/index.md | sort | tail -n1)
-          echo "POST=${latest_post}" >> $GITHUB_OUTPUT
+          bash scripts/test_latest_post.sh
+          echo "POST=$(bash scripts/latest_post.sh)" >> $GITHUB_OUTPUT
 
       - name: Check post date
         id: check-date

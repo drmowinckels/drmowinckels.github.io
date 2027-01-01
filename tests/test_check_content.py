@@ -180,6 +180,8 @@ class SourceChecks(unittest.TestCase):
             (external.replace("layout: redirect\n", ""), "external and layout: redirect go together"),
             ("layout: redirect\nslug: a-post\n", "external and layout: redirect go together"),
             (external.replace("  site: X\n", ""), "external should be a map of url and site, got {'url': 'https://x.org/post/'}"),
+            (external.replace("site: X", "site: ''"), "external should be a map of url and site, got {'url': 'https://x.org/post/', 'site': ''}"),
+            ("layout: redirect\nexternal: https://x.org/\nslug: a-post\n", "external should be a map of url and site, got 'https://x.org/'"),
             (external.replace("https://x.org/post/", "x.org"), "external url is not an http(s) URL: 'x.org'"),
         ):
             self.site.post(GOOD_POST.replace("slug: a-post\n", broken))
