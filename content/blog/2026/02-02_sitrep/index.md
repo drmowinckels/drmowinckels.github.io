@@ -8,6 +8,7 @@ format:
       - ../../../../figure-to-markdown.lua
 tags:
   - R
+  - R Weekly highlight
   - package development
   - debugging
 slug: sitrep-functions

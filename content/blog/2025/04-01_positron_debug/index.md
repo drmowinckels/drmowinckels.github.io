@@ -8,6 +8,7 @@ format: hugo-md
 date: "2025-04-01"
 tags:
   - R
+  - R Weekly highlight
   - Positron
   - IDE
   - debugging

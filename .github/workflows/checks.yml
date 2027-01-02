@@ -22,6 +22,21 @@ jobs:
       - name: Check frontmatter, source sync and data files
         run: python3 scripts/check_content.py source
 
+  doi:
+    name: DOI selection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      # Outside the repo, whose .Rprofile would start renv.
+      - name: Install rmarkdown
+        working-directory: ${{ runner.temp }}
+        run: Rscript -e 'install.packages("rmarkdown")'
+      - name: Only the site's own posts get a DOI
+        run: Rscript --no-init-file tests/test_needs_doi.R
+
   quarto-filters:
     name: Quarto filters
     runs-on: ubuntu-latest

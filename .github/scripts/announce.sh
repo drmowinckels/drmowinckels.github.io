@@ -32,6 +32,11 @@ if [ "$(fm .draft)" = "true" ]; then
   exit 0
 fi
 
+if [ -n "$(fm .external.url)" ]; then
+  echo "Skipping: $post was published elsewhere"
+  exit 0
+fi
+
 post_epoch=$(jq -n --arg d "$(fm .date | cut -c1-10)" '$d | strptime("%Y-%m-%d") | mktime')
 age_days=$((($(date +%s) - post_epoch) / 86400))
 if [ "$age_days" -gt "$MAX_AGE_DAYS" ] || [ "$age_days" -lt 0 ]; then
